@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -49,9 +48,9 @@ def node_gerar(state: RAGState) -> dict:
 
 
 def node_auditar(state: RAGState) -> dict:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    if not rag_core.audit_available():
         return {"auditoria": {"veredicto": "NAO_AUDITADO",
-            "comentario": "ANTHROPIC_API_KEY ausente; auditoria pulada."}}
+            "comentario": "Sem credencial (OPENROUTER_API_KEY/ANTHROPIC_API_KEY); auditoria pulada."}}
     auditoria = rag_core.audit_answer(state["pergunta"], state["context"], state["resposta"])
     return {"auditoria": auditoria}
 

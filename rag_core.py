@@ -14,7 +14,22 @@ from pathlib import Path
 
 import numpy as np
 
-from rag_common import DOCUMENTS, INDEX_DIR, load_json, read_parquet, tokenize
+from rag_common import ROOT, DOCUMENTS, INDEX_DIR, load_json, read_parquet, tokenize
+
+
+def _load_dotenv(path: Path = ROOT / ".env") -> None:
+    """Carrega variáveis de um arquivo .env (sem sobrescrever o ambiente)."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip())
+
+
+_load_dotenv()
 
 SYSTEM_PROMPT = ("Responda somente com base no contexto. Cite tipo e número do enunciado. "
     "Se o contexto não bastar, declare isso.")
@@ -23,6 +38,12 @@ AUDIT_SYSTEM = ("Você é um auditor jurídico rigoroso e independente. Avalie a
 QWEN_GGUF = Path(os.environ.get("QWEN_GGUF_PATH",
     r"C:\LLMs\Qwen\Qwen3-4B-GGUF\Qwen3-4B-Q4_K_M.gguf"))
 ANTHROPIC_MODEL = "claude-haiku-4-5"
+OPENROUTER_MODEL = os.environ.get("OPENROUTER_AUDIT_MODEL", "anthropic/claude-haiku-4.5")
+
+
+def audit_available() -> bool:
+    """True se há alguma credencial de auditoria (OpenRouter ou Anthropic)."""
+    return bool(os.environ.get("OPENROUTER_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"))
 
 
 # --------------------------------------------------------------------------- #
@@ -117,6 +138,29 @@ def anthropic_generate(prompt: str, model: str = ANTHROPIC_MODEL,
     return "\n".join(x["text"] for x in data["content"] if x["type"] == "text")
 
 
+def openrouter_generate(prompt: str, model: str = OPENROUTER_MODEL,
+                        system: str = SYSTEM_PROMPT, max_tokens: int = 1024) -> str:
+    """Chama o OpenRouter (API compatível com OpenAI). O modelo é o slug, ex.:
+    'anthropic/claude-haiku-4.5'. Veja https://openrouter.ai/models."""
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        raise SystemExit("Defina OPENROUTER_API_KEY (ex.: no arquivo .env).")
+    body = json.dumps({
+        "model": model,
+        "max_tokens": max_tokens,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": prompt},
+        ],
+    }).encode("utf-8")
+    request = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
+        data=body, method="POST",
+        headers={"Authorization": f"Bearer {key}", "content-type": "application/json"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        data = json.load(response)
+    return data["choices"][0]["message"]["content"]
+
+
 def qwen_generate(prompt: str, model_path: Path = QWEN_GGUF) -> str:
     if not Path(model_path).exists():
         raise SystemExit(f"Modelo GGUF não encontrado em {model_path}. "
@@ -152,9 +196,18 @@ def _extract_json(raw: str) -> dict:
         return {"veredicto": "ERRO_PARSE", "comentario": raw[:500]}
 
 
-def audit_answer(pergunta: str, context: str, resposta: str,
-                 model: str = ANTHROPIC_MODEL) -> dict:
-    """Audita a resposta do gerador local contra o contexto, via Claude Haiku."""
+def _audit_call(instruction: str) -> str:
+    """Envia a instrução de auditoria pelo backend disponível (OpenRouter > Anthropic)."""
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return openrouter_generate(instruction, system=AUDIT_SYSTEM, max_tokens=800)
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return anthropic_generate(instruction, system=AUDIT_SYSTEM, max_tokens=800)
+    raise SystemExit("Defina OPENROUTER_API_KEY ou ANTHROPIC_API_KEY para auditar.")
+
+
+def audit_answer(pergunta: str, context: str, resposta: str) -> dict:
+    """Audita a resposta do gerador local contra o contexto (Claude Haiku via
+    OpenRouter ou API Anthropic, conforme a credencial disponível)."""
     instruction = (
         "Audite a RESPOSTA de um assistente jurídico quanto a três critérios:\n"
         "1. FIDELIDADE: toda afirmação tem suporte no CONTEXTO (sem conhecimento externo)?\n"
@@ -166,5 +219,4 @@ def audit_answer(pergunta: str, context: str, resposta: str,
         '"problemas": ["..."], "comentario": "síntese em uma frase"}\n\n'
         f"CONTEXTO:\n{context}\n\nPERGUNTA:\n{pergunta}\n\nRESPOSTA A AUDITAR:\n{resposta}"
     )
-    raw = anthropic_generate(instruction, model=model, system=AUDIT_SYSTEM, max_tokens=800)
-    return _extract_json(raw)
+    return _extract_json(_audit_call(instruction))

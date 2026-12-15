@@ -19,3 +19,6 @@ rag_data/
 # Sistema operacional
 Thumbs.db
 .DS_Store
+
+# Arquivos temporários do Microsoft Office
+~$*

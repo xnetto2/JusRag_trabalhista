@@ -1,0 +1,4 @@
+pypdf>=5.0,<7
+pyarrow>=17,<22
+numpy>=1.26,<3
+sentence-transformers>=3,<6

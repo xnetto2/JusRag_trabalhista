@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Segredos / variáveis de ambiente
+.env
+*.key
+
+# Artefatos gerados pelo pipeline RAG (reproduzíveis via scripts 01–05)
+rag_data/
+
+# Sistema operacional
+Thumbs.db
+.DS_Store

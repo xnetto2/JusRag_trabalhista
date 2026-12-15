@@ -177,9 +177,17 @@ def qwen_generate(prompt: str, model_path: Path = QWEN_GGUF) -> str:
             {"role": "user", "content": prompt},
         ],
         max_tokens=1024, temperature=0.2)
-    text = result["choices"][0]["message"]["content"]
-    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
-    return text.strip()
+    raw = result["choices"][0]["message"]["content"]
+    # O Qwen3 pode emitir um bloco de raciocínio <think>...</think>; a resposta
+    # final é o que vem depois. Se nada vier depois, usa o conteúdo sem as tags
+    # (evita devolver resposta vazia quando o modelo "pensa" dentro do bloco).
+    if "</think>" in raw:
+        answer = raw.rsplit("</think>", 1)[-1].strip()
+    else:
+        answer = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
+    if not answer:
+        answer = re.sub(r"</?think>", "", raw).strip()
+    return answer
 
 
 # --------------------------------------------------------------------------- #

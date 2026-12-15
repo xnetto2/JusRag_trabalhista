@@ -9,6 +9,8 @@ env/
 # Segredos / variáveis de ambiente
 .env
 *.key
+chave*.txt
+*api*key*.txt
 
 # Artefatos gerados pelo pipeline RAG (reproduzíveis via scripts 01–05)
 rag_data/
@@ -22,3 +24,6 @@ Thumbs.db
 
 # Arquivos temporários do Microsoft Office
 ~$*
+
+# Backups datados de documentos
+*_BACKUP_*.docx

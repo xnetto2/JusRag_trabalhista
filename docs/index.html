@@ -175,8 +175,8 @@
     <div class="card"><h3 style="color:var(--con)">2 · Consulta</h3>
       <p>A cada pergunta: busca léxica (BM25) e busca semântica (vetorial) correm em paralelo; os rankings
       são combinados por <b>RRF</b> (Reciprocal Rank Fusion) no modo híbrido, selecionando o <b>top-5</b>.
-      O contexto fundamenta o prompt e a resposta é gerada localmente pelo <b>Qwen 2.5 4B</b>
-      (com o <b>Claude Haiku 4.5</b>, via API, como alternativa).</p></div>
+      O contexto fundamenta o prompt e a resposta é gerada localmente pelo <b>Qwen3-4B</b>
+      (GGUF, via llama.cpp; com o <b>Claude Haiku 4.5</b>, via API, como alternativa).</p></div>
     <div class="card"><h3 style="color:var(--ava)">3 · Avaliação</h3>
       <p>Um conjunto de perguntas de referência permite medir a qualidade da recuperação e das respostas,
       realimentando ajustes de parâmetros (pesos, top-k, modelo de embeddings) — o ciclo de melhoria contínua.</p></div>
@@ -196,9 +196,14 @@ python 05_build_indexes.py
 # Consulta (modo híbrido é o padrão)
 python 06_query_rag.py "A exigência de antecedentes criminais gera dano moral?"
 
-# Com geração de resposta via API Anthropic
+# Geração de resposta — padrão: Qwen3-4B local (GGUF, via llama.cpp)
+python 06_query_rag.py "sua pergunta" --generate
+# modelo em C:\LLMs\Qwen\Qwen3-4B-GGUF\Qwen3-4B-Q4_K_M.gguf
+# (ou defina QWEN_GGUF_PATH / use --qwen-path)
+
+# Alternativa: geração via API Anthropic
 $env:ANTHROPIC_API_KEY="..."
-python 06_query_rag.py "sua pergunta" --generate</code></pre>
+python 06_query_rag.py "sua pergunta" --generate --backend anthropic</code></pre>
 
   <h2 class="secttl">Stack técnica</h2>
   <table>
@@ -207,7 +212,7 @@ python 06_query_rag.py "sua pergunta" --generate</code></pre>
     <tr><td>Busca léxica</td><td>BM25</td></tr>
     <tr><td>Busca semântica</td><td>embeddings <code>paraphrase-multilingual-mpnet-base-v2</code> (similaridade de cosseno)</td></tr>
     <tr><td>Fusão (híbrido)</td><td>Reciprocal Rank Fusion (RRF), top-5</td></tr>
-    <tr><td>Geração</td><td>local · <code>Qwen 2.5 4B</code> &nbsp;·&nbsp; alternativa: API Anthropic <code>claude-haiku-4-5</code></td></tr>
+    <tr><td>Geração</td><td>local · <code>Qwen3-4B</code> (GGUF Q4_K_M, llama.cpp) &nbsp;·&nbsp; alternativa: API Anthropic <code>claude-haiku-4-5</code></td></tr>
   </table>
 
   <footer>
@@ -226,7 +231,7 @@ const STEPS = [
   {lane:"con", k:"retrieval", t:"Busca dupla", d:"BM25 ∥ vetorial", narr:"Duas buscas correm em paralelo: a busca léxica por BM25 e a busca semântica pelos embeddings vetoriais."},
   {lane:"con", k:"fusion", t:"Fusão RRF", d:"híbrido → top-5", narr:"No modo híbrido, os dois rankings são combinados por Reciprocal Rank Fusion, selecionando os cinco documentos mais relevantes."},
   {lane:"con", k:"prompt", t:"Prompt fundamentado", d:"contexto + pergunta", narr:"Os trechos recuperados, com suas fontes e páginas, montam um prompt fundamentado junto da pergunta."},
-  {lane:"con", k:"generate", t:"Geração", d:"Qwen 2.5 4B (local)", narr:"A resposta é gerada pelo modelo Qwen 2.5 4B, executado localmente, ancorada no contexto recuperado e citando as fontes; o Claude Haiku 4.5, via API Anthropic, é a alternativa disponível."},
+  {lane:"con", k:"generate", t:"Geração", d:"Qwen3-4B (local)", narr:"A resposta é gerada pelo modelo Qwen3 de 4 bilhões de parâmetros, executado localmente via llama.cpp em formato GGUF, ancorada no contexto recuperado e citando as fontes; o Claude Haiku 4.5, via API Anthropic, é a alternativa disponível."},
   {lane:"ava", k:"golden", t:"Perguntas-referência", d:"conjunto de teste", narr:"Fase de avaliação. Um conjunto de perguntas de referência serve de gabarito para medir o sistema."},
   {lane:"ava", k:"metrics", t:"Métricas & ajustes", d:"ciclo de melhoria", narr:"As respostas e a recuperação são avaliadas, realimentando ajustes de pesos, top-k e modelo — o ciclo de melhoria contínua."}
 ];

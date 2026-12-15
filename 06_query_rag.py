@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import os
+import re
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -11,6 +12,11 @@ from pathlib import Path
 import numpy as np
 
 from rag_common import DOCUMENTS, INDEX_DIR, load_json, read_parquet, tokenize
+
+SYSTEM_PROMPT = ("Responda somente com base no contexto. Cite tipo e número do enunciado. "
+    "Se o contexto não bastar, declare isso.")
+QWEN_GGUF = Path(os.environ.get("QWEN_GGUF_PATH",
+    r"C:\LLMs\Qwen\Qwen3-4B-GGUF\Qwen3-4B-Q4_K_M.gguf"))
 
 
 def bm25_scores(query: str, index: dict) -> np.ndarray:
@@ -43,7 +49,7 @@ def anthropic_generate(prompt: str, model: str) -> str:
     body = json.dumps({
         "model": model,
         "max_tokens": 1024,
-        "system": "Responda somente com base no contexto. Cite tipo e número do enunciado. Se o contexto não bastar, declare isso.",
+        "system": SYSTEM_PROMPT,
         "messages": [{"role": "user", "content": prompt}],
     }).encode("utf-8")
     request = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
@@ -51,6 +57,27 @@ def anthropic_generate(prompt: str, model: str) -> str:
     with urllib.request.urlopen(request, timeout=120) as response:
         data = json.load(response)
     return "\n".join(x["text"] for x in data["content"] if x["type"] == "text")
+
+
+def qwen_generate(prompt: str, model_path: Path) -> str:
+    if not model_path.exists():
+        raise SystemExit(f"Modelo GGUF não encontrado em {model_path}. "
+            "Ajuste --qwen-path ou a variável QWEN_GGUF_PATH.")
+    try:
+        from llama_cpp import Llama
+    except ImportError:
+        raise SystemExit("Instale llama-cpp-python para a geração local: "
+            "pip install llama-cpp-python")
+    llm = Llama(model_path=str(model_path), n_ctx=8192, n_gpu_layers=-1, verbose=False)
+    result = llm.create_chat_completion(
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT + " /no_think"},
+            {"role": "user", "content": prompt},
+        ],
+        max_tokens=1024, temperature=0.2)
+    text = result["choices"][0]["message"]["content"]
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    return text.strip()
 
 
 def main() -> None:
@@ -61,6 +88,10 @@ def main() -> None:
     parser.add_argument("--documents", type=Path, default=DOCUMENTS)
     parser.add_argument("--index-dir", type=Path, default=INDEX_DIR)
     parser.add_argument("--generate", action="store_true")
+    parser.add_argument("--backend", choices=("local", "anthropic"), default="local",
+        help="Geração: 'local' (Qwen3-4B via llama.cpp, padrão) ou 'anthropic' (API).")
+    parser.add_argument("--qwen-path", type=Path, default=QWEN_GGUF,
+        help="Caminho do .gguf do Qwen3-4B (padrão: QWEN_GGUF_PATH ou C:\\LLMs\\...).")
     parser.add_argument("--anthropic-model", default="claude-haiku-4-5")
     args = parser.parse_args()
     rows = read_parquet(args.documents)
@@ -101,7 +132,10 @@ def main() -> None:
     print("\n--- PROMPT FUNDAMENTADO ---\n" + prompt)
     if args.generate:
         print("\n--- RESPOSTA ---")
-        print(anthropic_generate(prompt, args.anthropic_model))
+        if args.backend == "anthropic":
+            print(anthropic_generate(prompt, args.anthropic_model))
+        else:
+            print(qwen_generate(prompt, args.qwen_path))
 
 
 if __name__ == "__main__":

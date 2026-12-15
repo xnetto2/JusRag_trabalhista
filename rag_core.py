@@ -1,0 +1,170 @@
+"""Núcleo reutilizável do JusRAG: recuperação, geração e auditoria.
+
+Importável tanto pela CLI (06_query_rag.py) quanto pelo grafo agêntico
+(07_agent_graph.py).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+from rag_common import DOCUMENTS, INDEX_DIR, load_json, read_parquet, tokenize
+
+SYSTEM_PROMPT = ("Responda somente com base no contexto. Cite tipo e número do enunciado. "
+    "Se o contexto não bastar, declare isso.")
+AUDIT_SYSTEM = ("Você é um auditor jurídico rigoroso e independente. Avalie a resposta de "
+    "outro modelo estritamente contra o contexto fornecido, sem usar conhecimento externo.")
+QWEN_GGUF = Path(os.environ.get("QWEN_GGUF_PATH",
+    r"C:\LLMs\Qwen\Qwen3-4B-GGUF\Qwen3-4B-Q4_K_M.gguf"))
+ANTHROPIC_MODEL = "claude-haiku-4-5"
+
+
+# --------------------------------------------------------------------------- #
+# Recuperação
+# --------------------------------------------------------------------------- #
+def bm25_scores(query: str, index: dict) -> np.ndarray:
+    scores = np.zeros(len(index["tokens"]), dtype=np.float32)
+    qterms = set(tokenize(query))
+    for i, tokens in enumerate(index["tokens"]):
+        tf = Counter(tokens)
+        dl = index["lengths"][i]
+        for term in qterms:
+            freq = tf.get(term, 0)
+            if not freq:
+                continue
+            denom = freq + index["k1"] * (1 - index["b"] + index["b"] * dl / index["avgdl"])
+            scores[i] += index["idf"].get(term, 0.0) * freq * (index["k1"] + 1) / denom
+    return scores
+
+
+def rrf(*rankings: np.ndarray, k: int = 60) -> np.ndarray:
+    result = np.zeros(len(rankings[0]), dtype=np.float32)
+    for ranking in rankings:
+        for rank, idx in enumerate(ranking, start=1):
+            result[idx] += 1.0 / (k + rank)
+    return result
+
+
+def retrieve(pergunta: str, top_k: int = 5, mode: str = "hybrid",
+             documents: Path = DOCUMENTS, index_dir: Path = INDEX_DIR) -> list[dict]:
+    """Recupera os top_k documentos mais relevantes (bm25 | vector | hybrid)."""
+    rows = read_parquet(documents)
+    bm25 = load_json(index_dir / "bm25.json")
+    lexical = bm25_scores(pergunta, bm25)
+    lexical_rank = np.argsort(-lexical)
+
+    if mode != "bm25":
+        vector_config = load_json(index_dir / "vector_config.json")
+        embeddings = np.load(index_dir / "embeddings.npy")
+        from sentence_transformers import SentenceTransformer
+        model = SentenceTransformer(vector_config["model"])
+        query_vector = model.encode([pergunta], normalize_embeddings=True)[0]
+        semantic = embeddings @ query_vector
+        semantic_rank = np.argsort(-semantic)
+
+    if mode == "bm25":
+        scores, ranking = lexical, lexical_rank
+    elif mode == "vector":
+        scores, ranking = semantic, semantic_rank
+    else:
+        scores = rrf(lexical_rank, semantic_rank)
+        ranking = np.argsort(-scores)
+
+    selected = []
+    for idx in ranking[:top_k]:
+        row = dict(rows[int(idx)])
+        row["_score"] = float(scores[idx])
+        selected.append(row)
+    return selected
+
+
+def build_context(selected: list[dict]) -> str:
+    return "\n\n".join(
+        f"FONTE: {r['tipo'].upper()} {r['numero']} ({r['orgao']}), "
+        f"{r['fonte_arquivo']} p.{r['pagina_inicio']}-{r['pagina_fim']}\n{r['texto_enunciado']}"
+        for r in selected
+    )
+
+
+def build_prompt(pergunta: str, selected: list[dict]) -> str:
+    return f"CONTEXTO:\n{build_context(selected)}\n\nPERGUNTA: {pergunta}"
+
+
+# --------------------------------------------------------------------------- #
+# Geração
+# --------------------------------------------------------------------------- #
+def anthropic_generate(prompt: str, model: str = ANTHROPIC_MODEL,
+                       system: str = SYSTEM_PROMPT, max_tokens: int = 1024) -> str:
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        raise SystemExit("Defina ANTHROPIC_API_KEY para usar a API Anthropic.")
+    body = json.dumps({
+        "model": model,
+        "max_tokens": max_tokens,
+        "system": system,
+        "messages": [{"role": "user", "content": prompt}],
+    }).encode("utf-8")
+    request = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        data = json.load(response)
+    return "\n".join(x["text"] for x in data["content"] if x["type"] == "text")
+
+
+def qwen_generate(prompt: str, model_path: Path = QWEN_GGUF) -> str:
+    if not Path(model_path).exists():
+        raise SystemExit(f"Modelo GGUF não encontrado em {model_path}. "
+            "Ajuste QWEN_GGUF_PATH ou o caminho informado.")
+    try:
+        from llama_cpp import Llama
+    except ImportError:
+        raise SystemExit("Instale llama-cpp-python para a geração local: "
+            "pip install llama-cpp-python")
+    llm = Llama(model_path=str(model_path), n_ctx=8192, n_gpu_layers=-1, verbose=False)
+    result = llm.create_chat_completion(
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT + " /no_think"},
+            {"role": "user", "content": prompt},
+        ],
+        max_tokens=1024, temperature=0.2)
+    text = result["choices"][0]["message"]["content"]
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    return text.strip()
+
+
+# --------------------------------------------------------------------------- #
+# Auditoria (modelo externo avalia a resposta do gerador local)
+# --------------------------------------------------------------------------- #
+def _extract_json(raw: str) -> dict:
+    raw = re.sub(r"```(?:json)?", "", raw).strip("` \n")
+    start, end = raw.find("{"), raw.rfind("}")
+    if start == -1 or end == -1:
+        return {"veredicto": "ERRO_PARSE", "comentario": raw[:500]}
+    try:
+        return json.loads(raw[start:end + 1])
+    except json.JSONDecodeError:
+        return {"veredicto": "ERRO_PARSE", "comentario": raw[:500]}
+
+
+def audit_answer(pergunta: str, context: str, resposta: str,
+                 model: str = ANTHROPIC_MODEL) -> dict:
+    """Audita a resposta do gerador local contra o contexto, via Claude Haiku."""
+    instruction = (
+        "Audite a RESPOSTA de um assistente jurídico quanto a três critérios:\n"
+        "1. FIDELIDADE: toda afirmação tem suporte no CONTEXTO (sem conhecimento externo)?\n"
+        "2. CITAÇÕES: o tipo e o número dos enunciados citados estão corretos?\n"
+        "3. ALUCINAÇÃO: há algo inventado ou não sustentado pelo CONTEXTO?\n\n"
+        "Responda SOMENTE com um objeto JSON, sem texto fora dele:\n"
+        '{"veredicto": "APROVADO" | "APROVADO_COM_RESSALVAS" | "REPROVADO", '
+        '"fundamentacao_ok": true/false, "citacoes_ok": true/false, '
+        '"problemas": ["..."], "comentario": "síntese em uma frase"}\n\n'
+        f"CONTEXTO:\n{context}\n\nPERGUNTA:\n{pergunta}\n\nRESPOSTA A AUDITAR:\n{resposta}"
+    )
+    raw = anthropic_generate(instruction, model=model, system=AUDIT_SYSTEM, max_tokens=800)
+    return _extract_json(raw)

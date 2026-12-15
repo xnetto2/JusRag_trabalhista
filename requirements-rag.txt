@@ -3,3 +3,4 @@ pyarrow>=17,<22
 numpy>=1.26,<3
 sentence-transformers>=3,<6
 llama-cpp-python>=0.3,<0.4  # geração local com Qwen3-4B (GGUF)
+langgraph>=1,<2             # pipeline agêntico (07_agent_graph.py)

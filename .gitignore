@@ -12,8 +12,12 @@ env/
 chave*.txt
 *api*key*.txt
 
-# Artefatos gerados pelo pipeline RAG (reproduzíveis via scripts 01–05)
-rag_data/
+# Artefatos gerados pelo pipeline RAG (reproduzíveis via scripts 01–05),
+# exceto o corpus canônico (chunks), compartilhado com o grupo.
+rag_data/*
+!rag_data/processed/
+rag_data/processed/*
+!rag_data/processed/documentos.parquet
 
 # Editor (caminho do interpretador é específico da máquina)
 .vscode/

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JusRAG-Trabalhista — Pipeline RAG</title>
+<meta name="description" content="Pipeline RAG sobre jurisprudência trabalhista do TST: indexação, consulta híbrida (BM25 + embeddings) e avaliação." />
+<style>
+  :root{
+    --bg:#0a0e1a; --bg2:#0f1628; --panel:#121a30; --panel2:#17213c;
+    --line:#223052; --txt:#e7ecf7; --mut:#8ea0c4;
+    --idx:#38bdf8; --con:#a78bfa; --ava:#34d399;
+    --glow:#60a5fa; --accent:#38bdf8;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    color:var(--txt); background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(56,189,248,.10), transparent 60%),
+      radial-gradient(1000px 600px at 0% 110%, rgba(167,139,250,.10), transparent 60%),
+      var(--bg);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+
+  /* HERO */
+  header.hero{padding:64px 0 28px; text-align:center}
+  .badge{display:inline-block; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--mut); border:1px solid var(--line); padding:6px 14px; border-radius:999px; margin-bottom:18px}
+  h1{font-size:clamp(2rem,5vw,3.3rem); margin:.1em 0 .25em; line-height:1.1;
+    background:linear-gradient(120deg,#fff,#9fc6ff 55%,#c6b3ff); -webkit-background-clip:text;
+    background-clip:text; color:transparent}
+  .sub{color:var(--mut); font-size:1.08rem; max-width:720px; margin:0 auto}
+  .links{margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .btn{border:1px solid var(--line); background:var(--panel); color:var(--txt);
+    padding:10px 16px; border-radius:10px; cursor:pointer; font-size:.95rem; text-decoration:none;
+    transition:.2s; display:inline-flex; align-items:center; gap:8px}
+  .btn:hover{border-color:var(--glow); box-shadow:0 0 0 3px rgba(96,165,250,.12); transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(120deg,#1d4ed8,#0ea5e9); border-color:transparent}
+
+  /* STAGE PANEL */
+  section.stage{margin:34px 0 10px}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--bg2)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:22px; box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+  .controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:18px}
+  .controls .grp{display:flex; gap:6px; align-items:center; background:var(--panel2);
+    border:1px solid var(--line); border-radius:10px; padding:4px}
+  .ctl{border:0; background:transparent; color:var(--txt); padding:8px 11px; border-radius:7px;
+    cursor:pointer; font-size:.9rem; transition:.15s}
+  .ctl:hover{background:rgba(255,255,255,.06)}
+  .ctl.active{background:var(--accent); color:#06131f; font-weight:600}
+  .spacer{flex:1}
+  .nowplaying{font-size:.85rem; color:var(--mut)}
+  .progress{height:5px; background:var(--panel2); border-radius:999px; overflow:hidden; margin:4px 0 20px}
+  .progress > i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--idx),var(--con),var(--ava));
+    transition:width .35s ease}
+
+  /* LANES */
+  .lane{margin:18px 0; opacity:.55; transition:.3s}
+  .lane.hot{opacity:1}
+  .lane-head{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .dot{width:11px; height:11px; border-radius:50%}
+  .lane-title{font-weight:700; font-size:1.02rem}
+  .lane-tag{font-size:.74rem; color:var(--mut); border:1px solid var(--line); padding:2px 9px; border-radius:999px}
+  .l-idx .dot{background:var(--idx)} .l-con .dot{background:var(--con)} .l-ava .dot{background:var(--ava)}
+  .l-idx .lane-title{color:var(--idx)} .l-con .lane-title{color:var(--con)} .l-ava .lane-title{color:var(--ava)}
+
+  .flow{display:flex; align-items:stretch; gap:8px; overflow-x:auto; padding:6px 2px 12px}
+  .node{position:relative; min-width:150px; flex:1; background:var(--panel2); border:1px solid var(--line);
+    border-radius:12px; padding:12px 13px; cursor:pointer; transition:.25s}
+  .node .k{font-size:.7rem; color:var(--mut); letter-spacing:.08em}
+  .node .t{font-weight:600; margin:3px 0 2px; font-size:.95rem}
+  .node .d{font-size:.78rem; color:var(--mut)}
+  .node.seen{border-color:rgba(255,255,255,.14)}
+  .node.cur{border-color:var(--glow); box-shadow:0 0 0 2px rgba(96,165,250,.35), 0 0 34px -4px var(--glow);
+    transform:translateY(-3px)}
+  .l-idx .node.cur{--glow:var(--idx)} .l-con .node.cur{--glow:var(--con)} .l-ava .node.cur{--glow:var(--ava)}
+  .arrow{display:flex; align-items:center; color:var(--line); font-size:1.2rem; flex:0 0 auto}
+
+  .caption{margin-top:12px; background:var(--panel2); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:10px; padding:14px 16px; min-height:64px}
+  .caption .ct{font-weight:600; margin-bottom:3px}
+  .caption .cd{color:var(--mut); font-size:.92rem}
+
+  /* CONTENT */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:26px 0}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px}
+  .card h3{margin:.1em 0 .4em; font-size:1.05rem}
+  .card p{color:var(--mut); font-size:.9rem; margin:0}
+  h2.secttl{font-size:1.5rem; margin:40px 0 6px}
+  .lead{color:var(--mut); margin:0 0 6px}
+  pre{background:#070b16; border:1px solid var(--line); border-radius:12px; padding:16px; overflow:auto;
+    font-size:.85rem; color:#cfe0ff}
+  code{font-family:"Cascadia Code",Consolas,monospace}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.9rem}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left}
+  th{background:var(--panel2); color:var(--txt)}
+  td{color:var(--mut)}
+  footer{margin:50px 0 40px; padding-top:22px; border-top:1px solid var(--line); color:var(--mut); font-size:.85rem; text-align:center}
+  @media(max-width:760px){ .grid{grid-template-columns:1fr} .node{min-width:138px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">Mestrado IDP · IA Generativa</span>
+    <h1>JusRAG-Trabalhista</h1>
+    <p class="sub">Um pipeline <strong>RAG</strong> (Retrieval-Augmented Generation) sobre a jurisprudência
+    trabalhista do TST — Súmulas, Orientações Jurisprudenciais e teses de IRR. Veja abaixo, animado,
+    o caminho completo: da <span style="color:var(--idx)">indexação</span> à
+    <span style="color:var(--con)">consulta</span> e à <span style="color:var(--ava)">avaliação</span>.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/xnetto2/JusRag_trabalhista">★ Repositório no GitHub</a>
+      <a class="btn" href="#como-funciona">Como funciona</a>
+      <a class="btn" href="#rodar">Como rodar</a>
+    </div>
+  </header>
+
+  <section class="stage">
+    <div class="panel">
+      <div class="controls">
+        <div class="grp">
+          <button class="ctl" id="btnPrev" title="Etapa anterior">⏮</button>
+          <button class="ctl active" id="btnPlay" title="Play/Pause">▶ Reproduzir</button>
+          <button class="ctl" id="btnNext" title="Próxima etapa">⏭</button>
+        </div>
+        <div class="grp" id="speeds">
+          <button class="ctl" data-sp="0.5">0.5×</button>
+          <button class="ctl active" data-sp="1">1×</button>
+          <button class="ctl" data-sp="2">2×</button>
+        </div>
+        <button class="ctl" id="btnNarr" title="Narrar com voz">🔊 Narrar</button>
+        <div class="spacer"></div>
+        <span class="nowplaying" id="nowPlaying">Etapa 1 / 12</span>
+      </div>
+      <div class="progress"><i id="progBar"></i></div>
+
+      <!-- Raia INDEXAÇÃO -->
+      <div class="lane l-idx" id="lane-idx">
+        <div class="lane-head"><span class="dot"></span><span class="lane-title">Indexação</span>
+          <span class="lane-tag">offline · uma vez</span></div>
+        <div class="flow" id="flow-idx"></div>
+      </div>
+      <!-- Raia CONSULTA -->
+      <div class="lane l-con" id="lane-con">
+        <div class="lane-head"><span class="dot"></span><span class="lane-title">Consulta</span>
+          <span class="lane-tag">online · por pergunta</span></div>
+        <div class="flow" id="flow-con"></div>
+      </div>
+      <!-- Raia AVALIAÇÃO -->
+      <div class="lane l-ava" id="lane-ava">
+        <div class="lane-head"><span class="dot"></span><span class="lane-title">Avaliação</span>
+          <span class="lane-tag">ciclo de melhoria</span></div>
+        <div class="flow" id="flow-ava"></div>
+      </div>
+
+      <div class="caption">
+        <div class="ct" id="capTitle">Pronto para começar</div>
+        <div class="cd" id="capDesc">Clique em <b>Reproduzir</b> para percorrer o pipeline, ou clique em qualquer etapa.</div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="secttl" id="como-funciona">Como funciona</h2>
+  <p class="lead">O projeto separa claramente as três fases de um sistema RAG.</p>
+  <div class="grid">
+    <div class="card"><h3 style="color:var(--idx)">1 · Indexação</h3>
+      <p>Executada <b>uma vez</b>, offline. Os PDFs do TST são inventariados, extraídos página a página,
+      transformados em 150 documentos canônicos (50 Súmulas + 50 OJs + 50 teses IRR), validados e indexados
+      em dois índices: <b>BM25</b> (léxico) e <b>embeddings</b> vetoriais.</p></div>
+    <div class="card"><h3 style="color:var(--con)">2 · Consulta</h3>
+      <p>A cada pergunta: busca léxica (BM25) e busca semântica (vetorial) correm em paralelo; os rankings
+      são combinados por <b>RRF</b> (Reciprocal Rank Fusion) no modo híbrido, selecionando o <b>top-5</b>.
+      O contexto fundamenta o prompt e a resposta é gerada pelo <b>Claude Haiku 4.5</b>.</p></div>
+    <div class="card"><h3 style="color:var(--ava)">3 · Avaliação</h3>
+      <p>Um conjunto de perguntas de referência permite medir a qualidade da recuperação e das respostas,
+      realimentando ajustes de parâmetros (pesos, top-k, modelo de embeddings) — o ciclo de melhoria contínua.</p></div>
+  </div>
+
+  <h2 class="secttl" id="rodar">Como rodar</h2>
+  <p class="lead">A partir da raiz do projeto, na ordem dos scripts:</p>
+  <pre><code>python -m pip install -r requirements-rag.txt
+
+# Indexação (offline, uma vez)
+python 01_inventory.py
+python 02_extract_pdf.py
+python 03_parse_documents.py
+python 04_validate_corpus.py
+python 05_build_indexes.py
+
+# Consulta (modo híbrido é o padrão)
+python 06_query_rag.py "A exigência de antecedentes criminais gera dano moral?"
+
+# Com geração de resposta via API Anthropic
+$env:ANTHROPIC_API_KEY="..."
+python 06_query_rag.py "sua pergunta" --generate</code></pre>
+
+  <h2 class="secttl">Stack técnica</h2>
+  <table>
+    <tr><th>Componente</th><th>Escolha no projeto</th></tr>
+    <tr><td>Corpus</td><td>150 enunciados do TST (50 Súmulas, 50 OJs, 50 teses IRR)</td></tr>
+    <tr><td>Busca léxica</td><td>BM25</td></tr>
+    <tr><td>Busca semântica</td><td>embeddings <code>paraphrase-multilingual-mpnet-base-v2</code> (similaridade de cosseno)</td></tr>
+    <tr><td>Fusão (híbrido)</td><td>Reciprocal Rank Fusion (RRF), top-5</td></tr>
+    <tr><td>Geração</td><td>API Anthropic · <code>claude-haiku-4-5</code></td></tr>
+  </table>
+
+  <footer>
+    JusRAG-Trabalhista · protótipo acadêmico · <a href="https://github.com/xnetto2/JusRag_trabalhista">github.com/xnetto2/JusRag_trabalhista</a>
+  </footer>
+</div>
+
+<script>
+const STEPS = [
+  {lane:"idx", k:"01 · inventory", t:"Inventário", d:"PDFs → hashes", narr:"Fase de indexação. Primeiro, os PDFs originais do TST são inventariados e tem seus hashes registrados, sem modificar os arquivos de origem."},
+  {lane:"idx", k:"02 · extract_pdf", t:"Extração", d:"PDF → páginas", narr:"Cada PDF é extraído página a página para uma tabela intermediária em formato parquet."},
+  {lane:"idx", k:"03 · parse", t:"Parsing", d:"páginas → 150 docs", narr:"As páginas são interpretadas e convertidas em 150 documentos canônicos: cinquenta Súmulas, cinquenta Orientações Jurisprudenciais e cinquenta teses de incidente de resolução de recursos repetitivos."},
+  {lane:"idx", k:"04 · validate", t:"Validação", d:"qualidade do corpus", narr:"O corpus passa por verificações de qualidade, garantindo integridade e consistência dos enunciados."},
+  {lane:"idx", k:"05 · build_indexes", t:"Índices", d:"BM25 + embeddings", narr:"São construídos dois índices: o índice léxico BM25 e o índice vetorial, com embeddings do modelo multilíngue mpnet, normalizados para similaridade de cosseno."},
+  {lane:"con", k:"consulta", t:"Pergunta", d:"entrada do usuário", narr:"Fase de consulta, executada a cada pergunta. O usuário envia uma pergunta em linguagem natural."},
+  {lane:"con", k:"retrieval", t:"Busca dupla", d:"BM25 ∥ vetorial", narr:"Duas buscas correm em paralelo: a busca léxica por BM25 e a busca semântica pelos embeddings vetoriais."},
+  {lane:"con", k:"fusion", t:"Fusão RRF", d:"híbrido → top-5", narr:"No modo híbrido, os dois rankings são combinados por Reciprocal Rank Fusion, selecionando os cinco documentos mais relevantes."},
+  {lane:"con", k:"prompt", t:"Prompt fundamentado", d:"contexto + pergunta", narr:"Os trechos recuperados, com suas fontes e páginas, montam um prompt fundamentado junto da pergunta."},
+  {lane:"con", k:"generate", t:"Geração", d:"Claude Haiku 4.5", narr:"A resposta é gerada pelo modelo Claude Haiku 4.5, ancorada no contexto recuperado, citando as fontes."},
+  {lane:"ava", k:"golden", t:"Perguntas-referência", d:"conjunto de teste", narr:"Fase de avaliação. Um conjunto de perguntas de referência serve de gabarito para medir o sistema."},
+  {lane:"ava", k:"metrics", t:"Métricas & ajustes", d:"ciclo de melhoria", narr:"As respostas e a recuperação são avaliadas, realimentando ajustes de pesos, top-k e modelo — o ciclo de melhoria contínua."}
+];
+
+const LANE_EL = {idx:document.getElementById("flow-idx"), con:document.getElementById("flow-con"), ava:document.getElementById("flow-ava")};
+const LANE_WRAP = {idx:document.getElementById("lane-idx"), con:document.getElementById("lane-con"), ava:document.getElementById("lane-ava")};
+const nodeEls = [];
+
+STEPS.forEach((s,i)=>{
+  const flow = LANE_EL[s.lane];
+  if(flow.children.length) { const a=document.createElement("div"); a.className="arrow"; a.textContent="→"; flow.appendChild(a); }
+  const n = document.createElement("div");
+  n.className="node"; n.dataset.i=i;
+  n.innerHTML = `<div class="k">${s.k}</div><div class="t">${s.t}</div><div class="d">${s.d}</div>`;
+  n.addEventListener("click", ()=>{ pause(); goto(i); });
+  flow.appendChild(n);
+  nodeEls[i]=n;
+});
+
+const capTitle=document.getElementById("capTitle"), capDesc=document.getElementById("capDesc");
+const progBar=document.getElementById("progBar"), nowPlaying=document.getElementById("nowPlaying");
+const btnPlay=document.getElementById("btnPlay");
+
+let cur=-1, playing=false, speed=1, timer=null, narrate=false;
+
+function render(){
+  nodeEls.forEach((n,i)=>{ n.classList.toggle("cur", i===cur); n.classList.toggle("seen", i<cur); });
+  const laneNow = cur>=0 ? STEPS[cur].lane : null;
+  Object.keys(LANE_WRAP).forEach(l=> LANE_WRAP[l].classList.toggle("hot", l===laneNow));
+  if(cur>=0){
+    const s=STEPS[cur];
+    capTitle.textContent = s.t;
+    capDesc.textContent = s.narr;
+    nowPlaying.textContent = `Etapa ${cur+1} / ${STEPS.length}`;
+    progBar.style.width = ((cur+1)/STEPS.length*100)+"%";
+    nodeEls[cur].scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"});
+    if(narrate) speak(s.narr);
+  }
+}
+function goto(i){ cur=Math.max(0,Math.min(STEPS.length-1,i)); render(); }
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang="pt-BR"; u.rate=speed; window.speechSynthesis.speak(u);
+}
+function tick(){
+  if(cur>=STEPS.length-1){ pause(); return; }
+  goto(cur+1);
+}
+function play(){
+  if(cur>=STEPS.length-1) cur=-1;
+  playing=true; btnPlay.textContent="⏸ Pausar"; btnPlay.classList.add("active");
+  if(cur<0) tick();
+  clearInterval(timer); timer=setInterval(tick, 2600/speed);
+}
+function pause(){
+  playing=false; btnPlay.textContent="▶ Reproduzir"; btnPlay.classList.remove("active");
+  clearInterval(timer); if("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+btnPlay.addEventListener("click", ()=> playing?pause():play());
+document.getElementById("btnNext").addEventListener("click", ()=>{ pause(); goto(cur+1); });
+document.getElementById("btnPrev").addEventListener("click", ()=>{ pause(); goto(cur-1); });
+document.getElementById("speeds").addEventListener("click", e=>{
+  const b=e.target.closest("[data-sp]"); if(!b) return;
+  speed=parseFloat(b.dataset.sp);
+  [...e.currentTarget.children].forEach(c=>c.classList.toggle("active", c===b));
+  if(playing){ clearInterval(timer); timer=setInterval(tick, 2600/speed); }
+});
+document.getElementById("btnNarr").addEventListener("click", e=>{
+  narrate=!narrate; e.currentTarget.classList.toggle("active", narrate);
+  if(!narrate && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  else if(narrate && cur>=0) speak(STEPS[cur].narr);
+});
+</script>
+</body>
+</html>

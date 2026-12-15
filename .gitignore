@@ -13,6 +13,9 @@ env/
 # Artefatos gerados pelo pipeline RAG (reproduzíveis via scripts 01–05)
 rag_data/
 
+# Editor (caminho do interpretador é específico da máquina)
+.vscode/
+
 # Sistema operacional
 Thumbs.db
 .DS_Store

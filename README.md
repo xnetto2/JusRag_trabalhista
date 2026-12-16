@@ -78,27 +78,12 @@ OpenRouter):
 python 08_evaluate.py --systems bm25_qwen,hybrid_qwen,hybrid_haiku --audit
 ```
 
-### Comparação de sistemas
+### Comparação de estratégias de *chunking* (eixo principal do estudo)
 
-Resultados sobre as 60 perguntas (*chunking* estrutural; `top-k=5`):
-
-| Sistema | Recuperação | Geração | ROUGE-L | BERTScore | % aprovado |
-|---|---|---|---|---|---|
-| `bm25_qwen` | BM25 | Qwen3-4B (local) | 0,384 | 0,745 | 66,7% |
-| `hybrid_qwen` | híbrida (RRF) | Qwen3-4B (local) | 0,391 | 0,750 | 66,7% |
-| `hybrid_haiku` | híbrida (RRF) | Claude Haiku 4.5 (OpenRouter) | 0,503 | 0,791 | 91,7% |
-
-A geração pelo **Haiku** supera o **Qwen3-4B local** nas três métricas, como
-esperado (modelo de API vs. 4B quantizado local). Ressalva: no `hybrid_haiku` o
-Haiku **gera e também audita** as respostas (mesma família de modelo), então o
-`% aprovado` de 91,7% deve ser lido com cautela; nos sistemas `*_qwen`, gerador
-(Qwen) e auditor (Haiku) são modelos distintos — avaliação mais independente.
-
-### Comparação de estratégias de *chunking*
-
-A tabela abaixo compara três estratégias de segmentação do corpus, mantendo fixos
-o pipeline (recuperação híbrida + Qwen3-4B local), o `top-k=5` e as 60 perguntas;
-varia-se apenas o *chunking*. Os índices fixos são gerados por
+O foco da avaliação é a **estratégia de recuperação/segmentação**, não o sistema
+gerador. A tabela abaixo compara três estratégias de *chunking* do corpus,
+mantendo fixos o pipeline (recuperação híbrida + Qwen3-4B local), o `top-k=5` e as
+60 perguntas; varia-se apenas o *chunking*. Os índices fixos são gerados por
 `05b_build_indexes_fixed.py` (`RecursiveCharacterTextSplitter` do LangChain).
 
 | Estratégia | Nº de chunks | ROUGE-L | BERTScore | % aprovado |
@@ -124,6 +109,23 @@ fidelidade (% aprovado), pois o `top-5` passa a cobrir menos enunciados distinto
 >   --documents rag_data/indexes_fixed_1000_200/chunks.parquet `
 >   --index-dir rag_data/indexes_fixed_1000_200 --label fixo_1000_200 --audit
 > ```
+
+### Comparação de sistemas
+
+De forma complementar, variando o **gerador** (com *chunking* estrutural e
+`top-k=5`):
+
+| Sistema | Recuperação | Geração | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|---|---|
+| `bm25_qwen` | BM25 | Qwen3-4B (local) | 0,384 | 0,745 | 66,7% |
+| `hybrid_qwen` | híbrida (RRF) | Qwen3-4B (local) | 0,391 | 0,750 | 66,7% |
+| `hybrid_haiku` | híbrida (RRF) | Claude Haiku 4.5 (OpenRouter) | 0,503 | 0,791 | 91,7% |
+
+A geração pelo **Haiku** supera o **Qwen3-4B local** nas três métricas, como
+esperado (modelo de API vs. 4B quantizado local). Ressalva: no `hybrid_haiku` o
+Haiku **gera e também audita** as respostas (mesma família de modelo), então o
+`% aprovado` de 91,7% deve ser lido com cautela; nos sistemas `*_qwen`, gerador
+(Qwen) e auditor (Haiku) são modelos distintos — avaliação mais independente.
 
 Os números dos temas IRR podem conter lacunas porque a tabela oficial não
 apresenta uma sequência contínua. O recorte considera os primeiros 50 registros

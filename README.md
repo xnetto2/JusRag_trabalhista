@@ -56,6 +56,18 @@ $env:ANTHROPIC_API_KEY="..."
 python 06_query_rag.py "pergunta" --generate --backend anthropic
 ```
 
+## Pipeline agêntico (LangGraph)
+
+Para rodar o fluxo completo com auditoria — recuperar → gerar (Qwen3-4B) → auditar
+(Claude Haiku 4.5) — use o grafo em `07_agent_graph.py`:
+
+```powershell
+python 07_agent_graph.py "pergunta"
+```
+
+A auditoria requer `OPENROUTER_API_KEY` no arquivo `.env` (veja `.env.example`);
+sem credencial, o passo de auditoria é apenas pulado.
+
 ## Saídas
 
 - `rag_data/inventario.json`: inventário e hashes dos PDFs;

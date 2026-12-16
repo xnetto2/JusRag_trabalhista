@@ -65,6 +65,50 @@ python 06_query_rag.py "pergunta" --generate --backend anthropic
 - `rag_data/indexes/bm25.json`: índice léxico;
 - `rag_data/indexes/embeddings.npy`: matriz vetorial normalizada.
 
+## Avaliação
+
+O conjunto de avaliação está em `avaliacao/perguntas_avaliacao.csv`: 60 perguntas
+com resposta de referência (*gold*) — 18 Súmulas, 18 OJs, 18 teses de IRR e 6
+negativas (fora do corpus, para testar fidelidade/alucinação). O `08_evaluate.py`
+roda as perguntas em cada sistema e calcula **ROUGE-L**, **BERTScore** e o
+**% de respostas aprovadas** por uma auditoria independente (Claude Haiku 4.5 via
+OpenRouter):
+
+```powershell
+python 08_evaluate.py --systems bm25_qwen,hybrid_qwen,hybrid_api --audit
+```
+
+### Comparação de estratégias de *chunking*
+
+A tabela abaixo compara três estratégias de segmentação do corpus, mantendo fixos
+o pipeline (recuperação híbrida + Qwen3-4B local), o `top-k=5` e as 60 perguntas;
+varia-se apenas o *chunking*. Os índices fixos são gerados por
+`05b_build_indexes_fixed.py` (`RecursiveCharacterTextSplitter` do LangChain).
+
+| Estratégia | Nº de chunks | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|---|
+| Estrutural (1 enunciado = 1 chunk) | 150 | 0,391 | 0,750 | 66,7% |
+| Fixo 1000 / 200 caracteres | 204 | 0,390 | 0,747 | 73,3% |
+| Fixo 500 / 75 caracteres | 302 | 0,381 | 0,749 | 61,7% |
+
+Em ROUGE-L e BERTScore as três estratégias praticamente **empatam** (diferenças
+~0,01, dentro do ruído para n=60). O *chunking* **estrutural** é, portanto,
+competitivo com o fixo ajustado e ainda preserva a **citação limpa ao enunciado**
+— justificativa para adotá-lo num corpus já pré-segmentado em unidades curtas
+(Súmulas, OJs e teses de IRR). A fragmentação agressiva (500/75) reduziu a
+fidelidade (% aprovado), pois o `top-5` passa a cobrir menos enunciados distintos.
+
+> Observações: BERTScore reportado sem *baseline rescaling* (valores em escala
+> crua); as referências *gold* ainda estão em revisão pelo grupo. Reprodução dos
+> índices fixos, p. ex.:
+>
+> ```powershell
+> python 05b_build_indexes_fixed.py --chunk-size 1000 --overlap 200
+> python 08_evaluate.py --systems hybrid_qwen `
+>   --documents rag_data/indexes_fixed_1000_200/chunks.parquet `
+>   --index-dir rag_data/indexes_fixed_1000_200 --label fixo_1000_200 --audit
+> ```
+
 Os números dos temas IRR podem conter lacunas porque a tabela oficial não
 apresenta uma sequência contínua. O recorte considera os primeiros 50 registros
 identificados, e não os temas numerados estritamente de 1 a 50.

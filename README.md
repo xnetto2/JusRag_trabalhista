@@ -75,8 +75,24 @@ roda as perguntas em cada sistema e calcula **ROUGE-L**, **BERTScore** e o
 OpenRouter):
 
 ```powershell
-python 08_evaluate.py --systems bm25_qwen,hybrid_qwen,hybrid_api --audit
+python 08_evaluate.py --systems bm25_qwen,hybrid_qwen,hybrid_haiku --audit
 ```
+
+### Comparação de sistemas
+
+Resultados sobre as 60 perguntas (*chunking* estrutural; `top-k=5`):
+
+| Sistema | Recuperação | Geração | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|---|---|
+| `bm25_qwen` | BM25 | Qwen3-4B (local) | 0,384 | 0,745 | 66,7% |
+| `hybrid_qwen` | híbrida (RRF) | Qwen3-4B (local) | 0,391 | 0,750 | 66,7% |
+| `hybrid_haiku` | híbrida (RRF) | Claude Haiku 4.5 (OpenRouter) | 0,503 | 0,791 | 91,7% |
+
+A geração pelo **Haiku** supera o **Qwen3-4B local** nas três métricas, como
+esperado (modelo de API vs. 4B quantizado local). Ressalva: no `hybrid_haiku` o
+Haiku **gera e também audita** as respostas (mesma família de modelo), então o
+`% aprovado` de 91,7% deve ser lido com cautela; nos sistemas `*_qwen`, gerador
+(Qwen) e auditor (Haiku) são modelos distintos — avaliação mais independente.
 
 ### Comparação de estratégias de *chunking*
 

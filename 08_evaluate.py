@@ -2,9 +2,9 @@
 ROUGE-L e BERTScore contra a resposta de referência (gold).
 
 Sistemas disponíveis (combinação de recuperação x geração):
-  bm25_qwen    -> recuperação BM25        + geração Qwen3-4B (local)
-  hybrid_qwen  -> recuperação híbrida RRF + geração Qwen3-4B (local)   [padrão]
-  hybrid_api   -> recuperação híbrida RRF + geração via OpenRouter (Haiku)
+  bm25_qwen     -> recuperação BM25        + geração Qwen3-4B (local)
+  hybrid_qwen   -> recuperação híbrida RRF + geração Qwen3-4B (local)   [padrão]
+  hybrid_haiku  -> recuperação híbrida RRF + geração Claude Haiku 4.5 (OpenRouter)
 
 Uso:
   python 08_evaluate.py                         # hybrid_qwen, 60 perguntas
@@ -26,7 +26,7 @@ OUT_DIR = Path("avaliacao/resultados")
 SYSTEMS = {
     "bm25_qwen": ("bm25", "qwen"),
     "hybrid_qwen": ("hybrid", "qwen"),
-    "hybrid_api": ("hybrid", "api"),
+    "hybrid_haiku": ("hybrid", "api"),
 }
 
 

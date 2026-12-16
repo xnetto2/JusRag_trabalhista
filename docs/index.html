@@ -112,7 +112,8 @@
     <p class="sub">Um pipeline <strong>RAG</strong> (Retrieval-Augmented Generation) sobre a jurisprudência
     trabalhista do TST — Súmulas, Orientações Jurisprudenciais e teses de IRR. Veja abaixo, animado,
     o caminho completo: da <span style="color:var(--idx)">indexação</span> à
-    <span style="color:var(--con)">consulta</span> e à <span style="color:var(--ava)">avaliação</span>.</p>
+    <span style="color:var(--con)">consulta</span> — com geração local e <span style="color:var(--con)">auditoria independente</span> —
+    e à <span style="color:var(--ava)">avaliação</span>.</p>
     <div class="links">
       <a class="btn primary" href="https://github.com/xnetto2/JusRag_trabalhista">★ Repositório no GitHub</a>
       <a class="btn" href="#como-funciona">Como funciona</a>
@@ -135,7 +136,7 @@
         </div>
         <button class="ctl" id="btnNarr" title="Narrar com voz">🔊 Narrar</button>
         <div class="spacer"></div>
-        <span class="nowplaying" id="nowPlaying">Etapa 1 / 12</span>
+        <span class="nowplaying" id="nowPlaying">Etapa 1 / 13</span>
       </div>
       <div class="progress"><i id="progBar"></i></div>
 
@@ -172,11 +173,12 @@
       <p>Executada <b>uma vez</b>, offline. Os PDFs do TST são inventariados, extraídos página a página,
       transformados em 150 documentos canônicos (50 Súmulas + 50 OJs + 50 teses IRR), validados e indexados
       em dois índices: <b>BM25</b> (léxico) e <b>embeddings</b> vetoriais.</p></div>
-    <div class="card"><h3 style="color:var(--con)">2 · Consulta</h3>
-      <p>A cada pergunta: busca léxica (BM25) e busca semântica (vetorial) correm em paralelo; os rankings
-      são combinados por <b>RRF</b> (Reciprocal Rank Fusion) no modo híbrido, selecionando o <b>top-5</b>.
-      O contexto fundamenta o prompt e a resposta é gerada localmente pelo <b>Qwen3-4B</b>
-      (GGUF, via llama.cpp; com o <b>Claude Haiku 4.5</b>, via API, como alternativa).</p></div>
+    <div class="card"><h3 style="color:var(--con)">2 · Consulta &amp; Auditoria</h3>
+      <p>A cada pergunta: busca léxica (BM25) e semântica (vetorial) em paralelo, combinadas por <b>RRF</b>
+      (top-5). O contexto fundamenta o prompt e a resposta é gerada localmente pelo <b>Qwen3-4B</b>
+      (GGUF/llama.cpp). Em seguida, um <b>auditor independente — Claude Haiku 4.5 via OpenRouter</b> —
+      verifica fidelidade ao contexto, citações e alucinações, emitindo um veredicto
+      (aprovado / com ressalvas / reprovado). Orquestração em <b>LangGraph</b>.</p></div>
     <div class="card"><h3 style="color:var(--ava)">3 · Avaliação</h3>
       <p>Um conjunto de perguntas de referência permite medir a qualidade da recuperação e das respostas,
       realimentando ajustes de parâmetros (pesos, top-k, modelo de embeddings) — o ciclo de melhoria contínua.</p></div>
@@ -203,7 +205,11 @@ python 06_query_rag.py "sua pergunta" --generate
 
 # Alternativa: geração via API Anthropic
 $env:ANTHROPIC_API_KEY="..."
-python 06_query_rag.py "sua pergunta" --generate --backend anthropic</code></pre>
+python 06_query_rag.py "sua pergunta" --generate --backend anthropic
+
+# Pipeline agêntico (LangGraph): recuperar -> Qwen3-4B -> auditoria Haiku
+# Requer OPENROUTER_API_KEY no arquivo .env para a auditoria
+python 07_agent_graph.py "sua pergunta"</code></pre>
 
   <h2 class="secttl">Stack técnica</h2>
   <table>
@@ -213,6 +219,8 @@ python 06_query_rag.py "sua pergunta" --generate --backend anthropic</code></pre
     <tr><td>Busca semântica</td><td>embeddings <code>paraphrase-multilingual-mpnet-base-v2</code> (similaridade de cosseno)</td></tr>
     <tr><td>Fusão (híbrido)</td><td>Reciprocal Rank Fusion (RRF), top-5</td></tr>
     <tr><td>Geração</td><td>local · <code>Qwen3-4B</code> (GGUF Q4_K_M, llama.cpp) &nbsp;·&nbsp; alternativa: API Anthropic <code>claude-haiku-4-5</code></td></tr>
+    <tr><td>Auditoria</td><td><code>Claude Haiku 4.5</code> via OpenRouter — fidelidade, citações e alucinações; veredicto estruturado</td></tr>
+    <tr><td>Orquestração</td><td><code>LangGraph</code> — grafo recuperar → gerar → auditar</td></tr>
   </table>
 
   <footer>
@@ -231,7 +239,8 @@ const STEPS = [
   {lane:"con", k:"retrieval", t:"Busca dupla", d:"BM25 ∥ vetorial", narr:"Duas buscas correm em paralelo: a busca léxica por BM25 e a busca semântica pelos embeddings vetoriais."},
   {lane:"con", k:"fusion", t:"Fusão RRF", d:"híbrido → top-5", narr:"No modo híbrido, os dois rankings são combinados por Reciprocal Rank Fusion, selecionando os cinco documentos mais relevantes."},
   {lane:"con", k:"prompt", t:"Prompt fundamentado", d:"contexto + pergunta", narr:"Os trechos recuperados, com suas fontes e páginas, montam um prompt fundamentado junto da pergunta."},
-  {lane:"con", k:"generate", t:"Geração", d:"Qwen3-4B (local)", narr:"A resposta é gerada pelo modelo Qwen3 de 4 bilhões de parâmetros, executado localmente via llama.cpp em formato GGUF, ancorada no contexto recuperado e citando as fontes; o Claude Haiku 4.5, via API Anthropic, é a alternativa disponível."},
+  {lane:"con", k:"generate", t:"Geração", d:"Qwen3-4B (local)", narr:"A resposta é gerada pelo modelo Qwen3 de 4 bilhões de parâmetros, executado localmente via llama.cpp em formato GGUF, ancorada no contexto recuperado e citando as fontes."},
+  {lane:"con", k:"audit", t:"Auditoria", d:"Haiku via OpenRouter", narr:"A resposta gerada passa por uma auditoria independente feita pelo Claude Haiku 4.5, acessado via OpenRouter. O auditor confere a fidelidade ao contexto, a correção das citações e a ausência de alucinações, emitindo um veredicto estruturado: aprovado, aprovado com ressalvas ou reprovado. A separação entre gerador local e auditor externo reforça a rastreabilidade, já que um modelo não avalia a si mesmo."},
   {lane:"ava", k:"golden", t:"Perguntas-referência", d:"conjunto de teste", narr:"Fase de avaliação. Um conjunto de perguntas de referência serve de gabarito para medir o sistema."},
   {lane:"ava", k:"metrics", t:"Métricas & ajustes", d:"ciclo de melhoria", narr:"As respostas e a recuperação são avaliadas, realimentando ajustes de pesos, top-k e modelo — o ciclo de melhoria contínua."}
 ];

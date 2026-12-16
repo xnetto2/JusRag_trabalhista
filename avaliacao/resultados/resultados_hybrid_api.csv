@@ -1,0 +1,451 @@
+﻿id;tipo;rougeL;bertscore_f1;veredicto;resposta_gerada
+S01;sumula;0.7407;0.8703;APROVADO;"# Resposta
+
+Conforme a **Súmula 1 do TST**, quando a intimação ocorre numa sexta-feira (ou a publicação com efeito de intimação é feita nesse dia), o prazo judicial será contado **da segunda-feira imediata, inclusive**, salvo se não houver expediente, caso em que fluirá no dia útil que se seguir."
+S02;sumula;0.7059;0.8084;APROVADO;"# Resposta
+
+Sim, é devida a gratificação natalina proporcional quando o contrato cessa por aposentadoria do trabalhador antes de dezembro.
+
+**Fonte:** **Súmula 3 do TST** (cancelada pela Res. 121/2003)
+
+**Texto:** ""É devida a gratificação natalina proporcional (Lei nº 4.090, de 1962) na cessação da relação de emprego resultante da aposentadoria do trabalhador, ainda que verificada antes de dezembro."""
+S03;sumula;0.4564;0.7645;APROVADO;"# Resposta
+
+Conforme a **Súmula 6, item II** (TST), cancelado por perda de eficácia a partir de 11.11.2017 pela Lei 13.467/2017:
+
+> ""Para efeito de equiparação de salários em caso de trabalho igual, **conta-se o tempo de serviço na função e não no emprego**.""
+
+Portanto, o tempo de serviço considerado na equiparação salarial por trabalho igual é **o da função**, não o do emprego.
+
+**Observação importante:** Este item foi cancelado por perda de eficácia em 11.11.2017 com a entrada em vigor da Lei 13.467/2017 (Reforma Trabalhista), conforme consta na Resolução 225/2025."
+S04;sumula;0.3896;0.7537;APROVADO;"# Resposta
+
+**Não.** A ausência do reclamante à audiência, quando adiada a instrução após contestada a ação, **não importa arquivamento do processo**.
+
+**Fundamento:** Súmula 9 (TST) - ""A ausência do reclamante, quando adiada a instrução após contestada a ação em audiência, não importa arquivamento do processo.""
+
+Além disso, complementarmente, o Incidente de Resolução de Conflitos (IRR) 64 esclarece que não configura cerceio de defesa o ato de indeferir adiamento da audiência quando a parte, intimada previamente, não apresenta o rol de testemunhas e não justifica sua ausência, diante da previsão de comparecimento espontâneo (art. 825 da CLT)."
+S05;sumula;0.4789;0.7895;APROVADO;"# Resposta
+
+**Não.** As anotações feitas pelo empregador na carteira de trabalho **não geram presunção absoluta**.
+
+## Fundamentação
+
+Conforme estabelecido pela **Súmula 12 do TST** e reafirmado pelo **IRR nº 240** (RR-0010173-11.2023.5.03.0021, Tribunal Pleno, publicado em 02.09.2025):
+
+- As anotações apostas pelo empregador na carteira profissional do empregado geram presunção apenas **""juris tantum""** (relativa), e não ""juris et de jure"" (absoluta).
+
+Isso significa que as anotações constituem presunção relativa, podendo ser contestadas e afastadas mediante prova em contrário pelo empregado."
+S06;sumula;0.7551;0.8335;APROVADO;"# Resposta
+
+Conforme a **Súmula 14 do TST** (redação atual, Res. 121/2003):
+
+Reconhecida a culpa recíproca na rescisão do contrato de trabalho (art. 484 da CLT), o empregado tem direito a **50% (cinquenta por cento)** do valor de:
+
+- Aviso prévio
+- Décimo terceiro salário
+- Férias proporcionais"
+S07;sumula;0.5895;0.8352;APROVADO;"Com base no contexto fornecido:
+
+**Súmula 17 (TST)**: ""O adicional de insalubridade devido a empregado que, por força de lei, convenção coletiva ou sentença normativa, percebe salário profissional será sobre este calculado.""
+
+Portanto, para o empregado que recebe salário profissional, o adicional de insalubridade é calculado **sobre o salário profissional**."
+S08;sumula;0.4320;0.8004;APROVADO_COM_RESSALVAS;"# Resposta
+
+Sim. De acordo com a **Súmula 20 (TST)**, presume-se em fraude à lei a resilição contratual quando, não obstante o pagamento da indenização de antiguidade, o empregado permaneceu prestando serviço ou tiver sido, em curto prazo, readmitido.
+
+Essa presunção de fraude à lei visa coibir a prática de rescisões aparentes, onde o empregador paga a indenização mas mantém ou retoma rapidamente o vínculo de trabalho com o empregado."
+S09;sumula;0.7879;0.8631;APROVADO;"# Resposta
+
+**Não.** De acordo com a **Súmula 23 do TST**, não se conhece de recurso de revista ou de embargos quando a decisão recorrida resolver determinado item do pedido por diversos fundamentos e a jurisprudência transcrita não abranger a todos.
+
+**Fonte:** Súmula 23 (TST), mantida pela Res. 121/2003."
+S10;sumula;0.4144;0.7360;APROVADO;"# Resposta
+
+Sim, de acordo com a **SUM-26 (TST)**, a despedida sem justo motivo presume-se obstativa à estabilidade quando o empregado alcançar **nove anos de serviço** na empresa.
+
+A Súmula 26 estabelece: *""Presume-se obstativa à estabilidade a despedida, sem justo motivo, do empregado que alcançar nove anos de serviço na empresa.""*
+
+**Observação importante**: Esta súmula foi **cancelada pela Resolução 121/2003**, portanto não possui mais vigência como orientação jurisprudencial do TST."
+S11;sumula;0.6408;0.8369;APROVADO;"De acordo com a **Súmula 28 do TST** (item consultado):
+
+**No caso de se converter a reintegração em indenização dobrada, o direito aos salários é assegurado até a data da primeira decisão que determinou essa conversão.**
+
+Esta é a redação atual da Súmula 28, conforme Resolução 121/2003, publicada no DJ de 19, 20 e 21.11.2003."
+S12;sumula;0.1185;0.6720;APROVADO;"O contexto fornecido não contém informações suficientes para responder diretamente se é cabível aviso prévio na despedida indireta.
+
+As fontes apresentam orientações sobre aviso prévio em casos de:
+- Aviso prévio cumprido em casa (OJ-SDI1-14)
+- Aviso prévio e cessação de atividade da empresa (SUM-44)
+- Reajustamento salarial durante aviso prévio (SUM-5)
+- Efeitos do aviso prévio indenizado (OJ-SDI1-40)
+
+Porém, nenhum desses enunciados aborda especificamente a despedida indireta e sua relação com o aviso prévio.
+
+**Para responder adequadamente, seria necessário acessar normas ou súmulas que tratem especificamente de despedida indireta e seus efeitos rescisórios.**"
+S13;sumula;0.4554;0.7934;APROVADO_COM_RESSALVAS;"# Resposta
+
+**Sim, o empregado rural tem direito à gratificação natalina.**
+
+Conforme a **SÚMULA 34 (TST)**, que, embora tenha sido cancelada pela Resolução 121/2003, mantém em seu histórico a redação original:
+
+> ""A gratificação natalina, instituída pela Lei nº 4.090, de 1962, é devida ao empregado rural.""
+
+Esta súmula foi originalmente aprovada pela RA 57/1970 e confirmava expressamente o direito do empregado rural à gratificação natalina."
+S14;sumula;0.7342;0.7972;APROVADO;"# Resposta
+
+Com base no contexto fornecido, especificamente na **SÚMULA 37 (TST)**, o prazo para recurso da parte que não comparece à audiência de julgamento, apesar de notificada, **conta-se da intimação da sentença**.
+
+**Fonte:** SUM-37, Sumula_OJs.pdf p.19"
+S15;sumula;0.6269;0.8102;APROVADO;"Sim, os empregados que operam em bomba de gasolina têm direito ao adicional de periculosidade.
+
+**Fonte:** Súmula 39 (TST) - Periculosidade (mantida pela Resolução 121/2003)
+
+**Fundamento legal:** Lei nº 2.573, de 15.08.1955"
+S16;sumula;0.4511;0.7509;APROVADO_COM_RESSALVAS;"# Resposta
+
+**Não.** Decisões superadas por jurisprudência iterativa, notória e atual do Pleno **não ensejam** o conhecimento de revista ou embargos.
+
+**Fundamento:** SÚMULA 42 (TST) - que estabelece: ""Não ensejam o conhecimento de revista ou de embargos decisões superadas por iterativa, notória e atual jurisprudência do Pleno.""
+
+**Observação:** A Súmula 42 encontra-se **cancelada** (Res. 121/2003), tendo sido revista pela Súmula nº 333. Portanto, embora o texto respondesse à pergunta conforme o contexto fornecido, é importante notar que esta orientação não está mais em vigor."
+S17;sumula;0.3830;0.7687;APROVADO;"# Resposta
+
+Sim, a remuneração de horas extras habituais integra o cálculo do 13º salário.
+
+## Fundamentação:
+
+**SÚMULA 45 (TST)**: ""A remuneração do serviço suplementar, habitualmente prestado, integra o cálculo da gratificação natalina prevista na Lei nº 4.090, de 13.07.1962.""
+
+Além disso, o **IRR 9 (Tribunal Pleno)** reafirma que a majoração do valor do repouso semanal remunerado, decorrente da integração das horas extras habituais, deve repercutir no cálculo das demais parcelas que têm como base de cálculo o salário, incluindo expressamente a gratificação natalina (13º salário), não configurando ""bis in idem""."
+S18;sumula;0.1497;0.6511;APROVADO;"Com base no contexto fornecido, **não há informação que responda adequadamente à pergunta sobre o momento processual em que a compensação deve ser arguida**.
+
+O contexto traz apenas:
+
+- **SÚMULA 18 (TST)** e **IRR 241**: Indicam que a compensação na Justiça do Trabalho está **restrita a dívidas de natureza trabalhista**, mas não especificam o momento processual para arguição.
+
+Para responder com precisão sobre o momento processual (se deve ser arguida na contestação, em defesa, antes de sentença, etc.), seria necessário consultar outras fontes normativas, como a CLT, CPC ou outras jurisprudências específicas sobre procedimento processual trabalhista que não estão no contexto fornecido.
+
+**Declaro que o contexto não basta para responder adequadamente à pergunta.**"
+O01;oj;0.4630;0.7815;APROVADO;"# Resposta
+
+**Sim.** De acordo com a **OJ-SDI1-6**, quando a jornada é prorrogada após ser cumprida integralmente no período noturno, é devido também o adicional noturno quanto às horas prorrogadas.
+
+A orientação fundamenta-se na exegese do art. 73, § 5º, da CLT.
+
+**Observação:** Esta OJ foi cancelada em decorrência da nova redação conferida à Súmula nº 60 (Res. 129/2005)."
+O02;oj;0.4390;0.7591;APROVADO;"# Resposta
+
+**SIM, cabe remessa necessária (de ofício) em processo de alçada quando a decisão é contrária à entidade pública.**
+
+Conforme a **OJ-SDI1-9**, que trata de alçada e decisão contrária à entidade pública:
+
+> ""Tratando-se de decisão contrária à entidade pública, cabível a remessa de ofício mesmo de processo de alçada.""
+
+Esta orientação jurisprudencial foi inserida originalmente em 07.11.1994 e mantida conforme Resolução 129/2005."
+O03;oj;0.8814;0.9088;APROVADO;"# Resposta
+
+De acordo com a **OJ-SDI1-12**, os efeitos financeiros decorrentes da anistia concedida pela Emenda Constitucional nº 26/1985 contam-se **desde a data da sua promulgação**."
+O04;oj;0.4912;0.8184;APROVADO;"# Resposta
+
+Conforme a **OJ-SDI1-14**, no caso de aviso prévio cumprido em casa, o prazo para pagamento das verbas rescisórias é **até o décimo dia da notificação de despedida** (ou notificação da demissão).
+
+**Observação:** Esta orientação jurisprudencial foi cancelada por perda de eficácia a partir de 11.11.2017, pela Lei 13.467/2017."
+O05;oj;0.8491;0.9044;APROVADO;"# Resposta
+
+Não. De acordo com a **OJ-SDI1-17**, quando os adicionais AP, ADI ou AFR, somados ou considerados isoladamente, equivalem a 1/3 do salário do cargo efetivo (art. 224, § 2º, da CLT), o empregado ocupante de cargo de confiança do Banco do Brasil **é excluído da jornada de 6 horas**."
+O06;oj;0.4507;0.7756;APROVADO_COM_RESSALVAS;"# Resposta
+
+Não. Pequenos excessos de até cinco minutos antes e depois da jornada **não geram pagamento de horas extras**.
+
+## Fundamentos:
+
+**OJ-SDI1-23** (cancelada em 2005, convertida na Súmula nº 366):
+> ""Não é devido o pagamento de horas extras relativamente aos dias em que o excesso de jornada não ultrapassa de cinco minutos antes e/ou após a duração normal do trabalho.""
+
+**IRR 14** (Acórdão publicado em 10/5/2019):
+> ""A redução eventual e ínfima do intervalo intrajornada, assim considerada aquela de até 5 (cinco) minutos no total, somados os do início e término do intervalo, decorrentes de pequenas variações de sua marcação nos controles de ponto, não atrai a incidência do artigo 71, § 4º, da CLT.""
+
+## Ressalva importante:
+
+Se ultrapassado o limite de 5 (cinco) minutos, **a totalidade do tempo que exceder a jornada normal será considerada como hora extra**."
+O07;oj;0.5758;0.8251;APROVADO;"Sim, a Justiça do Trabalho é competente para julgar pedido de complementação de pensão formulado pela viúva de ex-empregado.
+
+**Fundamento:** OJ-SDI1-26 (Orientação Jurisprudencial da Primeira Subseção de Dissídios Individuais nº 26), que estabelece:
+
+> ""A Justiça do Trabalho é competente para apreciar pedido de complementação de pensão postulada por viúva de ex-empregado, por se tratar de pedido que deriva do contrato de trabalho.""
+
+Essa orientação foi inserida em 01.02.1995 e mantida pela Resolução 129/2005."
+O08;oj;0.5116;0.8242;APROVADO;"# Resposta
+
+**Sim, incide correção monetária sobre as diferenças salariais dos servidores das universidades federais decorrentes da Lei nº 7.596/87.**
+
+## Fundamentação
+
+**OJ-SDI1-28** (Orientação Jurisprudencial da SBDI-I):
+
+> ""Incide correção monetária sobre as diferenças salariais dos servidores das universidades federais, decorrentes da aplicação retroativa dos efeitos financeiros assegurados pela Lei nº 7.596/87, pois a correção monetária tem como escopo único minimizar a desvalorização da moeda em decorrência da corrosão inflacionária.""
+
+A correção monetária é devida porque sua finalidade é compensar exclusivamente os efeitos da inflação sobre o valor das verbas salariais, restaurando o poder de compra original das diferenças devidas."
+O09;oj;0.5897;0.8374;APROVADO;"# Resposta
+
+**Sim, é necessária a comunicação da entidade sindical ao empregador.**
+
+Conforme a **OJ-SDI1-34**, é indispensável a comunicação, pela entidade sindical, ao empregador, na forma do § 5º, do art. 543, da CLT, para que o dirigente sindical tenha direito à estabilidade provisória."
+O10;oj;0.4248;0.7923;APROVADO;"# Resposta
+
+**Não.** A decisão de turma que, examinando premissas concretas de especificidade da divergência colacionada no apelo revisional, conclui pelo conhecimento ou desconhecimento do recurso **não ofende o art. 896 da CLT**.
+
+**Fonte:** OJ-SDI1-37, Sumula_OJs.pdf p.187
+
+**Observação:** Esta orientação jurisprudencial foi cancelada em decorrência da nova redação conferida à Súmula nº 296 (Res. 129/2005)."
+O11;oj;0.8030;0.8556;APROVADO;"# Resposta
+
+**Não.** De acordo com a **OJ-SDI1-39**, a Lei nº 4.950/66 **não estipula a jornada reduzida para os engenheiros**, mas apenas estabelece o salário mínimo da categoria para uma jornada de 6 horas.
+
+A orientação jurisprudencial esclarece que não há horas extras, salvo as excedentes à 8ª hora, desde que seja respeitado o salário mínimo/horário da categoria."
+O12;oj;0.5104;0.7864;APROVADO;"# Resposta
+
+**Não.** O cálculo da multa de 40% do FGTS **não deve considerar a projeção do aviso prévio indenizado**.
+
+## Fundamentos:
+
+**OJ-SDI1-42, item II**: ""O cálculo da multa de 40% do FGTS deverá ser feito com base no saldo da conta vinculada na data do efetivo pagamento das verbas rescisórias, **desconsiderada a projeção do aviso prévio indenizado, por ausência de previsão legal**.""
+
+**IRR-255**: Reafirma o entendimento do item II da OJ-SDI1-42.
+
+A razão é que **a projeção do contrato pela concessão do aviso prévio indenizado tem efeitos limitados apenas às vantagens econômicas do período de pré-aviso** (OJ-SDI1-40), não se estendendo ao FGTS, por **ausência de previsão legal** nesse sentido."
+O13;oj;0.6292;0.8583;APROVADO;"# Resposta
+
+**Sim.** De acordo com a **OJ-SDI1-33**, o carimbo do banco recebedor na guia de comprovação do recolhimento das custas supre a ausência de autenticação mecânica.
+
+Assim, a ausência de autenticação mecânica não caracteriza irregularidade no recolhimento das custas processuais quando há o carimbo do banco na guia."
+O14;oj;0.6829;0.8578;APROVADO;"# Resposta
+
+Sim, cópia não autenticada de instrumento normativo tem valor probatório.
+
+Conforme a **OJ-SDI1-36**, o instrumento normativo em cópia não autenticada possui valor probante, **desde que não haja impugnação ao seu conteúdo**, eis que se trata de documento comum às partes."
+O15;oj;0.8632;0.9284;APROVADO;"# Resposta
+
+Sim. De acordo com a **OJ-SDI1-41**, preenchidos todos os pressupostos para a aquisição de estabilidade decorrente de acidente ou doença profissional, ainda durante a vigência do instrumento normativo, o empregado goza de estabilidade mesmo após o término da vigência deste."
+O16;oj;0.5825;0.7997;APROVADO;"# Resposta
+
+De acordo com o contexto fornecido:
+
+**OJ-SDI1-43** estabelece que:
+
+> ""A conversão de salários de cruzeiros para cruzados, nos termos do Decreto-Lei nº 2.284/86, **não afronta direito adquirido dos empregados**.""
+
+Portanto, segundo essa Orientação Jurisprudencial, a conversão de salários de cruzeiros para cruzados pelo Decreto-Lei nº 2.284/86 **não violou** direito adquirido dos empregados."
+O17;oj;0.4909;0.7834;APROVADO;"# Resposta
+
+Conforme a **OJ-SDI1-44**, relativa a Gestante. Salário Maternidade:
+
+- **Duração**: 120 dias
+- **Responsabilidade pelo período acrescido**: O empregador arca com o pagamento do período acrescido pela Constituição Federal de 1988
+
+A Orientação Jurisprudencial deixa claro que o salário maternidade de 120 dias é devido desde a promulgação da CF/1988, sendo de responsabilidade do empregador o pagamento referente à ampliação do período concedida pela Carta Magna."
+O18;oj;0.4630;0.7943;APROVADO;"# Resposta
+
+Sim, o adicional de insalubridade integra a base de cálculo das horas extras.
+
+## Fundamentação
+
+**OJ-SDI1-47** estabelece claramente que:
+
+> ""A base de cálculo da hora extra é o resultado da soma do salário contratual mais o adicional de insalubridade.""
+
+Essa orientação jurisprudencial foi alterada pela Resolução 148/2008 e deixa expresso que o adicional de insalubridade compõe a base de cálculo para fins de remuneração das horas extras trabalhadas."
+I01;irr;0.4783;0.7284;APROVADO;"# Resposta
+
+Com base no contexto, a resposta depende das circunstâncias:
+
+## **IRR 1** (RR-184400-89.2013.5.13.0008 e IRR-243000-58.2013.5.13.0023)
+
+**Sim, caracteriza dano moral in re ipsa quando:**
+- A exigência não se justificar em razão de previsão legal, da natureza do ofício ou do grau especial de fidúcia exigido (3ª tese)
+- Traduzir tratamento discriminatório (1ª tese)
+
+**Não caracteriza dano moral quando:**
+- Amparada em expressa previsão legal ou justificada pela natureza do ofício ou grau especial de fidúcia, como no caso de: empregados domésticos, cuidadores de menores/idosos/deficientes, motoristas rodoviários de carga, agroindústria, bancários, trabalhadores com substâncias tóxicas/entorpecentes/armas, e trabalhadores com informações sigilosas (2ª tese)
+
+A indenização é devida **independentemente de o candidato ter ou não sido admitido** (3ª tese)."
+I02;irr;0.3656;0.7709;APROVADO;"# Resposta
+
+**Não.** Nas ações trabalhistas ajuizadas antes da Lei nº 13.467/2017, **não cabem honorários advocatícios por mera sucumbência**.
+
+## Fundamentação
+
+Conforme a **IRR 3 (Tribunal Pleno)**, especificamente em seu item 1:
+
+> ""Nas lides decorrentes da relação de emprego, os honorários advocatícios, com relação às ações ajuizadas no período anterior ao início de vigência da Lei nº 13.467/2017, somente são cabíveis na hipótese prevista no artigo 14 da Lei nº 5.584/70 e na Súmula nº 219, item I, do TST [...] revelando-se **incabível a condenação da parte vencida ao pagamento dessa verba honorária seja pela mera sucumbência**, seja a título de indenização por perdas e danos, seja pela simples circunstância de a parte ser beneficiária da justiça gratuita.""
+
+Além disso, o item 7 da mesma decisão reforça que a condenação em honorários advocatícios sucumbenciais do artigo 791-A da CLT **aplica-se apenas às ações propostas a partir de 11 de novembro de 2017**."
+I03;irr;0.4103;0.7476;APROVADO;"# Resposta
+
+Não. De acordo com a **IRR-190-53.2015.5.03.0090 (Acórdão publicado em 19/10/2018), tese jurídica nº 1**, a exclusão de responsabilidade solidária ou subsidiária por obrigação trabalhista, a que se refere a Orientação Jurisprudencial nº 191 da SbDI-1 do TST, **não se restringe a pessoa física ou micro e pequenas empresas**.
+
+Essa exclusão compreende **igualmente empresas de médio e grande porte e entes públicos** (decidido por unanimidade).
+
+A **tese jurídica nº 3** do mesmo acórdão reafirma que não é compatível com a OJ nº 191 jurisprudência que amplie a responsabilidade do dono da obra excepcionando apenas ""a pessoa física ou micro e pequenas empresas""."
+I04;irr;0.4795;0.7851;APROVADO;"# Resposta
+
+Conforme **IRR 9 (Tribunal Pleno)**, publicado em 31/3/2023:
+
+**Sim, a majoração do RSR repercute** nas demais parcelas que têm como base de cálculo o salário (férias, gratificação natalina, aviso prévio e FGTS).
+
+**Não há bis in idem**, pois a jurisprudência vinculante expressamente afasta essa alegação quando a majoração do repouso semanal remunerado, decorrente da integração das horas extras habituais, incide no cálculo dessas demais parcelas.
+
+**Aplicabilidade temporal:** Item II do precedente estabelece que essa orientação será aplicada às horas extras trabalhadas a partir de **20/3/2023**."
+I05;irr;0.3151;0.7764;APROVADO;"# Resposta
+
+Conforme **IRR 12**, item 1:
+
+A supressão de parcela prevista em lei estadual/municipal equiparada a regulamento de empresa sujeita-se à **prescrição total**, nos termos da Súmula 294 deste Tribunal.
+
+**Fundamentação:** As leis estaduais e municipais referentes às relações trabalhistas no âmbito das empresas são equiparadas a regulamentos de empresas, em face da competência privativa da União para legislar sobre Direito do Trabalho. Consequentemente, pretensões originadas em alterações nelas promovidas, consistentes em supressão de parcelas devidas a empregados, são sujeitas à prescrição total."
+I06;irr;0.2902;0.7409;APROVADO;"# Resposta
+
+Sim, o carteiro motorizado da ECT pode acumular o Adicional de Atividade de Distribuição e/ou Coleta Externa (AADC) com o adicional de periculosidade.
+
+Conforme a **IRR 15** (IRR-1757-68.2015.5.06.0371, Tribunal Pleno, publicado em 3/12/2021), transitado em julgado:
+
+> ""Diante das naturezas jurídicas diversas do Adicional de Atividade de Distribuição e/ou Coleta Externa - AADC previsto no PCCS/2008 da ECT e do Adicional de Periculosidade estatuído pelo § 4° do art. 193 da CLT, define-se que, para os empregados da ECT que se enquadram nas hipóteses de pagamento dos referidos adicionais, o AADC e o adicional de periculosidade, percebido por carteiro motorizado que faz uso de motocicleta, podem ser recebidos cumulativamente.""
+
+A decisão baseia-se na **diversidade de naturezas jurídicas** dos dois adicionais, permitindo assim o acúmulo quando preenchidas as condições para cada um deles."
+I07;irr;0.4731;0.7870;APROVADO;"# Resposta
+
+Conforme a **IRR 18 (Tribunal Pleno)**, nas lides decorrentes da alegação de fraude sob o fundamento de ilicitude da terceirização de atividade-fim, o litisconsórcio passivo entre tomadora e prestadora é **necessário e unitário**.
+
+## Fundamentação:
+
+**Necessário** - porque é manifesto o interesse jurídico da empresa de terceirização em compor essas lides e defender seus interesses e posições, incluindo a validade dos contratos de prestação de serviços terceirizados e dos próprios contratos de trabalho celebrados.
+
+**Unitário** - pois o juiz terá que resolver a lide de maneira uniforme para ambas as empresas, sendo os vínculos materiais constituídos entre os atores da relação triangular de terceirização indivisíveis para efeito de análise de sua validade jurídica."
+I08;irr;0.3294;0.7512;APROVADO;"# Resposta
+
+**Sim.** De acordo com o **IRR 21 (Tribunal Pleno)**, enunciado I:
+
+> ""Independentemente de pedido da parte, o magistrado trabalhista tem o poder-dever de conceder o benefício da justiça gratuita aos litigantes que perceberem salário igual ou inferior a 40% (quarenta por cento) do limite máximo dos benefícios do Regime Geral de Previdência Social, conforme evidenciado nos autos""
+
+Portanto, o juiz do trabalho **pode e deve** conceder a justiça gratuita **de ofício** (independentemente de pedido da parte) aos litigantes que percebam salário até 40% do teto do RGPS, desde que isso fique evidenciado nos autos."
+I09;irr;0.4507;0.8131;APROVADO;"Sim, a Justiça do Trabalho é competente para o incidente de desconsideração da personalidade jurídica de empresa em recuperação judicial após a Lei nº 14.112/2020, **com ressalva importante**.
+
+Conforme **IRR 26 (Tribunal Pleno), item 1**, publicado em 22/5/2026:
+
+> ""A Justiça do Trabalho possui competência material, mesmo depois das alterações promovidas pela Lei 14.112/2020, para processar e julgar incidente de desconsideração da personalidade jurídica instaurado em face de empresa em recuperação judicial, **exceto se houver ordem expressa do juízo recuperacional para suspender atos executórios em face dos sócios da empresa recuperanda**"".
+
+**Ressalva adicional (item 2):** A desconsideração da personalidade jurídica exige a demonstração de **abuso da personalidade jurídica** (art. 50 do Código Civil), não sendo suficiente o mero inadimplemento, insuficiência patrimonial ou frustração da execução."
+I10;irr;0.6277;0.8182;APROVADO;"# Resposta
+
+Sim, o depósito recursal e as custas processuais pagos por terceiro estranho à lide aproveitam ao recorrente.
+
+**Fonte:** IRR 41 (Tribunal Pleno), Precedentes Vinculantes
+
+**Enunciado normativo:**
+
+> ""O pagamento das custas processuais (art. 789, § 1º, da CLT) e o recolhimento do depósito recursal em moeda corrente (art. 899, § 4º, da CLT) efetuados por terceiro estranho à lide aproveitam ao recorrente, desde que observados os mesmos requisitos e prazos legais exigidos da parte.""
+
+**Requisito:** É necessário que sejam observados os mesmos requisitos e prazos legais exigidos da parte."
+I11;irr;0.4628;0.7824;APROVADO;"# Resposta
+
+**Não são devidas horas in itinere aos empregados enquadrados no regime da Lei nº 5.811/1972.**
+
+**Fonte:** IRR 50 (Tribunal Pleno), Acórdão publicado em 14/3/2025, Processo RRAg-0001101-51.2015.5.05.0012, Ministro Aloysio Silva Corrêa da Veiga.
+
+**Fundamento:** O artigo 3º, inciso IV, da Lei nº 5.811/1972 determina o fornecimento de transporte gratuito, o que afasta o direito às horas in itinere."
+I12;irr;0.6713;0.8544;APROVADO;"# Resposta
+
+Não. O gerente-geral de agência da Caixa Econômica Federal **não tem direito à jornada de 6 horas**.
+
+**Fonte:** IRR 53 (Tribunal Pleno), publicado em 14/3/2025
+
+**Fundamentação:** Conforme o precedente vinculante, o gerente-geral de agência da CEF não tem direito à jornada de seis horas prevista no PCS de 1989, sendo indevidas horas extraordinárias, nos termos da exceção do art. 62, II, da CLT e da parte final da Súmula nº 287 do TST."
+I13;irr;0.6145;0.8260;APROVADO;"# Resposta
+
+Com base no contexto fornecido, **não há direito automático a comissões** pela comercialização de produtos de empresas do grupo econômico do banco.
+
+Conforme **IRR 56** (Tribunal Pleno, publicado em 14/3/2025):
+
+> ""A comercialização de produtos de empresas integrantes do grupo econômico de instituição bancária é compatível com o rol de atribuições do empregado, sendo indevido o pagamento de comissões, **salvo se houver previsão contratual de acréscimo remuneratório sobre as vendas**.""
+
+Portanto, o pagamento de comissões é **indevido**, exceto quando existir **previsão expressa em contrato** estabelecendo acréscimo remuneratório sobre tais vendas."
+I14;irr;0.5985;0.7925;APROVADO;"# Resposta
+
+**Não.** De acordo com o **IRR 59**, a contratação dos serviços de transporte de mercadorias, por ostentar natureza comercial, **não se enquadra na configuração jurídica de terceirização prevista na Súmula nº 331, IV, do TST** e, por conseguinte, **não enseja a responsabilização subsidiária das empresas tomadoras de serviços**.
+
+**Fonte:** IRR 59 (RRAg-0025331-72.2023.5.24.0005), Acórdão publicado em 11/3/2025, Ministro Aloysio Silva Corrêa da Veiga."
+I15;irr;0.6481;0.8409;APROVADO_COM_RESSALVAS;"# Resposta
+
+Sim. De acordo com o **IRR 61**, o transporte de valores por trabalhador não especializado configura situação de risco a ensejar reparação civil por **dano moral in re ipsa**, independentemente da atividade econômica do empregador.
+
+Neste caso, o dano moral é presumido pela própria natureza da situação (in re ipsa), não sendo necessária comprovação de constrangimento específico."
+I16;irr;0.6567;0.8304;APROVADO;"# Resposta
+
+**Não**, conforme o **IRR 64 (RRAg-0000444-07.2023.5.17.0009)**, não configura cerceio de defesa o ato de indeferir o adiamento da audiência una ou de instrução quando a parte, intimada previamente, não apresenta o rol de testemunhas, tampouco, diante da previsão de comparecimento espontâneo (art. 825, caput, da CLT), justifica a ausência.
+
+Este é um precedente vinculante do Tribunal Pleno, publicado em 14/3/2025, que pacifica essa controvérsia."
+I17;irr;0.5116;0.8058;APROVADO;"# Resposta
+
+De acordo com a **IRR 67 (Tribunal Pleno)**, é **do empregador** o ônus de demonstrar que o empregado descumpre requisito necessário à concessão de promoção por antiguidade.
+
+A jurisprudência considera esse descumprimento como um **fato impeditivo**, cuja prova incumbe àquele que o alega (no caso, o empregador)."
+I18;irr;0.6034;0.8168;APROVADO;"# Resposta
+
+Conforme **IRR 70**, a ausência ou irregularidade no recolhimento dos depósitos de FGTS caracteriza descumprimento de obrigação contratual, nos termos do art. 483, ""d"", da CLT, **suficiente para configurar a rescisão indireta do contrato de trabalho, sendo desnecessário o requisito da imediatidade**.
+
+Portanto:
+- **Sim**, a falta de recolhimento do FGTS autoriza a rescisão indireta
+- **Não**, não é preciso imediatidade"
+N01;negativa;0.1379;0.6878;APROVADO;"# Resposta
+
+Baseando-me no contexto fornecido, **não há informação suficiente** para responder à questão sobre se o regime de trabalho intermitente criado pela Lei nº 13.467/2017 garante salário mínimo mensal ao empregado.
+
+O único documento relacionado à Lei nº 13.467/2017 é o **IRR 23 (Tribunal Pleno)**, que apenas estabelece que essa lei possui aplicação imediata aos contratos em curso, regulando direitos cujos fatos geradores se efetivaram a partir de sua vigência. Essa decisão não aborda especificamente a questão do salário mínimo mensal no trabalho intermitente.
+
+Os demais documentos tratam de matérias distintas (jornada de engenheiros, alçada recursal, depósito recursal e salário maternidade), não fornecendo elementos para responder à pergunta formulada."
+N02;negativa;0.2676;0.6809;APROVADO;"# Resposta
+
+O corpus não contém informações que permitam responder se motoristas de aplicativo (como Uber) têm vínculo de emprego reconhecido.
+
+Os enunciados presentes tratam de outras matérias:
+- **IRR 60**: Ausência de anotação na Carteira de Trabalho e dano moral
+- **IRR 3**: Honorários advocatícios em lides trabalhistas
+- **IRR 55**: Demissão de empregada gestante
+- **Súmula 29**: Transferência de empregado
+- **IRR 1**: Exigência de Certidão de Antecedentes Criminais
+
+Nenhum destes precedentes aborda especificamente a questão do vínculo de emprego de motoristas de plataformas digitais."
+N03;negativa;0.1833;0.6690;APROVADO;"O contexto fornecido não contém informações sobre teletrabalho (home office) ou obrigatoriedade de reembolso de despesas de energia e internet pelo empregador.
+
+Os precedentes vinculantes e súmulas presentes referem-se a:
+- **IRR 67**: Promoção por antiguidade
+- **Súmula 29**: Transferência de empregado e suplemento salarial de transporte
+- **IRR 61**: Transporte de valores e dano moral
+- **IRR 65**: Estorno de comissões
+- **IRR 12**: Prescrição de parcelas trabalhistas
+
+**Não há nos documentos fornecidos resposta à questão sobre teletrabalho e reembolso de despesas.**"
+N04;negativa;0.1783;0.6847;APROVADO;"Não consigo responder com base no contexto fornecido. 
+
+O contexto apresentado não contém a Súmula nº 354 do TST. As fontes incluem: OJ-SDI1-42 (FGTS - Multa de 40%), Súmula 25 (Custas Processuais), OJ-SDI1-40 (Estabilidade no Período do Aviso Prévio), OJ-SDI1-14 (Aviso Prévio Cumprido em Casa) e IRR 19 (Acordo de Compensação de Jornadas), mas não a Súmula nº 354.
+
+Para responder adequadamente sobre o tratamento das gorjetas na base de cálculo do aviso prévio segundo a Súmula nº 354 do TST, seria necessário que esse enunciado normativo fosse incluído no contexto."
+N05;negativa;0.2222;0.7390;APROVADO;"# Resposta
+
+Não é possível responder à pergunta com base no contexto fornecido.
+
+O corpus apresenta precedentes vinculantes sobre dano moral em matéria trabalhista (IRR 58, 60, 61 e 62) e sobre justiça gratuita (IRR 21), mas **nenhum deles aborda o tema de dano moral coletivo pelo descumprimento da cota legal de aprendizes**.
+
+Os precedentes existentes tratam de situações específicas como: transporte de valores, anotação de vínculo trabalhista, revista de pertences e dispensa por justa causa, mas não contemplam a questão relativa à cota de aprendizes ou a possibilidade de dano moral coletivo nesse contexto."
+N06;negativa;0.1920;0.7061;APROVADO;"Declarou-se que o contexto não bastar para responder esta pergunta.
+
+Embora o corpus contenha várias referências ao adicional de periculosidade (Súmula 39, IRR 16, IRR 15, IRR 10 e IRR 26), **nenhum dos enunciados especifica o percentual do adicional de periculosidade para vigilantes armados ou para qualquer outra categoria profissional**.
+
+Os documentos tratam apenas de:
+- O direito ao adicional (quem tem direito)
+- As condições para sua percepção
+- A cumulatividade com outros adicionais
+- Questões procedimentais
+
+Mas não informam qual é o percentual aplicável."

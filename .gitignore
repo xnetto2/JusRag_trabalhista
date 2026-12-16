@@ -32,5 +32,5 @@ Thumbs.db
 # Backups datados de documentos
 *_BACKUP_*.docx
 
-# Resultados gerados pela avaliação (reproduzíveis via 08_evaluate.py)
-avaliacao/resultados/
+# Resultados da avaliação: versiona os CSVs; ignora apenas o log de execução
+avaliacao/resultados/*.txt

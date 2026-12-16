@@ -1,0 +1,4 @@
+﻿sistema;rougeL_medio;bertscore_medio;n;%aprovado
+bm25_qwen;0.3835;0.7447;60;66.7
+hybrid_qwen;0.3906;0.7497;60;66.7
+hybrid_api;0.503;0.791;60;91.7

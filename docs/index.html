@@ -180,8 +180,10 @@
       verifica fidelidade ao contexto, citações e alucinações, emitindo um veredicto
       (aprovado / com ressalvas / reprovado). Orquestração em <b>LangGraph</b>.</p></div>
     <div class="card"><h3 style="color:var(--ava)">3 · Avaliação</h3>
-      <p>Um conjunto de perguntas de referência permite medir a qualidade da recuperação e das respostas,
-      realimentando ajustes de parâmetros (pesos, top-k, modelo de embeddings) — o ciclo de melhoria contínua.</p></div>
+      <p>60 perguntas com resposta de referência medem <b>ROUGE-L</b>, <b>BERTScore</b> e o
+      <b>% aprovado</b> pela auditoria. O <b>eixo principal</b> do estudo é comparar
+      <b>estratégias de chunking/recuperação</b> (estrutural × janela fixa), mantendo o gerador
+      constante; a comparação entre geradores entra como análise complementar.</p></div>
   </div>
 
   <h2 class="secttl" id="rodar">Como rodar</h2>
@@ -241,8 +243,8 @@ const STEPS = [
   {lane:"con", k:"prompt", t:"Prompt fundamentado", d:"contexto + pergunta", narr:"Os trechos recuperados, com suas fontes e páginas, montam um prompt fundamentado junto da pergunta."},
   {lane:"con", k:"generate", t:"Geração", d:"Qwen3-4B (local)", narr:"A resposta é gerada pelo modelo Qwen3 de 4 bilhões de parâmetros, executado localmente via llama.cpp em formato GGUF, ancorada no contexto recuperado e citando as fontes."},
   {lane:"con", k:"audit", t:"Auditoria", d:"Haiku via OpenRouter", narr:"A resposta gerada passa por uma auditoria independente feita pelo Claude Haiku 4.5, acessado via OpenRouter. O auditor confere a fidelidade ao contexto, a correção das citações e a ausência de alucinações, emitindo um veredicto estruturado: aprovado, aprovado com ressalvas ou reprovado. A separação entre gerador local e auditor externo reforça a rastreabilidade, já que um modelo não avalia a si mesmo."},
-  {lane:"ava", k:"golden", t:"Perguntas-referência", d:"conjunto de teste", narr:"Fase de avaliação. Um conjunto de perguntas de referência serve de gabarito para medir o sistema."},
-  {lane:"ava", k:"metrics", t:"Métricas & ajustes", d:"ciclo de melhoria", narr:"As respostas e a recuperação são avaliadas, realimentando ajustes de pesos, top-k e modelo — o ciclo de melhoria contínua."}
+  {lane:"ava", k:"golden", t:"Perguntas-referência", d:"60 perguntas + gold", narr:"Fase de avaliação. Um conjunto de 60 perguntas com resposta de referência (gold) serve de gabarito — Súmulas, OJs, teses de IRR e perguntas negativas fora do corpus."},
+  {lane:"ava", k:"metrics", t:"Comparação de chunking", d:"ROUGE-L · BERTScore · auditoria", narr:"O eixo principal do estudo é comparar estratégias de recuperação e de chunking — chunking estrutural (um enunciado por chunk) versus janela fixa de caracteres — mantendo o gerador constante. Mede-se ROUGE-L, BERTScore e o percentual de respostas aprovadas pela auditoria; a comparação entre geradores é tratada como análise complementar."}
 ];
 
 const LANE_EL = {idx:document.getElementById("flow-idx"), con:document.getElementById("flow-con"), ava:document.getElementById("flow-ava")};

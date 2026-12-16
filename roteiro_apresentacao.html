@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roteiro de Apresentação — JusRAG-Trabalhista (20 min)</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#fff; --ink:#1b2435; --mut:#5a6782; --line:#e2e8f3;
+    --g1:#2563eb; --g2:#0ea5e9; --g3:#8b5cf6; --g4:#059669; --accent:#2563eb;
+    --tech:#0b4a6f; --techbg:#eef6fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 22px 60px}
+  header.top{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:22px}
+  h1{margin:.1em 0;font-size:1.9rem}
+  .sub{color:var(--mut);font-size:1.02rem}
+  .meta{margin-top:10px;font-size:.9rem;color:var(--mut)}
+  h2{font-size:1.15rem;margin:30px 0 10px;border-left:5px solid var(--accent);padding-left:10px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef2fb}
+  .slide{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 8px 24px -18px rgba(0,0,0,.4)}
+  .slide h3{margin:.1em 0 .2em;font-size:1.12rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{font-size:.72rem;font-weight:700;color:#fff;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+  .time{font-size:.8rem;color:var(--mut);font-weight:600;border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+  .roteiro{margin:8px 0}
+  .roteiro li{margin:3px 0}
+  .tech{background:var(--techbg);border:1px solid #cfe6f3;border-radius:10px;padding:10px 14px;margin-top:10px}
+  .tech h4{margin:0 0 6px;color:var(--tech);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+  .tech dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.9rem}
+  .tech dt{font-weight:700;color:var(--tech)}
+  .tech dd{margin:0;color:#334}
+  .m1{background:var(--g1)} .m2{background:var(--g2)} .m3{background:var(--g3)} .m4{background:var(--g4)}
+  .legend span{display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:.9rem}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .glos dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+  .glos dt{font-weight:700;color:var(--tech)}
+  .note{background:#fff8e6;border:1px solid #f0dca0;border-radius:10px;padding:10px 14px;font-size:.9rem;margin:10px 0}
+  code{background:#eef2fb;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:.86em}
+  @media print{body{background:#fff}.slide{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Roteiro de Apresentação — JusRAG-Trabalhista</h1>
+  <div class="sub">Sistema de Consulta Jurisprudencial com RAG sobre a jurisprudência trabalhista do TST</div>
+  <div class="meta">Duração total: <b>20 minutos</b> · 11 slides · 4 integrantes · Mestrado IDP — IA Generativa (Prof. Marcelo Pita)</div>
+  <div class="meta legend" style="margin-top:12px">
+    <span><span class="dot m1"></span> Alexandre Garcia</span>
+    <span><span class="dot m2"></span> Alexandre Hugo</span>
+    <span><span class="dot m3"></span> Antônio de Pádua</span>
+    <span><span class="dot m4"></span> Rafael Monteiro</span>
+  </div>
+</header>
+
+<h2>Divisão por integrante</h2>
+<table>
+  <tr><th>Integrante</th><th>Slides</th><th>Tema</th><th>Tempo</th></tr>
+  <tr><td><b>Alexandre Garcia</b></td><td>1 · 2 · 3</td><td>Abertura, problema e corpus/chunks</td><td>5 min</td></tr>
+  <tr><td><b>Alexandre Hugo</b></td><td>4 · 5</td><td>As três fases e a arquitetura técnica (BM25, embeddings, RRF, top-k)</td><td>5 min</td></tr>
+  <tr><td><b>Antônio de Pádua</b></td><td>6 · 7</td><td>Pipeline agêntico (geração local + auditoria) e metodologia de avaliação</td><td>5 min</td></tr>
+  <tr><td><b>Rafael Monteiro</b></td><td>8 · 9 · 10 · 11</td><td>Resultados (chunking e sistemas), conclusões e encerramento</td><td>5 min</td></tr>
+</table>
+<div class="note"><b>Regra de ouro dos 20 min:</b> cerca de 1,8 min por slide. Deixem ~1 min de folga para perguntas. Quem estiver falando controla o tempo do próprio bloco (5 min cada).</div>
+
+<!-- ================= BLOCO 1 — GARCIA ================= -->
+<h2><span class="pill m1">Alexandre Garcia</span> &nbsp;Slides 1–3 · 5 min</h2>
+
+<div class="slide">
+  <h3><span class="pill m1">1</span> Capa / Apresentação <span class="time">~1 min</span></h3>
+  <ul class="roteiro">
+    <li>Apresentar o grupo e o tema: um assistente que responde dúvidas sobre jurisprudência trabalhista do TST <b>citando a fonte</b>.</li>
+    <li>Frase-âncora: “Mostramos que dá para construir isso de forma <b>soberana</b> (modelo local) e <b>rastreável</b>, com avaliação experimental.”</li>
+    <li>Adiantar o fio condutor: <b>o foco do trabalho é comparar estratégias de recuperação/chunking</b>, não escolher o melhor LLM.</li>
+  </ul>
+  <div class="tech"><h4>Conceito-chave</h4>
+    <dl>
+      <dt>RAG</dt><dd><i>Retrieval-Augmented Generation</i>: primeiro <b>recupera</b> trechos relevantes de uma base e os injeta no <i>prompt</i>; depois o LLM <b>gera</b> a resposta com base neles. <b>Para quê:</b> reduzir alucinação e permitir citar a fonte exata.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m1">2</span> Problema e motivação <span class="time">~2 min</span></h3>
+  <ul class="roteiro">
+    <li>O corpus do TST é extenso, denso e muda com frequência → difícil localizar/interpretar rápido.</li>
+    <li>Busca textual “crua” traz ruído; um LLM genérico, perguntado direto, pode <b>alucinar</b> (inventar enunciado) ou ignorar a semântica jurídica.</li>
+    <li>Hipótese: um RAG calibrado sobre o corpus entrega resposta <b>mais precisa e rastreável</b> que o LLM sozinho.</li>
+    <li>Motivação de setor público: <b>operação soberana</b> (sem depender de API externa na produção) e custo viável.</li>
+  </ul>
+  <div class="tech"><h4>Conceitos técnicos</h4>
+    <dl>
+      <dt>Alucinação</dt><dd>quando o modelo afirma algo não sustentado pela fonte. <b>Combater com:</b> RAG + instrução de “responder só pelo contexto” + temperatura baixa + auditoria (slides 6–7).</dd>
+      <dt>Rastreabilidade</dt><dd>cada afirmação volta a um enunciado numerado do TST — essencial no jurídico.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m1">3</span> Corpus e dados (chunks) <span class="time">~2 min</span></h3>
+  <ul class="roteiro">
+    <li><b>150 enunciados</b> do TST: 50 Súmulas + 50 OJs + 50 teses de IRR; fontes públicas → repositório aberto.</li>
+    <li>Explicar o ponto central do trabalho: <b>como “cortar” o corpus em pedaços indexáveis (chunks)</b>. Testamos três estratégias (detalhadas nos resultados).</li>
+    <li>Estrutural = 1 enunciado por chunk; os dois fixos cortam por nº de caracteres com sobreposição.</li>
+  </ul>
+  <div class="tech"><h4>Conceitos técnicos</h4>
+    <dl>
+      <dt>Chunk</dt><dd>pedaço de texto que vira uma <b>unidade de recuperação</b> no índice. O tamanho afeta precisão × cobertura.</dd>
+      <dt>Chunking estrutural</dt><dd>cortar na fronteira natural (1 enunciado = 1 chunk). <b>Vantagem:</b> unidade jurídica autônoma e citação limpa.</dd>
+      <dt>Chunking fixo</dt><dd>janela de N caracteres (ex.: 1000 ou 500). <b>Overlap</b> (200 ou 75) = repetir o fim de um chunk no início do próximo, para não cortar uma ideia na fronteira.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ================= BLOCO 2 — HUGO ================= -->
+<h2><span class="pill m2">Alexandre Hugo</span> &nbsp;Slides 4–5 · 5 min</h2>
+
+<div class="slide">
+  <h3><span class="pill m2">4</span> Como funciona — três fases <span class="time">~2,5 min</span></h3>
+  <ul class="roteiro">
+    <li><b>Indexação</b> (offline, uma vez): PDFs → 150 enunciados → dois índices (BM25 e embeddings).</li>
+    <li><b>Consulta</b> (online, por pergunta): busca híbrida (RRF) seleciona os top-5 e o Qwen3-4B gera a resposta.</li>
+    <li><b>Avaliação</b>: mede ROUGE-L, BERTScore e % aprovado; <b>foco na estratégia de chunking</b>.</li>
+  </ul>
+  <div class="tech"><h4>Conceitos técnicos</h4>
+    <dl>
+      <dt>Índice</dt><dd>estrutura que permite buscar rápido entre os 150 chunks. Construímos <b>dois</b>: léxico (BM25) e vetorial (embeddings).</dd>
+      <dt>Offline × online</dt><dd>a indexação é feita uma vez; a consulta roda a cada pergunta.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m2">5</span> Arquitetura técnica <span class="time">~2,5 min</span></h3>
+  <ul class="roteiro">
+    <li>Percorrer a tabela explicando <b>o que cada componente faz</b> (abaixo). Este é o slide mais “conceitual” — fale com calma.</li>
+    <li>Mensagem: combinamos busca por <b>palavra</b> (BM25) e por <b>significado</b> (embeddings), fundidas por RRF.</li>
+  </ul>
+  <div class="tech"><h4>Conceitos técnicos (o coração da apresentação)</h4>
+    <dl>
+      <dt>BM25</dt><dd>ranqueamento <b>léxico</b> (por palavras): pontua um chunk pela frequência dos termos da pergunta (TF), penalizando termos comuns (IDF) e normalizando pelo tamanho do texto. <b>Para quê:</b> casar jargão/termos exatos (“FGTS”, “aviso prévio”) — forte quando a pergunta usa as palavras do enunciado.</dd>
+      <dt>Embeddings</dt><dd>transformar texto em <b>vetores</b> numéricos; textos de sentido parecido ficam próximos (similaridade de cosseno). Modelo multilíngue <code>mpnet</code>. <b>Para quê:</b> captar <b>significado</b> e paráfrase (sinônimos), não só a palavra exata.</dd>
+      <dt>Híbrido / RRF</dt><dd><i>Reciprocal Rank Fusion</i>: combina as duas listas somando <code>1/(k+posição)</code> de cada ranking. <b>Para quê:</b> unir léxico + semântico sem precisar normalizar notas de escalas diferentes — robusto e simples.</dd>
+      <dt>top-k (=5)</dt><dd>quantos chunks melhor ranqueados entram no contexto do LLM. <b>Para quê:</b> equilibrar <b>cobertura × ruído</b>: k pequeno foca, k grande traz mais contexto porém mais ruído e custo.</dd>
+      <dt>Qwen3-4B / GGUF Q4_K_M</dt><dd>modelo gerador <b>local</b> de 4 bilhões de parâmetros, <b>quantizado a 4 bits</b> (formato GGUF) para caber e rodar numa GPU modesta (RTX 3050 6 GB) via <code>llama.cpp</code>. <b>Para quê:</b> geração soberana, sem custo de API.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ================= BLOCO 3 — ANTÔNIO ================= -->
+<h2><span class="pill m3">Antônio de Pádua</span> &nbsp;Slides 6–7 · 5 min</h2>
+
+<div class="slide">
+  <h3><span class="pill m3">6</span> Pipeline agêntico (LangGraph) <span class="time">~2,5 min</span></h3>
+  <ul class="roteiro">
+    <li>Explicar o fluxo em três nós: <b>Recuperar → Gerar → Auditar</b>.</li>
+    <li>Ponto forte do projeto: o <b>gerador</b> é local (Qwen) e o <b>auditor</b> é um modelo externo (Haiku) — “um modelo não avalia a si mesmo”.</li>
+    <li>O auditor confere fidelidade ao contexto, citações e alucinação, e emite um <b>veredicto estruturado</b>.</li>
+  </ul>
+  <div class="tech"><h4>Conceitos técnicos</h4>
+    <dl>
+      <dt>LangGraph</dt><dd>orquestra o pipeline como um <b>grafo de estados</b> (nós e arestas). <b>Para quê:</b> modularidade e espaço para ramificações/loops (ex.: reescrever se reprovado).</dd>
+      <dt>Temperatura (0,2)</dt><dd>controla a <b>aleatoriedade</b> da geração; baixa = mais determinística e conservadora. <b>Para quê:</b> no jurídico, reduzir “criatividade” e <b>alucinação</b>, mantendo fidelidade ao contexto.</dd>
+      <dt>System prompt</dt><dd>instrução fixa: “responda só com base no contexto, cite o enunciado, declare se faltar”. <b>Para quê:</b> primeira barreira anti-alucinação.</dd>
+      <dt>Auditoria independente</dt><dd>segundo LLM julga a resposta contra o contexto (APROVADO / COM RESSALVAS / REPROVADO). <b>Para quê:</b> transparência e controle de qualidade automático.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m3">7</span> Avaliação — metodologia <span class="time">~2,5 min</span></h3>
+  <ul class="roteiro">
+    <li>Montamos <b>60 perguntas com resposta de referência (gold)</b>: 18 Súmulas + 18 OJs + 18 IRR + 6 negativas.</li>
+    <li>As <b>negativas</b> (fora do corpus) testam se o sistema <b>recusa</b> em vez de inventar — e exercitam a auditoria.</li>
+    <li>Reforçar: o <b>eixo principal</b> é comparar estratégias de chunking, com o gerador <b>constante</b> (isola a variável).</li>
+  </ul>
+  <div class="tech"><h4>Conceitos técnicos</h4>
+    <dl>
+      <dt>Gold / referência</dt><dd>resposta ideal redigida manualmente; é o “gabarito” contra o qual medimos.</dd>
+      <dt>ROUGE-L</dt><dd>mede <b>sobreposição de forma</b> pela maior subsequência comum (LCS) entre a resposta e o gold. <b>Para quê:</b> o quanto o texto literal coincide.</dd>
+      <dt>BERTScore</dt><dd>mede <b>similaridade semântica</b> via embeddings contextuais (F1 entre tokens). <b>Para quê:</b> captar acerto de <b>sentido</b> mesmo com outras palavras.</dd>
+      <dt>% aprovado</dt><dd>fração de respostas aprovadas pela auditoria. <b>Para quê:</b> proxy de <b>fidelidade</b>/ausência de alucinação.</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- ================= BLOCO 4 — RAFAEL ================= -->
+<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 8–11 · 5 min</h2>
+
+<div class="slide">
+  <h3><span class="pill m4">8</span> Resultado principal — chunking <span class="time">~2 min</span></h3>
+  <ul class="roteiro">
+    <li>Ler a tabela: as três estratégias <b>praticamente empatam</b> em ROUGE-L e BERTScore (diferenças ~0,01).</li>
+    <li>Conclusão: num corpus <b>já pré-segmentado</b> em unidades curtas, o chunking <b>estrutural</b> é competitivo <b>e</b> preserva a citação limpa.</li>
+    <li>A fragmentação agressiva (500/75) <b>reduziu a fidelidade</b> (% aprovado 61,7%) — top-5 passa a cobrir menos enunciados.</li>
+  </ul>
+  <div class="tech"><h4>Conceito técnico</h4>
+    <dl>
+      <dt>n = 60 / “dentro do ruído”</dt><dd>com 60 perguntas, diferenças de ~0,01 <b>não são estatisticamente significativas</b> sem um teste (ex.: <i>bootstrap</i> pareado). Sejam honestos quanto a isso.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m4">9</span> Resultado complementar — sistemas <span class="time">~1,5 min</span></h3>
+  <ul class="roteiro">
+    <li>Variando o <b>gerador</b>: o <b>Haiku (API)</b> supera o Qwen3-4B local nas três métricas (0,503 / 0,791 / 91,7%).</li>
+    <li>Esperado: modelo de API × 4B quantizado local.</li>
+    <li><b>Ressalva honesta:</b> em <code>hybrid_haiku</code> o Haiku <b>gera e também audita</b> (mesma família) → ler o 91,7% com cautela.</li>
+  </ul>
+  <div class="tech"><h4>Conceito técnico</h4>
+    <dl>
+      <dt>Viés de autoavaliação</dt><dd>quando o mesmo modelo gera e julga, tende a ser leniente. Por isso a avaliação “limpa” usa gerador (Qwen) e auditor (Haiku) <b>distintos</b>.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m4">10</span> Conclusões e valor público <span class="time">~1 min</span></h3>
+  <ul class="roteiro">
+    <li>Chunking estrutural se justifica (métricas competitivas + rastreabilidade).</li>
+    <li>Auditoria independente reforça transparência e combate alucinação.</li>
+    <li>Transparência (resposta → enunciado numerado) e soberania (modelo roda local na RTX 3050).</li>
+    <li>Próximos passos: loop de revisão guiado pela auditoria; teste de significância; revisão do gold.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m4">11</span> Encerramento <span class="time">~0,5 min</span></h3>
+  <ul class="roteiro">
+    <li>Agradecer e mostrar o repositório e a página animada.</li>
+    <li>Recapitular o pipeline em uma frase: <code>01–05 indexação · 06 consulta · 07 agêntico · 08 avaliação</code>.</li>
+    <li>Abrir para perguntas.</li>
+  </ul>
+</div>
+
+<!-- ================= GLOSSÁRIO ================= -->
+<h2>Glossário técnico rápido (cola de bolso)</h2>
+<div class="slide glos">
+  <dl>
+    <dt>RAG</dt><dd>recuperar trechos + gerar com base neles; reduz alucinação e cita fontes.</dd>
+    <dt>Chunk</dt><dd>pedaço indexável do corpus; unidade de recuperação.</dd>
+    <dt>Overlap</dt><dd>sobreposição entre chunks fixos para não cortar ideias na fronteira.</dd>
+    <dt>BM25</dt><dd>busca por palavras (TF-IDF + normalização); bom para jargão exato.</dd>
+    <dt>Embeddings</dt><dd>texto → vetores; busca por significado (cosseno).</dd>
+    <dt>RRF</dt><dd>funde rankings léxico + vetorial por <code>1/(k+posição)</code>; recuperação híbrida.</dd>
+    <dt>top-k</dt><dd>nº de chunks no contexto (usamos 5); equilibra cobertura × ruído.</dd>
+    <dt>Temperatura</dt><dd>aleatoriedade da geração; baixa (0,2) = conservador, anti-alucinação.</dd>
+    <dt>Quantização / GGUF</dt><dd>comprimir o modelo (4 bits) para rodar local em GPU modesta.</dd>
+    <dt>LangGraph</dt><dd>orquestra o pipeline como grafo de nós (recuperar → gerar → auditar).</dd>
+    <dt>ROUGE-L</dt><dd>sobreposição de forma (LCS) com o gold.</dd>
+    <dt>BERTScore</dt><dd>similaridade semântica com o gold via embeddings.</dd>
+    <dt>% aprovado</dt><dd>fração aprovada pela auditoria; proxy de fidelidade.</dd>
+    <dt>Negativa</dt><dd>pergunta sem resposta no corpus; acerto = recusar.</dd>
+  </dl>
+</div>
+
+<div class="note" style="margin-top:20px">
+  <b>Dica de ensaio:</b> cada integrante cronometra o próprio bloco de 5 min. Prioridade de corte se o tempo apertar: slide 9 (complementar) e detalhes da tabela do slide 5 — nunca cortem a explicação de BM25/RRF/top-k, que é o núcleo conceitual.
+</div>
+
+</div>
+</body>
+</html>

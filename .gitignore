@@ -29,6 +29,9 @@ Thumbs.db
 # Arquivos temporários do Microsoft Office
 ~$*
 
+# Artigos de terceiros (copyright): PDFs ficam locais; só a lista de referências vai ao Git
+Artigos/*.pdf
+
 # Backups datados de documentos
 *_BACKUP_*.docx
 

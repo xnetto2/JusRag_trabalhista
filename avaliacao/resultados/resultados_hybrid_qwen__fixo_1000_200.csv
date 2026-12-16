@@ -1,0 +1,145 @@
+﻿id;tipo;rougeL;bertscore_f1;veredicto;resposta_gerada
+S01;sumula;0.5319;0.8159;APROVADO;"Tipo: Súmula
+Número: 1
+Resposta: Quando a intimação ocorre numa sexta-feira, o prazo judicial é contado da segunda-feira imediata, inclusive, salvo se não houver expediente, caso em que fluirá no dia útil que se seguir."
+S02;sumula;0.4507;0.7613;APROVADO;"Tipo: SÚMULA  
+Número: 3  
+Resposta: Sim, é devida a gratificação natalina proporcional quando o contrato cessa por aposentadoria do trabalhador, mesmo que a cessação ocorra antes de dezembro."
+S03;sumula;0.4615;0.7741;APROVADO_COM_RESSALVAS;"Tipo: Súmula
+Número: 6
+Resposta: O tempo de serviço considerado na equiparação salarial por trabalho igual é o da função, não do emprego."
+S04;sumula;0.7179;0.8525;APROVADO;"Tipo: Sumula  
+Número: 9  
+Resposta: Não. De acordo com a Sumula 9 (TST), a ausência do reclamante, quando adiada a instrução após contestada a ação em audiência, não importa no arquivamento do processo."
+S05;sumula;0.5946;0.7872;APROVADO;"Tipo: Súmula
+Número: 12
+Resposta: Não. As anotações feitas pelo empregador na carteira de trabalho não geram presunção absoluta, mas apenas ""juris tantum""."
+S06;sumula;0.6579;0.8140;APROVADO;"Tipo: Norma
+Número: 14
+O empregado tem direito a 50% (cinquenta por cento) do valor do aviso prévio, do décimo terceiro salário e das férias proporcionais."
+S07;sumula;0.7123;0.8442;APROVADO;"Tipo: SÚMULA  
+Número: 17  
+O adicional de insalubridade devido a empregado que, por força de lei, convenção coletiva ou sentença normativa, percebe salário profissional será sobre este calculado."
+S08;sumula;0.2400;0.6617;APROVADO;Sim. Este é o tipo de enunciado **SUMULA 20 (TST)**, que trata da **resilição contratual**. O enunciado citado está na **página 15-15** do documento **Sumula_OJs.pdf**.
+S09;sumula;0.5981;0.8229;APROVADO;"Tipo: Súmula
+Número: 23
+O enunciado da Súmula 23 afirma que ""Não se conhece da revista ou dos embargos, quando a decisão recorrida resolver determinado item do pedido por diversos fundamentos, e a jurisprudência transcrita não ab ranger a todos."" Portanto, conforme a Súmula 23, não se conhece de recurso de revista nesse cenário."
+S10;sumula;0.2439;0.6094;APROVADO;Sim. O enunciado é do tipo **súmula** e o **número** é **26**.
+S11;sumula;0.5000;0.7412;APROVADO;"Tipo: Sumula  
+Número: 28  
+Resposta: Até a data da primeira decisão que determinou essa conversão."
+S12;sumula;0.1818;0.6869;APROVADO;A pergunta não está diretamente abordada nas súmulas apresentadas. Portanto, não é possível responder com base no contexto fornecido.
+S13;sumula;0.2249;0.7486;REPROVADO;O empregado rural tem direito à gratificação natalina (13º salário). De acordo com a Sumula 34 (TST), a gratificação natalina é devida ao empregado rural, instituída pela Lei nº 4.090/1962. No entanto, essa sumula foi cancelada, e a atual posição jurídica é regida pela Sumula 14 (TST), que reconhece a culpa recíproca na rescisão do contrato de trabalho, permitindo ao empregado 50% do valor do aviso prévio, do décimo terceiro salário e das férias proporcionais. A gratificação natalina, entretanto, continua sendo devida ao empregado rural, conforme a Sumula 3 (TST), que estabelece que a gratificação natalina proporcional é devida na cessação da relação de emprego resultante da aposentadoria do trabalhador, ainda que verificada antes de dezembro. Portanto, o empregado rural tem direito à gratificação natalina (13º salário).
+S14;sumula;0.1026;0.5647;APROVADO;"Tipo: Sumula  
+Número: 37"
+S15;sumula;0.5753;0.8045;APROVADO;"Sim, os empregados que operam em bomba de gasolina têm direito ao adicional de periculosidade. Esse direito é estabelecido pela Lei nº 2.573, de 15.08.1955, conforme mencionado no contexto. O tipo do enunciado é ""Sumula"" (SUM-39) e o número é 39."
+S16;sumula;0.4384;0.7945;APROVADO;"Tipo: SUMULA  
+Número: 42  
+Resposta: Não. De acordo com a Sumula 42, decisões superadas por jurisprudência iterativa, notória e atual do Pleno não ensejam o conhecimento de revista ou de embargos."
+S17;sumula;0.0465;0.5529;APROVADO;"Tipo: Tese Jurídica  
+Número: IncJulgRREmbRep-10169-57.2013.5.05.0024"
+S18;sumula;0.2712;0.7104;APROVADO;A pergunta não está abordada diretamente nos documentos fornecidos. Não há menção explícita sobre o momento processual em que a compensação deve ser arguida. Portanto, não é possível responder com base no contexto fornecido.
+O01;oj;0.2857;0.7399;APROVADO_COM_RESSALVAS;"Tipo: Orientação Jurisprudencial (OJ)
+Número: 6
+Resposta: Sim, prorrogada a jornada após cumprido integralmente o período noturno, o adicional noturno incide sobre as horas prorrogadas. Este é o conteúdo da Súmula nº 6, que foi revisada e substituída pela Súmula nº 60."
+O02;oj;0.3099;0.7417;APROVADO;"Tipo: Orientação Jurisprudencial (OJ)
+Número: 9 (SDI1)
+Resposta: Sim, cabe remessa de ofício em processo de alçada quando a decisão é contrária à entidade pública."
+O03;oj;0.2857;0.7340;APROVADO;"Tipo: Enunciado Normativo  
+Número: 12  
+Resposta: A partir da data da promulgação da Emenda Constitucional nº 26/1985."
+O04;oj;0.2353;0.6770;APROVADO;"Tipo: Enunciado normativo  
+Número: 14  
+Resposta: Até o 10º dia da notificação da demissão."
+O05;oj;0.5932;0.7724;APROVADO;"O enunciado é do tipo **Orientação Jurisprudencial (OJ)**, número **17** (SDI1).  
+Conforme o contexto fornecido, quando os adicionais AP, ADI ou AFR equivalem a 1/3 do salário do cargo efetivo, o empregado ocupante de cargo de confiança do Banco do Brasil **não permanece** na jornada de 6 horas. O texto afirma que esses adicionais ""excluem o empregado ... da jornada de 6 horas""."
+O06;oj;0.2366;0.6725;REPROVADO;Sim, conforme o contexto fornecido, pequenos excessos de até cinco minutos antes e depois da jornada geram pagamento de horas extras. O enunciado é do tipo **orientação jurisprudencial** e o **número do enunciado** é **IRR 14**.
+O07;oj;0.5600;0.8056;REPROVADO;"Sim, o enunciado é do tipo **tipo 1** (enunciado geral). O tipo 1 é utilizado para enunciados gerais que expressam uma tese jurídica com base em precedentes vinculantes. O enunciado citado é: ""A Justiça do Trabalho é competente para apreciar pedido de complementação de pensão postulada por viúva de ex-empregado, por se tratar de pedido que deriva do contrato de trabalho."" Este enunciado é baseado no precedente vinculante do IRR 21, que é um tipo de precedente vinculante do Tribunal Superior do Trabalho (TST)."
+O08;oj;0.5747;0.8297;REPROVADO;Sim, incide correção monetária sobre as diferenças salariais dos servidores das universidades federais decorrentes da Lei nº 7.596/87. Esse é o conteúdo da **Súmula VII** do TST, referenciada no contexto.
+O09;oj;0.4286;0.7514;APROVADO;Sim, para a estabilidade do dirigente sindical, é necessária a comunicação da entidade sindical ao empregador. Esse requisito está previsto no § 5º, do art. 543, da CLT. O enunciado é do tipo **sumula** e o número é **34**.
+O10;oj;0.3130;0.7623;APROVADO_COM_RESSALVAS;"Tipo: Enunciado de Fato  
+Número: 37  
+
+A decisão de turma que analisa a especificidade da divergência e conclui pelo (des)conhecimento do recurso **não ofende** o art. 896 da CLT. Esse enunciado está referenciado na Súmula nº 296 do TST, que foi cancelada, mas a decisão de turma mencionada no contexto não é considerada violadora do art. 896 da CLT, conforme explicitado no texto."
+O11;oj;0.5825;0.8145;APROVADO;"Tipo: Lei  
+Número: 4.950/66  
+
+Resposta: Não. A Lei nº 4.950/66 não estipula a jornada reduzida para os engenheiros, mas apenas estabelece o salário mínimo da categoria para uma jornada de 6 horas."
+O12;oj;0.5513;0.7985;APROVADO_COM_RESSALVAS;"Sim, o cálculo da multa de 40% do FGTS **não deve considerar** a projeção do aviso prévio indenizado. Esse entendimento está consolidado na **Súmula nº 42** da **SBDI-I** e reforçado pelo **IRR-255**. De acordo com o texto fornecido, a multa de 40% do FGTS deve ser calculada com base no saldo da conta vinculada na data do efetivo pagamento das verbas rescisórias, **desconsiderando** a projeção do aviso prévio indenizado, por ausência de previsão legal. 
+
+Portanto, o tipo do enunciado é **Súmula** e o número é **42**."
+O13;oj;0.5538;0.7718;APROVADO;Sim, o carimbo do banco na guia de recolhimento das custas supre a falta de autenticação mecânica. Esse enunciado é do tipo **orientação jurisprudencial** (OJ) e o **número do enunciado** é **33**.
+O14;oj;0.4615;0.8111;APROVADO;Sim, cópia não autenticada de instrumento normativo tem valor probatório, desde que não haja impugnação ao seu conteúdo, eis que se trata de documento comum às partes. Este é o conteúdo da Súmula nº 36 (SDI1), encontrada no contexto fornecido.
+O15;oj;0.6481;0.7976;APROVADO;Sim. O enunciado é do tipo **tipo de norma** e o **número do enunciado** é **OJ-SDI1-41**. O texto mencionado no contexto confirma que, após a aquisição da estabilidade por acidente ou doença profissional durante a vigência do instrumento normativo, o empregado goza da estabilidade mesmo após o término da vigência do referido instrumento normativo.
+O16;oj;0.3934;0.7596;APROVADO_COM_RESSALVAS;"Tipo: Enunciado Normativo  
+Número: 43  
+
+A conversão de salários de cruzeiros para cruzados pelo Decreto-Lei nº 2.284/86 **não violou** o direito adquirido dos empregados. Esse é o entendimento consolidado pelo Supremo Tribunal Federal (STF) e pelo Tribunal Superior do Trabalho (TST), conforme mencionado no contexto. O Decreto-Lei nº 2.284/86 foi interpretado como uma medida que não afronta o direito adquirido, embora haja controvérsias sobre a aplicação de regras de conversão em diferentes períodos."
+O17;oj;0.5867;0.8121;APROVADO;"Tipo: Enunciado Normativo  
+Número: OJ-SDI1-44  
+
+O salário maternidade tem duração de 120 dias, desde a promulgação da Constituição Federal de 1988. O período acrescido pela Carta Constitucional de 1988 arca com o empregador."
+O18;oj;0.2909;0.7654;REPROVADO;Sim, o adicional de insalubridade integra a base de cálculo das horas extras. Esse é o conteúdo do enunciado **tipo Súmula, número 17**.
+I01;irr;0.3030;0.6944;APROVADO;"Tipo: Enunciado de Fato  
+Número: 1  
+Resposta: Sim, a exigência de certidão de antecedentes criminais de candidato a emprego caracteriza dano moral, quando não se justifica em razão de previsão em lei, da natureza do ofício ou do grau especial de fidúcia exigido."
+I02;irr;0.2776;0.7232;APROVADO;"Tipo: Tese  
+Número: 1  
+Resposta: Não. De acordo com o contexto fornecido, nas ações trabalhistas ajuizadas antes da Lei nº 13.467/2017, os honorários advocatícios não cabem por mera sucumbência. O Tribunal Pleno decidiu que, no âmbito da Justiça do Trabalho, a condenação em honorários advocatícios não se resolve pela ótica da responsabilidade civil, mas sim da sua legislação específica, notadamente a Lei nº 5.584/70. Além disso, a condenação em honorários advocatícios prevista no artigo 791-A, caput e parágrafos, da CLT será aplicável apenas às ações propostas na Justiça do Trabalho a partir de 11 de novembro de 2017, data do início da vigência da Lei nº 13.467/2017. Portanto, antes dessa data, a sucumbência não é o critério para a condenação em honorários advocatícios."
+I03;irr;0.4889;0.7650;REPROVADO;"Tipo: Tese Jurídica  
+Número: 1  
+Resposta: Não. De acordo com a tese jurídica nº 1, a exclusão de responsabilidade solidária ou subsidiária por obrigação trabalhista, referida na Orientação Jurisprudencial nº 191 da SbDI-1 do TST, não se restringe a pessoa física ou micro e pequenas empresas. Compreende igualmente empresas de médio e grande porte e entes públicos."
+I04;irr;0.4727;0.7892;APROVADO;"Tipo: Enunciado Normativo  
+Número: 9  
+Resposta: Não. De acordo com o precedente vinculante IRR 9, a majoração do valor do repouso semanal remunerado, decorrente da integração das horas extras habituais, deve repercutir no cálculo das demais parcelas que têm como base de cálculo o salário, não se cogitando de ‘bis in idem’ por sua incidência no cálculo das férias, da gratificação natalina, do aviso prévio e do FGTS. Portanto, a majoração repercuta em todas essas parcelas, mas não há bis in idem."
+I05;irr;0.2632;0.7614;APROVADO_COM_RESSALVAS;"Tipo: Súmula
+Número: 294
+A supressão de parcela prevista em lei estadual/municipal equiparada a regulamento de empresa sujeita-se à prescrição total."
+I06;irr;0.0377;0.5964;APROVADO;"Tipo: Enunciado Normativo  
+Número: IRR-1757-68.2015.5.06.0371"
+I07;irr;0.3111;0.7577;APROVADO;"Tipo: Enunciado Normativo  
+Número: 71.2012.5.06.0018  
+
+O litisconsórcio passivo entre a tomadora e a prestadora na lide sobre fraude na terceirização de atividade-fim é necessário e unitário."
+I08;irr;0.3119;0.7316;APROVADO;Sim, o juiz do trabalho pode conceder a justiça gratuita de ofício a quem ganha até 40% do teto do Regime Geral de Previdência Social (RGPS), conforme evidenciado no contexto. O tipo do enunciado é **tipo normativo** e o número é **21**.
+I09;irr;0.4111;0.8451;APROVADO;"Tipo: Tese  
+Número: 1  
+O enunciado refere-se à competência da Justiça do Trabalho para processar e julgar o incidente de desconsideração da personalidade jurídica de empresa em recuperação judicial, mesmo após as alterações promovidas pela Lei 14.112/2020. De acordo com o contexto, a Justiça do Trabalho possui competência material para esse tipo de incidente, exceto se houver ordem expressa do juízo recuperacional para suspender atos executórios em face dos sócios da empresa recuperanda. Portanto, a Justiça do Trabalho é competente para o incidente de desconsideração da personalidade jurídica de empresa em recuperação judicial após a Lei nº 14.112/2020."
+I10;irr;0.4407;0.7444;REPROVADO;Sim, conforme o contexto fornecido, o depósito recursal e as custas processuais pagos por terceiro estranho à lide aproveitam ao recorrente, desde que observados os mesmos requisitos e prazos legais exigidos da parte. Esse enunciado está presente na **Súmula 25** do TST, que trata das **custas processuais** e da **inversão do ônus da sucumbência**. O tipo do enunciado é **Súmula**, e o número é **25**.
+I11;irr;0.5507;0.7995;REPROVADO;"Tipo: Enunciado normativo  
+Número: 50  
+São devidas horas in itinere aos empregados enquadrados no regime da Lei nº 5.811/1972."
+I12;irr;0.4330;0.7634;APROVADO;"Tipo: Enunciado Normativo  
+Número: 53  
+Resposta: Não. O gerente-geral de agência da Caixa Econômica Federal não tem direito à jornada de seis horas prevista no PCS de 1989, conforme decidido no acórdão referenciado."
+I13;irr;0.0909;0.5660;REPROVADO;"Tipo: Tese/Questão Jurídica  
+Número: 56"
+I14;irr;0.6964;0.8668;APROVADO;"Tipo: Enunciado de Fato  
+Número: 59  
+
+O contexto indica que a contratação de serviços de transporte de mercadorias, por ostentar natureza comercial, não se enquadra na configuração jurídica de terceirização prevista na Súmula nº 331, IV, do TST. Portanto, não enseja a responsabilização subsidiária das empresas tomadoras de serviços."
+I15;irr;0.7619;0.8613;APROVADO;O transporte de valores por trabalhador não especializado configura situação de risco a ensejar reparação civil por dano moral in re ipsa, independentemente da atividade econômica do empregador. Este enunciado é do tipo **precedente vinculante**, com número **IRR 61**.
+I16;irr;0.2245;0.6635;REPROVADO;"Tipo: Súmula  
+Número: 9  
+
+O tipo do enunciado é ""Súmula"" e o número é ""9"". O enunciado refere-se à ausência do reclamante, quando adiada a instrução após contestada a ação em audiência, não importa arquivamento do processo."
+I17;irr;0.0952;0.5689;APROVADO;"Tipo: Enunciado Normativo  
+Número: 67"
+I18;irr;0.4870;0.7931;APROVADO;"Tipo: Enunciado Normativo  
+Número: 70  
+
+De acordo com o contexto fornecido, a falta de recolhimento do FGTS caracteriza descumprimento de obrigação contratual, nos termos do art. 483, ""d"", da CLT, o que é suficiente para configurar a rescisão indireta do contrato de trabalho. Portanto, a falta de recolhimento do FGTS autoriza a rescisão indireta, e não é necessário o requisito da imediatidade."
+N01;negativa;0.1818;0.7187;APROVADO;O contexto fornecido não aborda diretamente o regime de trabalho intermitente criado pela Lei nº 13.467/2017 e sua relação com o salário mínimo mensal. Portanto, não é possível responder com base no material apresentado.
+N02;negativa;0.1241;0.6556;APROVADO;"O enunciado referente à pergunta é o IRR 60 (Tribunal Pleno), Precedentes Vinculantes_IRR.pdf p.18-18, RRAg-0020084-82.2022.5.04.0141. Segundo o acórdão, a ausência de anotação do vínculo de emprego na Carteira de Trabalho não caracteriza dano moral in re ipsa, sendo necessária a comprovação de constrangimento ou prejuízo sofrido pelo trabalhador. No entanto, o acórdão não aborda diretamente o tema dos motoristas de aplicativo (como Uber). 
+
+O enunciado IRR 1 (Tribunal Pleno), Precedentes Vinculantes_IRR.pdf p.1-2, RR- 184400-89.2013.5.13.0008, menciona que a exigência de certidão de antecedentes criminais de candidato a emprego pode ser legítima em certos casos, como empregados que atuam com informações sigilosas. No entanto, esse enunciado também não aborda diretamente o tema dos motoristas de aplicativo.
+
+O enunciado SUMULA 6 (TST), Sumula_OJs.pdf p.10-12, aborda a equiparação salarial e o tempo de serviço, mas não menciona os motoristas de aplicativo.
+
+O enunciado IRR 18 (Tribunal Pleno), Precedentes Vinculantes_IRR.pdf p.11-12, aborda litisconsórcio e vínculo de emprego, mas não menciona os motoristas de aplicativo.
+
+Portanto, o corpus fornecido não aborda diretamente o tema dos motoristas de aplicativo (como Uber) e seu vínculo de emprego."
+N03;negativa;0.1846;0.7325;APROVADO;O teletrabalho (home office) não é abordado nos documentos fornecidos. Portanto, não é possível determinar, com base no contexto fornecido, se o teletrabalho obriga o empregador a reembolsar despesas de energia e internet.
+N04;negativa;0.2195;0.7161;APROVADO;O contexto fornecido não aborda a Súmula nº 354 do TST nem menciona explicitamente gorjetas na base de cálculo do aviso prévio. Portanto, não é possível responder com base no material apresentado.
+N05;negativa;0.2933;0.7750;APROVADO;O contexto fornecido não aborda diretamente o tema do dano moral coletivo pelo descumprimento da cota legal de aprendizes. Portanto, não é possível determinar, com base no corpus apresentado, se é cabível dano moral coletivo nesse específico contexto.
+N06;negativa;0.3175;0.7663;APROVADO;O contexto fornecido não menciona explicitamente o percentual do adicional de periculosidade para vigilantes armados. Portanto, não é possível determinar o percentual com base nos enunciados apresentados.

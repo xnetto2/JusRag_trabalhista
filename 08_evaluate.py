@@ -36,8 +36,8 @@ def load_questions(path: Path, limit: int | None) -> list[dict]:
     return rows[:limit] if limit else rows
 
 
-def answer(pergunta: str, mode: str, backend: str) -> str:
-    selected = rag_core.retrieve(pergunta, top_k=5, mode=mode)
+def answer(pergunta: str, mode: str, backend: str, documents, index_dir) -> str:
+    selected = rag_core.retrieve(pergunta, top_k=5, mode=mode, documents=documents, index_dir=index_dir)
     prompt = rag_core.build_prompt(pergunta, selected)
     if backend == "qwen":
         return rag_core.qwen_generate(prompt)
@@ -64,9 +64,15 @@ def main() -> None:
     ap.add_argument("--systems", default="hybrid_qwen",
         help="Lista separada por vírgula: " + ", ".join(SYSTEMS))
     ap.add_argument("--questions", type=Path, default=QUESTIONS)
+    ap.add_argument("--documents", type=Path, default=rag_core.DOCUMENTS,
+        help="Parquet do corpus/chunks (p. ex. um índice fixo).")
+    ap.add_argument("--index-dir", type=Path, default=rag_core.INDEX_DIR,
+        help="Diretório do índice (bm25.json/embeddings.npy).")
+    ap.add_argument("--label", default="", help="Sufixo para nomear as saídas (ex.: fixo_1000_200).")
     ap.add_argument("--limit", type=int, default=None, help="Avaliar só as N primeiras perguntas.")
     ap.add_argument("--audit", action="store_true", help="Também roda a auditoria do Haiku por resposta.")
     args = ap.parse_args()
+    suf = f"__{args.label}" if args.label else ""
 
     systems = [s.strip() for s in args.systems.split(",") if s.strip()]
     for s in systems:
@@ -83,12 +89,13 @@ def main() -> None:
         print(f"\n=== Sistema: {sys_name}  (recuperação={mode}, geração={backend}) ===")
         preds, refs, meta = [], [], []
         for i, q in enumerate(questions, 1):
-            resp = answer(q["pergunta"], mode, backend)
+            resp = answer(q["pergunta"], mode, backend, args.documents, args.index_dir)
             preds.append(resp)
             refs.append(q["resposta_referencia_gold"])
             veredicto = ""
             if args.audit and rag_core.audit_available():
-                selected = rag_core.retrieve(q["pergunta"], top_k=5, mode=mode)
+                selected = rag_core.retrieve(q["pergunta"], top_k=5, mode=mode,
+                                             documents=args.documents, index_dir=args.index_dir)
                 ctx = rag_core.build_context(selected)
                 veredicto = rag_core.audit_answer(q["pergunta"], ctx, resp).get("veredicto", "")
             meta.append((q["id"], q["tipo"], veredicto))
@@ -98,7 +105,7 @@ def main() -> None:
         rouges = [rouge_l(p, r) for p, r in zip(preds, refs)]
         berts = bert_batch(preds, refs)
 
-        res_path = OUT_DIR / f"resultados_{sys_name}.csv"
+        res_path = OUT_DIR / f"resultados_{sys_name}{suf}.csv"
         with res_path.open("w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f, delimiter=";")
             w.writerow(["id", "tipo", "rougeL", "bertscore_f1", "veredicto", "resposta_gerada"])
@@ -120,7 +127,7 @@ def main() -> None:
         print(f"  Detalhe salvo em {res_path}")
 
     # resumo consolidado
-    resumo_path = OUT_DIR / "resumo_metricas.csv"
+    resumo_path = OUT_DIR / f"resumo_metricas{suf}.csv"
     campos = list(resumo[0].keys())
     with resumo_path.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=campos, delimiter=";")

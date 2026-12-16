@@ -4,3 +4,5 @@ numpy>=1.26,<3
 sentence-transformers>=3,<6
 llama-cpp-python>=0.3,<0.4  # geração local com Qwen3-4B (GGUF)
 langgraph>=1,<2             # pipeline agêntico (07_agent_graph.py)
+rouge-score>=0.1,<1        # métrica ROUGE-L (08_evaluate.py)
+bert-score>=0.3,<1         # métrica BERTScore (08_evaluate.py)

@@ -72,6 +72,33 @@ def rrf(*rankings: np.ndarray, k: int = 60) -> np.ndarray:
     return result
 
 
+# Caches de modelos: evitam recarregar a cada consulta (essencial na avaliação).
+_ST_CACHE: dict = {}
+_QWEN_CACHE: dict = {}
+
+
+def _get_st_model(name: str):
+    if name not in _ST_CACHE:
+        from sentence_transformers import SentenceTransformer
+        _ST_CACHE[name] = SentenceTransformer(name)
+    return _ST_CACHE[name]
+
+
+def _get_qwen(model_path):
+    key = str(model_path)
+    if key not in _QWEN_CACHE:
+        if not Path(key).exists():
+            raise SystemExit(f"Modelo GGUF não encontrado em {key}. "
+                "Ajuste QWEN_GGUF_PATH ou o caminho informado.")
+        try:
+            from llama_cpp import Llama
+        except ImportError:
+            raise SystemExit("Instale llama-cpp-python para a geração local: "
+                "pip install llama-cpp-python")
+        _QWEN_CACHE[key] = Llama(model_path=key, n_ctx=8192, n_gpu_layers=-1, verbose=False)
+    return _QWEN_CACHE[key]
+
+
 def retrieve(pergunta: str, top_k: int = 5, mode: str = "hybrid",
              documents: Path = DOCUMENTS, index_dir: Path = INDEX_DIR) -> list[dict]:
     """Recupera os top_k documentos mais relevantes (bm25 | vector | hybrid)."""
@@ -83,8 +110,7 @@ def retrieve(pergunta: str, top_k: int = 5, mode: str = "hybrid",
     if mode != "bm25":
         vector_config = load_json(index_dir / "vector_config.json")
         embeddings = np.load(index_dir / "embeddings.npy")
-        from sentence_transformers import SentenceTransformer
-        model = SentenceTransformer(vector_config["model"])
+        model = _get_st_model(vector_config["model"])
         query_vector = model.encode([pergunta], normalize_embeddings=True)[0]
         semantic = embeddings @ query_vector
         semantic_rank = np.argsort(-semantic)
@@ -162,15 +188,7 @@ def openrouter_generate(prompt: str, model: str = OPENROUTER_MODEL,
 
 
 def qwen_generate(prompt: str, model_path: Path = QWEN_GGUF) -> str:
-    if not Path(model_path).exists():
-        raise SystemExit(f"Modelo GGUF não encontrado em {model_path}. "
-            "Ajuste QWEN_GGUF_PATH ou o caminho informado.")
-    try:
-        from llama_cpp import Llama
-    except ImportError:
-        raise SystemExit("Instale llama-cpp-python para a geração local: "
-            "pip install llama-cpp-python")
-    llm = Llama(model_path=str(model_path), n_ctx=8192, n_gpu_layers=-1, verbose=False)
+    llm = _get_qwen(model_path)
     result = llm.create_chat_completion(
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT + " /no_think"},

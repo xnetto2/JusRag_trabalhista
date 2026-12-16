@@ -1,0 +1,135 @@
+"""Avaliação do JusRAG: roda o conjunto de perguntas em cada sistema e mede
+ROUGE-L e BERTScore contra a resposta de referência (gold).
+
+Sistemas disponíveis (combinação de recuperação x geração):
+  bm25_qwen    -> recuperação BM25        + geração Qwen3-4B (local)
+  hybrid_qwen  -> recuperação híbrida RRF + geração Qwen3-4B (local)   [padrão]
+  hybrid_api   -> recuperação híbrida RRF + geração via OpenRouter (Haiku)
+
+Uso:
+  python 08_evaluate.py                         # hybrid_qwen, 60 perguntas
+  python 08_evaluate.py --systems bm25_qwen,hybrid_qwen --audit
+  python 08_evaluate.py --limit 5               # teste rápido em 5 perguntas
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import statistics
+from pathlib import Path
+
+import rag_core
+
+QUESTIONS = Path("avaliacao/perguntas_avaliacao.csv")
+OUT_DIR = Path("avaliacao/resultados")
+
+SYSTEMS = {
+    "bm25_qwen": ("bm25", "qwen"),
+    "hybrid_qwen": ("hybrid", "qwen"),
+    "hybrid_api": ("hybrid", "api"),
+}
+
+
+def load_questions(path: Path, limit: int | None) -> list[dict]:
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f, delimiter=";"))
+    return rows[:limit] if limit else rows
+
+
+def answer(pergunta: str, mode: str, backend: str) -> str:
+    selected = rag_core.retrieve(pergunta, top_k=5, mode=mode)
+    prompt = rag_core.build_prompt(pergunta, selected)
+    if backend == "qwen":
+        return rag_core.qwen_generate(prompt)
+    return rag_core.openrouter_generate(prompt)
+
+
+def make_metrics():
+    from rouge_score import rouge_scorer
+    scorer = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=False)
+
+    def rouge_l(pred: str, ref: str) -> float:
+        return scorer.score(ref, pred)["rougeL"].fmeasure
+
+    def bert_batch(preds: list[str], refs: list[str]) -> list[float]:
+        from bert_score import score
+        _, _, f1 = score(preds, refs, lang="pt", verbose=False, rescale_with_baseline=False)
+        return [float(x) for x in f1]
+
+    return rouge_l, bert_batch
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Avaliação ROUGE-L / BERTScore do JusRAG.")
+    ap.add_argument("--systems", default="hybrid_qwen",
+        help="Lista separada por vírgula: " + ", ".join(SYSTEMS))
+    ap.add_argument("--questions", type=Path, default=QUESTIONS)
+    ap.add_argument("--limit", type=int, default=None, help="Avaliar só as N primeiras perguntas.")
+    ap.add_argument("--audit", action="store_true", help="Também roda a auditoria do Haiku por resposta.")
+    args = ap.parse_args()
+
+    systems = [s.strip() for s in args.systems.split(",") if s.strip()]
+    for s in systems:
+        if s not in SYSTEMS:
+            raise SystemExit(f"Sistema desconhecido: {s}. Opções: {', '.join(SYSTEMS)}")
+
+    questions = load_questions(args.questions, args.limit)
+    rouge_l, bert_batch = make_metrics()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    resumo = []
+    for sys_name in systems:
+        mode, backend = SYSTEMS[sys_name]
+        print(f"\n=== Sistema: {sys_name}  (recuperação={mode}, geração={backend}) ===")
+        preds, refs, meta = [], [], []
+        for i, q in enumerate(questions, 1):
+            resp = answer(q["pergunta"], mode, backend)
+            preds.append(resp)
+            refs.append(q["resposta_referencia_gold"])
+            veredicto = ""
+            if args.audit and rag_core.audit_available():
+                selected = rag_core.retrieve(q["pergunta"], top_k=5, mode=mode)
+                ctx = rag_core.build_context(selected)
+                veredicto = rag_core.audit_answer(q["pergunta"], ctx, resp).get("veredicto", "")
+            meta.append((q["id"], q["tipo"], veredicto))
+            print(f"  [{i}/{len(questions)}] {q['id']} ok", end="\r")
+        print()
+
+        rouges = [rouge_l(p, r) for p, r in zip(preds, refs)]
+        berts = bert_batch(preds, refs)
+
+        res_path = OUT_DIR / f"resultados_{sys_name}.csv"
+        with res_path.open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f, delimiter=";")
+            w.writerow(["id", "tipo", "rougeL", "bertscore_f1", "veredicto", "resposta_gerada"])
+            for (qid, tipo, ver), rg, bt, pr in zip(meta, rouges, berts, preds):
+                w.writerow([qid, tipo, f"{rg:.4f}", f"{bt:.4f}", ver, pr])
+
+        linha = {
+            "sistema": sys_name,
+            "rougeL_medio": round(statistics.mean(rouges), 4),
+            "bertscore_medio": round(statistics.mean(berts), 4),
+            "n": len(questions),
+        }
+        if args.audit:
+            aprov = sum(1 for _, _, v in meta if v == "APROVADO")
+            linha["%aprovado"] = round(100 * aprov / len(meta), 1) if meta else 0.0
+        resumo.append(linha)
+        print(f"  ROUGE-L médio={linha['rougeL_medio']}  BERTScore médio={linha['bertscore_medio']}"
+              + (f"  %aprovado={linha['%aprovado']}" if args.audit else ""))
+        print(f"  Detalhe salvo em {res_path}")
+
+    # resumo consolidado
+    resumo_path = OUT_DIR / "resumo_metricas.csv"
+    campos = list(resumo[0].keys())
+    with resumo_path.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=campos, delimiter=";")
+        w.writeheader()
+        w.writerows(resumo)
+    print(f"\n=== RESUMO ===\nSalvo em {resumo_path}")
+    for linha in resumo:
+        print("  " + "  ".join(f"{k}={v}" for k, v in linha.items()))
+
+
+if __name__ == "__main__":
+    main()

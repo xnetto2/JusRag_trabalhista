@@ -122,6 +122,25 @@ fidelidade (% aprovado), pois o `top-5` passa a cobrir menos enunciados distinto
 >   --index-dir rag_data/indexes_fixed_1000_200 --label fixo_1000_200 --audit
 > ```
 
+### Comparação de modelos de embedding
+
+Outro eixo de recuperação: mantendo *chunking* estrutural, busca híbrida,
+`top-k=5` e o Qwen3-4B como gerador, varia-se apenas o **modelo de embedding**.
+
+| Modelo de embedding | Dim | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|---|
+| paraphrase-multilingual-mpnet-base-v2 | 768 | 0,410 | 0,757 | 68,3% |
+| Qwen3-Embedding-0.6B (local) | 1024 | 0,401 | 0,753 | 65,0% |
+
+Resultado contraintuitivo e relevante: o **Qwen3-Embedding-0.6B** (mais recente e
+maior) **não superou** o mpnet neste cenário — os dois praticamente **empatam**
+(diferenças ~0,01, dentro do ruído para n=60). Reforça o achado da ablação de
+*chunking*: num corpus pré-segmentado e com jargão jurídico, a busca híbrida
+(BM25 + RRF) já satura e o modelo de embedding **não é o gargalo** — o gerador é o
+principal determinante. Na prática, o mpnet (mais leve e rápido) é suficiente.
+Ressalvas: a geração usa temperatura 0,2 (introduz variância entre execuções) e o
+contexto longo do Qwen3-Embedding fica subutilizado com enunciados curtos.
+
 ### Comparação de sistemas
 
 De forma complementar, variando o **gerador** (com *chunking* estrutural e

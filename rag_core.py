@@ -111,7 +111,10 @@ def retrieve(pergunta: str, top_k: int = 5, mode: str = "hybrid",
         vector_config = load_json(index_dir / "vector_config.json")
         embeddings = np.load(index_dir / "embeddings.npy")
         model = _get_st_model(vector_config["model"])
-        query_vector = model.encode([pergunta], normalize_embeddings=True)[0]
+        enc = {}
+        if getattr(model, "prompts", None) and "query" in model.prompts:
+            enc["prompt_name"] = "query"  # modelos instruction-aware (ex.: Qwen3-Embedding)
+        query_vector = model.encode([pergunta], normalize_embeddings=True, **enc)[0]
         semantic = embeddings @ query_vector
         semantic_rank = np.argsort(-semantic)
 

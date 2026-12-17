@@ -2,8 +2,12 @@
 
 🔎 **Página animada do pipeline:** https://xnetto2.github.io/JusRag_trabalhista/
 
-O protótipo usa 50 Súmulas, 50 OJs e as primeiras 50 teses/questões IRR
-identificáveis, na ordem dos PDFs. Os arquivos originais não são modificados.
+**Corpus completo (universo):** 921 enunciados vigentes do TST — 302 Súmulas +
+395 Orientações Jurisprudenciais + 224 teses de IRR.
+
+**Base de teste do protótipo:** um recorte equilibrado de 150 enunciados (50
+Súmulas + 50 OJs + as primeiras 50 teses/questões IRR identificáveis, na ordem
+dos PDFs). Os arquivos originais não são modificados.
 
 ## Instalação
 

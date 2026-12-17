@@ -63,7 +63,7 @@
   <tr><td><b>Alexandre Garcia</b></td><td>1 · 2 · 3</td><td>Abertura, problema e corpus/chunks</td><td>5 min</td></tr>
   <tr><td><b>Alexandre Hugo</b></td><td>4 · 5</td><td>As três fases e a arquitetura técnica (BM25, embeddings, RRF, top-k)</td><td>5 min</td></tr>
   <tr><td><b>Antônio de Pádua</b></td><td>6 · 7</td><td>Pipeline agêntico (geração local + auditoria) e metodologia de avaliação</td><td>5 min</td></tr>
-  <tr><td><b>Rafael Monteiro</b></td><td>8 · 9 · 10 · 11</td><td>Resultados (chunking e sistemas), conclusões e encerramento</td><td>5 min</td></tr>
+  <tr><td><b>Rafael Monteiro</b></td><td>8 · 9 · 10 · 11 · 12</td><td>Resultados (chunking, embeddings e sistemas), conclusões e encerramento</td><td>5 min</td></tr>
 </table>
 <div class="note"><b>Regra de ouro dos 20 min:</b> cerca de 1,8 min por slide. Deixem ~1 min de folga para perguntas. Quem estiver falando controla o tempo do próprio bloco (5 min cada).</div>
 
@@ -189,10 +189,10 @@
 </div>
 
 <!-- ================= BLOCO 4 — RAFAEL ================= -->
-<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 8–11 · 5 min</h2>
+<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 8–12 · 5 min</h2>
 
 <div class="slide">
-  <h3><span class="pill m4">8</span> Resultado principal — chunking <span class="time">~2 min</span></h3>
+  <h3><span class="pill m4">8</span> Resultado principal — chunking <span class="time">~1,5 min</span></h3>
   <ul class="roteiro">
     <li>Ler a tabela: as três estratégias <b>praticamente empatam</b> em ROUGE-L e BERTScore (diferenças ~0,01).</li>
     <li>Conclusão: num corpus <b>já pré-segmentado</b> em unidades curtas, o chunking <b>estrutural</b> é competitivo <b>e</b> preserva a citação limpa.</li>
@@ -206,7 +206,23 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">9</span> Resultado complementar — sistemas <span class="time">~1,5 min</span></h3>
+  <h3><span class="pill m4">9</span> Resultado — modelos de embedding <span class="time">~1 min</span></h3>
+  <ul class="roteiro">
+    <li>Outro eixo de recuperação: trocamos <b>só o modelo de embedding</b> (mpnet × Qwen3-Embedding-0.6B), tudo o mais igual.</li>
+    <li>Contraintuitivo: o Qwen3-Embedding-0.6B (mais novo e maior) <b>não superou</b> o mpnet — empate dentro do ruído (0,410/0,757/68,3% vs 0,401/0,753/65,0%).</li>
+    <li>Mensagem: a busca híbrida já satura → o <b>embedding não é o gargalo</b>, o gerador é. Na prática, o mpnet (mais leve) basta.</li>
+  </ul>
+  <div class="tech"><h4>Conceitos técnicos</h4>
+    <dl>
+      <dt>Embedding dedicado</dt><dd>mpnet e Qwen3-Embedding são modelos <b>especializados em vetores de sentença</b> (não “BERT cru”). O BERT aparece só no BERTScore (métrica).</dd>
+      <dt>Query instruction</dt><dd>o Qwen3-Embedding codifica a <b>pergunta</b> com uma instrução e os <b>documentos</b> sem — por isso aplicamos o <i>prompt</i> só na query.</dd>
+      <dt>Saturação da recuperação</dt><dd>com corpus pequeno e jargão, o top-5 já acerta os enunciados; trocar o embedding rende pouco.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m4">10</span> Resultado complementar — sistemas <span class="time">~1 min</span></h3>
   <ul class="roteiro">
     <li>Variando o <b>gerador</b>: o <b>Haiku (API)</b> supera o Qwen3-4B local nas três métricas (0,503 / 0,791 / 91,7%).</li>
     <li>Esperado: modelo de API × 4B quantizado local.</li>
@@ -220,7 +236,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">10</span> Conclusões e valor público <span class="time">~1 min</span></h3>
+  <h3><span class="pill m4">11</span> Conclusões e valor público <span class="time">~1 min</span></h3>
   <ul class="roteiro">
     <li>Chunking estrutural se justifica (métricas competitivas + rastreabilidade).</li>
     <li>Auditoria independente reforça transparência e combate alucinação.</li>
@@ -230,7 +246,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">11</span> Encerramento <span class="time">~0,5 min</span></h3>
+  <h3><span class="pill m4">12</span> Encerramento <span class="time">~0,5 min</span></h3>
   <ul class="roteiro">
     <li>Agradecer e mostrar o repositório e a página animada.</li>
     <li>Recapitular o pipeline em uma frase: <code>01–05 indexação · 06 consulta · 07 agêntico · 08 avaliação</code>.</li>

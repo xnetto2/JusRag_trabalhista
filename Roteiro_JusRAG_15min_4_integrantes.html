@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro de Apresentação — JusRAG-Trabalhista (15 min)</title><style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2435;--mut:#5a6782;--line:#e2e8f3;--g1:#2563eb;--g2:#0ea5e9;--g3:#8b5cf6;--g4:#059669;--tech:#0b4a6f;--techbg:#eef6fb}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}.wrap{max-width:1000px;margin:0 auto;padding:28px 22px 60px}
+header.top{border-bottom:3px solid var(--g1);padding-bottom:16px;margin-bottom:22px}h1{margin:.1em 0;font-size:1.9rem}.sub{color:var(--mut);font-size:1.02rem}.meta{margin-top:10px;font-size:.9rem;color:var(--mut)}
+h2{font-size:1.15rem;margin:30px 0 10px;border-left:5px solid var(--g1);padding-left:10px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2fb}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:0 8px 24px -18px rgba(0,0,0,.4)}.slide h3{margin:.1em 0 .2em;font-size:1.12rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:.72rem;font-weight:700;color:#fff;padding:3px 9px;border-radius:999px;letter-spacing:.02em}.time{font-size:.8rem;color:var(--mut);font-weight:600;border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.roteiro{margin:8px 0}.roteiro li{margin:3px 0}.tech{background:var(--techbg);border:1px solid #cfe6f3;border-radius:10px;padding:10px 14px;margin-top:10px}.tech h4{margin:0 0 6px;color:var(--tech);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.tech dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:.9rem}.tech dt{font-weight:700;color:var(--tech)}.tech dd{margin:0;color:#334}
+.m1{background:var(--g1)}.m2{background:var(--g2)}.m3{background:var(--g3)}.m4{background:var(--g4)}.legend span{display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:.9rem}.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.note{background:#fff8e6;border:1px solid #f0dca0;border-radius:10px;padding:10px 14px;font-size:.9rem;margin:10px 0}@media print{body{background:#fff}.slide{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class="wrap"><header class="top"><h1>Roteiro de Apresentação — JusRAG-Trabalhista</h1>
+<div class="sub">Sistema de consulta jurisprudencial com RAG sobre a jurisprudência trabalhista do TST</div><div class="meta">Duração total: <b>15 minutos</b> · 20 slides · 4 integrantes</div><div class="meta legend" style="margin-top:12px">
+<span><span class="dot m1"></span>Alexandre Garcia</span>
+<span><span class="dot m2"></span>Alexandre Hugo</span>
+<span><span class="dot m3"></span>Antônio de Pádua</span>
+<span><span class="dot m4"></span>Rafael Monteiro</span>
+</div></header><h2>Divisão por integrante</h2><table><tr><th>Integrante</th><th>Slides</th><th>Tema</th><th>Tempo</th></tr>
+<tr><td><b>Alexandre Garcia</b></td><td>Slides 1–5</td><td>Abertura, problema, hipóteses e referencial teórico</td><td>3 min 30 s</td></tr>
+<tr><td><b>Alexandre Hugo</b></td><td>Slides 6–10</td><td>Corpus, arquitetura, modelos e fluxo de funcionamento</td><td>3 min 30 s</td></tr>
+<tr><td><b>Antônio de Pádua</b></td><td>Slides 11–15</td><td>Protocolo de avaliação e primeiros resultados</td><td>3 min 30 s</td></tr>
+<tr><td><b>Rafael Monteiro</b></td><td>Slides 16–20</td><td>Resultados comparativos, discussão, conclusão e encerramento</td><td>4 min 30 s</td></tr>
+</table><div class="note"><b>Regra de ouro dos 15 minutos:</b> cada integrante controla o próprio bloco. As falas são um guia, não um texto para leitura literal. Priorizem a mensagem principal de cada resultado e respeitem o tempo indicado.</div>
+<h2><span class="pill m1">Alexandre Garcia</span> &nbsp;Slides 1–5 · 3 min 30 s</h2>
+<div class="slide"><h3><span class="pill m1">1</span>Capa — JusRAG-Trabalhista<span class="time">~35 s</span></h3><ul class="roteiro">
+<li>Apresentar o grupo e o tema: um sistema RAG para consulta a Súmulas, Orientações Jurisprudenciais e teses de IRR do TST.</li>
+<li>Explicar que o trabalho avalia como escolhas de segmentação, recuperação e geração influenciam as respostas.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>RAG</dt><dd>Recupera documentos relevantes e fornece o contexto ao modelo de linguagem para orientar a resposta.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m1">2</span>Introdução — contexto e justificativa<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>A jurisprudência trabalhista é extensa e exige localizar enunciados pertinentes e interpretar seu alcance.</li>
+<li>Modelos de linguagem podem facilitar a consulta, mas respostas sem apoio documental explícito podem conter afirmações não sustentadas.</li>
+<li>O RAG foi adotado para aproximar a geração de fontes identificáveis e permitir maior rastreabilidade.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Rastreabilidade</dt><dd>Possibilidade de relacionar a resposta aos enunciados recuperados e conferir a fonte.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m1">3</span>Problema de pesquisa<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>A pesquisa investiga como decisões de projeto de um RAG afetam a qualidade das respostas sobre jurisprudência do TST.</li>
+<li>Foram examinadas estratégias de chunking, embeddings, recuperação e modelos geradores.</li>
+<li>O foco é a avaliação técnica do sistema, não a substituição da análise jurídica.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Questão central</dt><dd>Como as escolhas de segmentação e dos componentes de recuperação e geração influenciam o desempenho do sistema?</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m1">4</span>Hipóteses e resultados em síntese<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>H1: a segmentação estrutural tende a preservar a unidade jurídica e a rastreabilidade, mantendo desempenho competitivo.</li>
+<li>H2: a capacidade do modelo gerador influencia os resultados e pode alterar o efeito do chunking.</li>
+<li>Os experimentos oferecem apoio inicial às hipóteses, com cautela devido à amostra de 60 perguntas e à ausência de testes de significância.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Cuidado metodológico</dt><dd>Não afirmar que o RAG supera um LLM sem RAG: não foi realizado experimento baseline LLM-only.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m1">5</span>Referencial teórico — RAG e aplicação jurídica<span class="time">~55 s</span></h3><ul class="roteiro">
+<li>Explicar a sequência: pergunta, recuperação de trechos, montagem do contexto e geração da resposta.</li>
+<li>No domínio jurídico, fluência não basta: importam a fonte, o contexto e os limites do entendimento recuperado.</li>
+<li>A auditoria verifica aderência ao contexto, mas não certifica, isoladamente, a correção jurídica integral.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Limitação</dt><dd>O RAG não elimina falhas de recuperação, omissões ou erros de interpretação.</dd>
+</dl></div></div>
+<h2><span class="pill m2">Alexandre Hugo</span> &nbsp;Slides 6–10 · 3 min 30 s</h2>
+<div class="slide"><h3><span class="pill m2">6</span>Metodologia — corpus documental<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>O universo reúne 921 enunciados vigentes: 302 Súmulas, 395 OJs e 224 teses de IRR.</li>
+<li>A amostra experimental contém 150 enunciados, sendo 50 de cada tipo.</li>
+<li>A composição equilibrada permite comparar o comportamento do sistema entre as três categorias.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Universo e amostra</dt><dd>921 enunciados no universo documental; 150 na amostra experimental.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m2">7</span>Metodologia — arquitetura do sistema<span class="time">~45 s</span></h3><ul class="roteiro">
+<li>Apresentar a arquitetura como um fluxo: indexação, consulta e avaliação.</li>
+<li>Na indexação, os documentos são preparados e representados em índices lexical e vetorial.</li>
+<li>Na consulta, a pergunta aciona a recuperação; os trechos selecionados seguem ao gerador e depois à auditoria.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Indexação</dt><dd>Etapa prévia que prepara os documentos e constrói estruturas para recuperar conteúdo durante as consultas.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m2">8</span>Metodologia — estratégias de chunking<span class="time">~45 s</span></h3><ul class="roteiro">
+<li>Foram comparadas três estratégias: estrutural, com um enunciado por chunk; fixa de 1.000 caracteres com overlap de 200; e fixa de 500 caracteres com overlap de 75.</li>
+<li>O chunk é a unidade de texto indexada e recuperada pelo sistema.</li>
+<li>A segmentação estrutural preserva a fronteira natural do enunciado; a fixa divide o texto por janelas.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Overlap</dt><dd>Sobreposição entre janelas consecutivas para reduzir a perda de continuidade nas fronteiras dos chunks.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m2">9</span>Metodologia — recuperação e modelos<span class="time">~45 s</span></h3><ul class="roteiro">
+<li>A recuperação combina BM25, que considera correspondência lexical, e embeddings, que representam similaridade semântica.</li>
+<li>As listas são combinadas por Reciprocal Rank Fusion (RRF), e são selecionados os cinco primeiros resultados.</li>
+<li>Foram testados MPNet e Qwen3-Embedding-0.6B; os geradores locais foram Qwen3-4B e Gemma3-12B.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>BM25, embeddings, RRF e top-5</dt><dd>BM25 busca termos; embeddings captam proximidade semântica; RRF funde rankings; top-5 define os cinco trechos enviados ao gerador.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m2">10</span>Pipeline — geração e auditoria<span class="time">~45 s</span></h3><ul class="roteiro">
+<li>O fluxo é orquestrado pelo LangGraph em três etapas: recuperar, gerar e auditar.</li>
+<li>A geração local usa Qwen3-4B ou Gemma3-12B; a auditoria utiliza Claude Haiku 4.5.</li>
+<li>A temperatura foi configurada em 0,2. O Gemma exigiu offload parcial entre GPU e CPU.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Auditoria</dt><dd>Verifica a sustentação da resposta no contexto e a compatibilidade das citações; não substitui revisão jurídica.</dd>
+</dl></div></div>
+<h2><span class="pill m3">Antônio de Pádua</span> &nbsp;Slides 11–15 · 3 min 30 s</h2>
+<div class="slide"><h3><span class="pill m3">11</span>Metodologia — perguntas e avaliação<span class="time">~45 s</span></h3><ul class="roteiro">
+<li>A avaliação utiliza 60 perguntas com respostas de referência: 18 sobre Súmulas, 18 sobre OJs, 18 sobre IRR e seis negativas.</li>
+<li>As perguntas negativas verificam se o sistema reconhece quando o conteúdo não está no corpus.</li>
+<li>As métricas são ROUGE-L, BERTScore e percentual aprovado pela auditoria.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Métricas</dt><dd>ROUGE-L mede sobreposição textual; BERTScore estima similaridade semântica; aprovação indica aderência avaliada ao contexto e às citações.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m3">12</span>Resultados — chunking com Qwen3-4B<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>Os resultados são próximos: estrutural 0,391 de ROUGE-L e 0,750 de BERTScore; 1.000/200 alcança 0,390 e 0,747; 500/75 alcança 0,381 e 0,749.</li>
+<li>A aprovação foi, respectivamente, 66,7%, 73,3% e 61,7%.</li>
+<li>A segmentação estrutural é competitiva, sem liderar todas as métricas.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Leitura</dt><dd>As diferenças não permitem alegar igualdade ou diferença estatística sem testes apropriados.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m3">13</span>Resultados — chunking com Gemma3-12B<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>Com Gemma, o estrutural alcança 0,466 em ROUGE-L e 0,797 em BERTScore, com 90% de aprovação.</li>
+<li>O chunking 1.000/200 registra 0,431 e 0,780; o 500/75, 0,343 e 0,738. Ambos tiveram 93,3% de aprovação.</li>
+<li>A fragmentação mais intensa reduz as métricas textuais e semânticas, embora a auditoria aprove grande parte das respostas.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Interpretação</dt><dd>A aprovação da auditoria não deve ser confundida com completude ou proximidade integral da resposta de referência.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m3">14</span>Resultados — embeddings e recuperação<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>MPNet obteve 0,410 de ROUGE-L, 0,757 de BERTScore e 68,3% de aprovação.</li>
+<li>Qwen3-Embedding-0.6B obteve 0,401, 0,753 e 65%, não superando o MPNet neste experimento.</li>
+<li>A recuperação híbrida melhorou pouco em relação ao BM25 isolado nas métricas observadas.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Conclusão parcial</dt><dd>Um embedding maior ou mais recente não garante melhor resultado; depende do corpus e da configuração.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m3">15</span>Resultados — comparação dos sistemas<span class="time">~45 s</span></h3><ul class="roteiro">
+<li>Na comparação entre BM25 + Qwen e recuperação híbrida + Qwen, a melhora foi modesta: ROUGE-L de 0,384 para 0,391 e BERTScore de 0,745 para 0,750.</li>
+<li>A aprovação permaneceu em 66,7%.</li>
+<li>Nesta amostra, a troca do mecanismo de recuperação teve efeito menor que a troca do gerador.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Ressalva</dt><dd>Evitar generalizar para outros corpora ou perguntas; os resultados são específicos à configuração avaliada.</dd>
+</dl></div></div>
+<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 16–20 · 4 min 30 s</h2>
+<div class="slide"><h3><span class="pill m4">16</span>Resultados — geradores locais<span class="time">~55 s</span></h3><ul class="roteiro">
+<li>Qwen3-4B alcançou 0,410 de ROUGE-L, 0,757 de BERTScore e 65% de aprovação.</li>
+<li>Gemma3-12B alcançou 0,466, 0,797 e 90%, superando o Qwen nas três métricas.</li>
+<li>O Gemma executou com offload parcial GPU/CPU; considere o resultado junto ao custo computacional.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Comparação</dt><dd>O Gemma apresentou melhor desempenho nesta avaliação, sem que isso demonstre equivalência com modelos maiores ou serviços externos.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m4">17</span>Resultados — interação chunking × gerador<span class="time">~55 s</span></h3><ul class="roteiro">
+<li>Com Qwen, as três estratégias de chunking tiveram resultados próximos.</li>
+<li>Com Gemma, o chunking estrutural se destacou e a estratégia 500/75 apresentou queda mais acentuada.</li>
+<li>Isso sugere interação entre segmentação e capacidade do gerador, a confirmar com amostras maiores e testes estatísticos.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Interação</dt><dd>O efeito de uma escolha metodológica pode variar conforme o modelo gerador utilizado.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m4">18</span>Discussão — síntese dos achados<span class="time">~55 s</span></h3><ul class="roteiro">
+<li>A segmentação estrutural combina desempenho competitivo com preservação da unidade documental e rastreabilidade.</li>
+<li>A escolha do gerador teve impacto expressivo; mudanças de embedding e recuperação produziram diferenças menores.</li>
+<li>A auditoria indica fidelidade ao contexto, não prova completude ou correção jurídica plena.</li>
+<li>Na configuração hybrid_haiku, o mesmo modelo gera e audita, o que pode introduzir viés de autoavaliação.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Limitação da auditoria</dt><dd>A avaliação automatizada é uma camada de controle, não substituto para validação humana especializada.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m4">19</span>Conclusão e trabalhos futuros<span class="time">~55 s</span></h3><ul class="roteiro">
+<li>O protótipo demonstrou viabilidade técnica para estruturar consulta RAG sobre enunciados jurisprudenciais do TST.</li>
+<li>Os resultados dão apoio inicial às hipóteses sobre chunking estrutural e influência do gerador.</li>
+<li>Limitações: 60 perguntas, amostra de 150 itens, ausência de testes de significância e de baseline LLM-only.</li>
+<li>Próximos passos: ampliar para os 921 enunciados, expandir as perguntas, realizar testes estatísticos e incluir avaliação jurídica humana.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Conclusão</dt><dd>As conclusões são exploratórias e devem ser confirmadas em avaliação mais ampla.</dd>
+</dl></div></div>
+<div class="slide"><h3><span class="pill m4">20</span>Referências e encerramento<span class="time">~40 s</span></h3><ul class="roteiro">
+<li>Mencionar brevemente as referências centrais sobre RAG, aplicações jurídicas e avaliação de confiabilidade, sem ler a lista.</li>
+<li>Agradecer à banca e aos participantes.</li>
+<li>Encerrar: o desempenho de um RAG jurídico depende da combinação entre recuperação, preservação do contexto documental e capacidade de geração.</li>
+</ul><div class="tech"><h4>Conceito-chave / orientação</h4><dl>
+<dt>Fecho</dt><dd>Agradecer e abrir para perguntas, observando o tempo reservado pela organização.</dd>
+</dl></div></div>
+<h2>Orientações finais para o ensaio</h2><div class="slide"><ul class="roteiro">
+<li><b>Transições:</b> ao terminar o bloco, o integrante anuncia brevemente o próximo tema e passa a palavra ao colega seguinte.</li>
+<li><b>Resultados:</b> não ler todas as células das tabelas; destacar a comparação e sua interpretação.</li>
+<li><b>Precisão:</b> aprovação da auditoria não significa, por si só, correção jurídica integral ou resposta completa.</li>
+<li><b>Limites:</b> não afirmar que o RAG superou um LLM sem RAG, pois não houve baseline LLM-only; tampouco afirmar significância estatística.</li>
+<li><b>Tempo:</b> ensaiar com cronômetro. Se houver atraso, reduzir explicações conceituais repetidas, sem eliminar as ressalvas metodológicas.</li>
+</ul></div><div class="note"><b>Mensagem final:</b> o desempenho de um RAG jurídico resulta da combinação entre recuperação, preservação do contexto documental e capacidade do modelo gerador.</div>
+</div></body></html>

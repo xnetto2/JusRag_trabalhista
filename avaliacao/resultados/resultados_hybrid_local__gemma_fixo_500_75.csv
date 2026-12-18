@@ -1,0 +1,68 @@
+﻿id;tipo;rougeL;bertscore_f1;veredicto;resposta_gerada
+S01;sumula;0.3117;0.7356;APROVADO;SUM-1: Da segunda-feira imediata, inclusive, salvo se não houver expediente, caso em que fluirá no dia útil que se seguir.
+S02;sumula;0.6667;0.8467;APROVADO;Sumula 3, gratificação natalina proporcional é devida na cessação da relação de emprego resultante da aposentadoria do trabalhador, ainda que verificada antes de dezembro.
+S03;sumula;0.5667;0.7706;REPROVADO;"Tipo e número do enunciado: II
+Resposta: Conta-se o tempo de serviço na função e não no emprego."
+S04;sumula;0.8000;0.9037;APROVADO;Sumula 9 (TST): A ausência do reclamante, quando adiada a instrução após contestada a ação em audiência, não importa arquivamento do processo.
+S05;sumula;0.2308;0.6533;APROVADO;Não. Sumula 12 (TST), IRR-240.
+S06;sumula;0.6486;0.8301;APROVADO;Sumula 14: O empregado tem direito a 50% (cinqüenta por cento) do valor do aviso prévio, do décimo terceiro salário e das férias proporcionais.
+S07;sumula;0.2553;0.7265;APROVADO;Sumula 17 (TST): Sobre o salário profissional.
+S08;sumula;0.0400;0.5917;REPROVADO;Sumula 20, item 1.
+S09;sumula;0.1667;0.6480;APROVADO;Não. Sumula 23 (TST).
+S10;sumula;0.2812;0.7402;APROVADO;"Não há informação sobre estabilidade decenal no contexto fornecido. A Sumula 26 (TST) trata de estabilidade após nove anos de serviço, presumindo-se obstativa a despedida sem justo motivo.
+Enunciado: 26"
+S11;sumula;0.5283;0.7813;APROVADO;Enunciado nº 28. Até a data da primeira decisão que determinou essa conversão.
+S12;sumula;0.3784;0.7645;APROVADO;O contexto não aborda a questão de aviso prévio em despedida indireta.
+S13;sumula;0.1081;0.6013;APROVADO;"Tipo e número do enunciado: SUM-34
+Resposta: Sim."
+S14;sumula;0.4444;0.7702;APROVADO;Sumula 37 (TST): Conta-se da intimação da sentença.
+S15;sumula;0.6809;0.8209;APROVADO;Sim, os empregados que operam em bomba de gasolina têm direito ao adicional de periculosidade. SUM-39.
+S16;sumula;0.1818;0.6621;APROVADO;O contexto não aborda essa questão.
+S17;sumula;0.2500;0.7166;APROVADO;Sim, o item I do enunciado 9 indica que a majoração do valor do repouso semanal remunerado, decorrente da integração das horas extras habituais, deve repercutir no cálculo das demais parcelas que têm como base de cálculo o salário, incluindo o 13º salário.
+S18;sumula;0.1875;0.6840;REPROVADO;"II - Carece de amparo jurídico a declaração de invalidade parcial do acordo de compensação de jornadas. A descaracterização do regime de compensação resulta na invalidade de todo o acordo e não apenas nas semanas em que descumprido; (Enunciado 19)."
+O01;oj;0.1702;0.6436;APROVADO;Sim, incide. OJ-SDI1-6.
+O02;oj;0.1739;0.6752;APROVADO;Sim, cabe. OJ-SDI1-9.
+O03;oj;0.4737;0.7640;APROVADO;OJ 12: Desde a data da sua promulgação.
+O04;oj;0.3175;0.7689;APROVADO;OJ-SDI1-14: Até o 10º dia da notificação de despedida.
+O05;oj;0.8039;0.8726;APROVADO;"Tipo e número do enunciado: OJ-SDI1-17.
+
+Resposta: Não. Os adicionais AP, ADI ou AFR, somados ou considerados isoladamente, sendo equivalentes a 1/3 do salário do cargo efetivo, excluem o empregado ocupante de cargo de confiança do Banco do Brasil da jornada de 6 horas."
+O06;oj;0.7021;0.8593;APROVADO;OJ-SDI1-23: Não é devido o pagamento de horas extras relativamente aos dias em que o excesso de jornada não ultrapassa de cinco minutos antes e/ou após a duração normal do trabalho.
+O07;oj;0.1333;0.6608;APROVADO;OJ-SDI1-26. Sim.
+O08;oj;0.1091;0.6597;APROVADO;OJ-SDI1-28. Sim.
+O09;oj;0.4783;0.8264;APROVADO;Sim, é indispensável a comunicação, pela entidade sindical, ao empregador. (OJ-SDI1-34)
+O10;oj;0.2000;0.6821;APROVADO;OJ-SDI1-37. Não.
+O11;oj;0.6735;0.8706;APROVADO;Não. OJ-SDI1-39. A Lei nº 4.950/66 não estipula a jornada reduzida para os engenheiros, mas apenas estabelece o salário mínimo da categoria para uma jornada de 6 horas.
+O12;oj;0.1690;0.6929;APROVADO;Não. Enunciado II da OJ 42 (SDI1) e C-11 da SBDI-I.
+O13;oj;0.8966;0.9455;APROVADO;OJ-SDI1-33. Sim, o carimbo do banco recebedor na guia de comprovação do recolhimento das custas supre a ausência de autenticação mecânica.
+O14;oj;0.5200;0.8065;APROVADO;Sim, tem valor probatório, desde que não haja impugnação ao seu conteúdo. Enunciado 36 (SDI1).
+O15;oj;0.1429;0.7132;APROVADO;Sim, o empregado a mantém. Enunciado OJ-SDI1-41.
+O16;oj;0.8485;0.9277;APROVADO;Não, a conversão de salários de cruzeiros para cruzados, nos termos do Decreto-Lei nº 2.284/86, não afronta direito adquirido dos empregados. (OJ-SDI1-43)
+O17;oj;0.5970;0.8387;APROVADO;"Tipo e número do enunciado: OJ-SDI1-44
+Resposta: É devido o salário maternidade, de 120 dias, e fica a cargo do empregador o pagamento do período acrescido pela CF/1988."
+O18;oj;0.1765;0.6833;APROVADO;Sim, integra. OJ 47 (SDI1).
+I01;irr;0.3793;0.7479;APROVADO;"1ª) Não é legítima e caracteriza lesão moral a exigência de Certidão de Antecedentes Criminais de candidato a emprego quando traduzir tratamento discriminatório ou não se justificar em razão de previsão em lei, da natureza do ofício ou do grau especial de fidúcia exigido.
+3ª) A exigência de Certidão de Antecedentes Criminais, quando ausente alguma das justificativas supra, caracteriza dano moral in re ipsa, passível de indenização, independentemente de o candidato ao emprego ter ou não sido admitido."
+I02;irr;0.0444;0.6294;APROVADO;Não. Enunciado 1.
+I03;irr;0.4962;0.7639;APROVADO;Não. IRR 6 (Tribunal Pleno), Precedentes Vinculantes_IRR.pdf p.5-5, 1ª) A exclusão de responsabilidade solidária ou subsidiária por obrigação trabalhista, a que se refere a Orientação Jurisprudencial nº 191 da SbDI-1 do TST, não se restringe a pessoa física ou micro e pequenas empresas. Compreende igualmente empresas de médio e grande porte e entes públicos.
+I04;irr;0.4000;0.7665;APROVADO;"Sim, a majoração do RSR pela integração das horas extras habituais deve repercutir no cálculo de férias, gratificação natalina, aviso prévio e FGTS. Não se cogita de ""bis in idem"" por sua incidência no cálculo dessas parcelas. (Enunciado 9)"
+I05;irr;0.4167;0.7824;REPROVADO;Enunciado 3: A supressão de parcelas devidas a empregados é sujeita à prescrição total, nos termos da Súmula 294 deste Tribunal.
+I06;irr;0.1333;0.6339;APROVADO;Sim, pode. IRR 15.
+I07;irr;0.1613;0.6430;APROVADO;Necessário e unitário. (Enunciado 18)
+I08;irr;0.0571;0.6325;APROVADO;Sim, pode. Enunciado 21, I.
+I09;irr;0.0625;0.5868;APROVADO;IRR 26, 1)
+I10;irr;0.1429;0.6736;APROVADO;Sim, aproveitam ao recorrente. IRR 41.
+I11;irr;0.1600;0.6554;APROVADO;Não. IRR 50.
+I12;irr;0.0984;0.6456;APROVADO;Não. Enunciado 53.
+I13;irr;0.1231;0.6911;APROVADO;Enunciado 56, pago se houver previsão contratual.
+I14;irr;0.1091;0.6415;APROVADO;Enunciado 59: Não.
+I15;irr;0.8919;0.9336;APROVADO;61. O transporte de valores por trabalhador não especializado configura situação de risco a ensejar reparação civil por dano moral in re ipsa, independentemente da atividade econômica do empregador.
+I16;irr;0.7547;0.9068;APROVADO;Enunciado 64, IRR. Não configura cerceio de defesa o ato de indeferir o adiamento da audiência una ou de instrução quando a parte, intimada previamente, não apresenta o rol de testemunhas, tampouco, diante da previsão de comparecimento espontâneo (art. 825, caput, da CLT), justifica a ausência.
+I17;irr;0.1500;0.6750;APROVADO;Enunciado 67: Do empregador.
+I18;irr;0.2973;0.7351;APROVADO;Sim, a falta de recolhimento do FGTS autoriza a rescisão indireta. Não é preciso imediatidade. (RRAg-1000063-90.2024.5.02.0032, IRR 70)
+N01;negativa;0.0000;0.6323;APROVADO;Contexto insuficiente.
+N02;negativa;0.1538;0.6974;APROVADO;O contexto não bastam para responder à pergunta.
+N03;negativa;0.2745;0.7558;APROVADO;O contexto não menciona o reembolso de despesas de energia e internet em relação ao teletrabalho (home office).
+N04;negativa;0.2456;0.7423;APROVADO;O contexto não menciona a Súmula nº 354 do TST.
+N05;negativa;0.4082;0.8024;APROVADO;O contexto não aborda dano moral coletivo pelo descumprimento da cota legal de aprendizes.
+N06;negativa;0.3333;0.7859;APROVADO;O contexto não fornece o percentual do adicional de periculosidade para vigilantes armados.

@@ -126,6 +126,27 @@ fidelidade (% aprovado), pois o `top-5` passa a cobrir menos enunciados distinto
 >   --index-dir rag_data/indexes_fixed_1000_200 --label fixo_1000_200 --audit
 > ```
 
+#### Chunking × gerador (com Gemma-3-12B)
+
+A mesma ablação de *chunking*, agora com o gerador mais forte (Gemma-3-12B;
+demais fatores fixos):
+
+| Estratégia | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|
+| Estrutural (1 enunciado = 1 chunk) | 0,466 | 0,797 | 90,0% |
+| Fixo 1000 / 200 caracteres | 0,431 | 0,780 | 93,3% |
+| Fixo 500 / 75 caracteres | 0,343 | 0,738 | 93,3% |
+
+Achado relevante: com o **Qwen3-4B** as três estratégias empatavam (ruído ~0,01);
+com o **Gemma-3-12B** o *chunking* **passa a importar** — o estrutural é claramente
+o melhor em ROUGE-L/BERTScore e a fragmentação agressiva (500/75) derruba a
+qualidade (ROUGE-L 0,466 → 0,343). Ou seja, um gerador mais capaz aproveita melhor
+o contexto completo do enunciado, e a escolha do *chunking* deixa de ser neutra.
+
+Nuance: o `% aprovado` permanece alto (90–93%) mesmo no 500/75 porque a auditoria
+mede **fidelidade ao contexto recuperado** (os fragmentos), não a **completude**
+frente ao *gold* — no 500/75 o modelo é fiel, porém **incompleto**.
+
 ### Comparação de modelos de embedding
 
 Outro eixo de recuperação: mantendo *chunking* estrutural, busca híbrida,

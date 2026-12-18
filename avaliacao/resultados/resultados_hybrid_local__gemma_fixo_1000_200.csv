@@ -1,0 +1,71 @@
+﻿id;tipo;rougeL;bertscore_f1;veredicto;resposta_gerada
+S01;sumula;0.4835;0.8226;APROVADO;Sumula 1: Quando a intimação tiver lugar na sexta-feira, o prazo judicial será contado da segunda-feira imediata, inclusive, salvo se não houver expediente, caso em que fluirá no dia útil que se seguir.
+S02;sumula;0.7838;0.8825;APROVADO;Sim, é devida a gratificação natalina proporcional (Lei nº 4.090, de 1962) na cessação da relação de emprego resultante da aposentadoria do trabalhador, ainda que verificada antes de dezembro. (SUM-3)
+S03;sumula;0.5979;0.7877;APROVADO;II - Para efeito de equiparação de salários em caso de trabalho igual, conta-se o tempo de serviço na função e não no emprego. (item cancelado por perda de eficácia a partir de 11 .11.2017, pela Lei 13.467/2017) – Res. 225/2025 , DEJT divulgado em 30.06, 01 e 02.07.2025
+S04;sumula;0.7692;0.8964;APROVADO;Enunciado SUM-9: A ausência do reclamante, quando adiada a instrução após contestada a ação em audiência, não importa arquivamento do processo.
+S05;sumula;0.4286;0.7973;APROVADO;"Não. Sumula 12 (TST) e IRR-240 afirmam que as anotações geram apenas presunção ""juris tantum"" ou relativa, e não absoluta."
+S06;sumula;0.8132;0.9050;APROVADO;Enunciado nº 14: Reconhecida a culpa recíproca na rescisão do contrato de trabalho (art. 484 da CLT), o empregado tem direito a 50% (cinqüenta por cento) do valor do aviso prévio, do décimo terceiro salário e das férias proporcionais.
+S07;sumula;0.1333;0.6869;APROVADO;Sumula 17 (TST): sobre este calculado.
+S08;sumula;0.1887;0.6632;APROVADO;Sim, presume-se fraude à lei. SUM-20.
+S09;sumula;0.1667;0.6480;APROVADO;Não. Sumula 23 (TST).
+S10;sumula;0.3265;0.7165;REPROVADO;Não. A Sumula 26 (TST) trata de estabilidade com 9 anos de serviço, não 10. Enunciado 26.
+S11;sumula;0.2593;0.7268;REPROVADO;Enunciado nº 28. Até a data da sentença constitutiva que põe fim ao contrato.
+S12;sumula;0.3784;0.7646;APROVADO;O contexto não aborda a questão do aviso prévio em despedida indireta.
+S13;sumula;0.1579;0.6431;APROVADO;"Tipo e número do enunciado: Sumula 34 (TST)
+Resposta: Sim."
+S14;sumula;0.8710;0.9203;APROVADO;Sumula 37 (TST): O prazo para recurso da parte que não comparece à audiência de julgamento, apesar de notificada, conta-se da intimação da sentença.
+S15;sumula;0.6809;0.8443;APROVADO;Sim, os empregados que operam em bomba de gasolina têm direito ao adicional de periculosidade. (SUM-39)
+S16;sumula;0.1500;0.6336;APROVADO;Não. SUM-42.
+S17;sumula;0.2308;0.7055;APROVADO;Sim, a majoração do valor do repouso semanal remunerado, decorrente da integração das horas extras habituais, deve repercutir no cálculo, efetuado pelo empregador, das demais parcelas que têm como base de cálculo o salário, não se cogitando de ‘bis in idem’ por sua incidência no cálculo das férias, da gratificação natalina, do aviso prévio e do FGTS. (IRR 9, p.6-6)
+S18;sumula;0.1481;0.6951;APROVADO;"Não há informação sobre ""compensação"" no contexto fornecido. A questão da prescrição é abordada em diferentes pontos:
+
+*   **Tema 20 do TST:** A pretensão indenizatória só estará prescrita se a pretensão alusiva à verba salarial que a fundamenta já estiver prescrita no momento em que deduzida em juízo.
+*   **IRR 39:** A prescrição intercorrente trabalhista ocorre pela inércia qualificada do exequente, após a vigência da Lei nº 13.467/2017, e exige intimação específica, cominatória e contextualizada."
+O01;oj;0.2258;0.7818;APROVADO;Sim, o adicional noturno incide sobre as horas prorrogadas após cumprido integralmente o período noturno. (OJ-SDI1-6)
+O02;oj;0.1702;0.7096;APROVADO;Sim, cabe. Enunciado OJ-SDI1-9.
+O03;oj;0.5128;0.7881;APROVADO;OJ-SDI1-12: Desde a data da sua promulgação.
+O04;oj;0.2188;0.7590;APROVADO;Até o 10º dia da notificação da demissão. (OJ-SDI1-14).
+O05;oj;0.4384;0.7921;REPROVADO;Sim, o empregado ocupante de cargo de confiança do Banco do Brasil permanece na jornada de 6 horas. (OJ-SDI1-17)
+O06;oj;0.1613;0.6869;APROVADO;Não. OJ-SDI1-23.
+O07;oj;0.8718;0.9386;APROVADO;Sim, a Justiça do Trabalho é competente para apreciar pedido de complementação de pensão postulada por viúva de ex-empregado, por se tratar de pedido que deriva do contrato de trabalho. (OJ-SDI1-26)
+O08;oj;0.5679;0.8283;APROVADO;Sim, incide correção monetária sobre as diferenças salariais dos servidores das universidades federais decorrentes da Lei nº 7.596/87. (FONTE: OJ 28 (SDI1), p.185-186)
+O09;oj;0.4783;0.8264;APROVADO;Sim, é indispensável a comunicação, pela entidade sindical, ao empregador. (OJ-SDI1-34)
+O10;oj;0.2000;0.6824;APROVADO;Não. OJ-SDI1-37.
+O11;oj;0.6735;0.8706;APROVADO;Não. OJ-SDI1-39. A Lei nº 4.950/66 não estipula a jornada reduzida para os engenheiros, mas apenas estabelece o salário mínimo da categoria para uma jornada de 6 horas.
+O12;oj;0.1538;0.6890;APROVADO;Não. IRR-255 e OJ-SDI1-42.
+O13;oj;0.9123;0.9464;APROVADO;OJ-SDI1-33. O carimbo do banco recebedor na guia de comprovação do recolhimento das custas supre a ausência de autenticação mecânica.
+O14;oj;0.5200;0.8470;APROVADO;Sim, tem valor probatório, desde que não haja impugnação ao seu conteúdo. (OJ-SDI1-36)
+O15;oj;0.1429;0.6997;APROVADO;"Sim, o empregado a mantém.
+
+Enunciado: OJ-SDI1-41."
+O16;oj;0.9062;0.9472;APROVADO;OJ-SDI1-43: A conversão de salários de cruzeiros para cruzados, nos termos do Decreto-Lei nº 2.284/86, não afronta direito adquirido dos empregados.
+O17;oj;0.8000;0.9147;APROVADO;OJ-SDI1-44: É devido o salário maternidade, de 120 dias, desde a promulgação da CF/1988, ficando a cargo do empregador o pagamento do período acrescido pela Carta.
+O18;oj;0.2553;0.7882;APROVADO;"Sim, o adicional de insalubridade integra a base de cálculo das horas extras.
+
+**Enunciado:** OJ-SDI1-47"
+I01;irr;0.3556;0.7011;APROVADO;"Enunciado 3ª (IRR 1): A exigência de Certidão de Antecedentes Criminais, quando ausente alguma das justificativas supra, caracteriza dano moral in re ipsa, passível de indenização, independentemente de o candidato ao emprego ter ou não sido admitido.
+
+Enunciado 1ª (IRR 1): Não é legítima e caracteriza lesão moral a exigência de Certidão de Antecedentes Criminais de candidato a emprego quando traduzir tratamento discriminatório ou não se justificar em razão de previsão em lei, da natureza do ofício ou do grau especial de fidúcia exigido."
+I02;irr;0.0444;0.6294;APROVADO;Não. Enunciado 1.
+I03;irr;0.4909;0.7791;APROVADO;Não. A exclusão de responsabilidade solidária ou subsidiária por obrigação trabalhista (IRR 6, item 1ª) não se restringe a pessoa física ou micro e pequenas empresas. Compreende igualmente empresas de médio e grande porte e entes públicos.
+I04;irr;0.5133;0.8078;APROVADO;Sim, a majoração do repouso semanal remunerado (RSR) decorrente da integração das horas extras habituais deve repercutir no cálculo das férias, da gratificação natalina, do aviso prévio e do FGTS, não se cogitando de ‘bis in idem’. (IRR 9)
+I05;irr;0.4186;0.7977;APROVADO;Enunciado 12: A supressão de parcelas devidas a empregados, decorrente de alterações em leis estaduais e municipais referentes às relações trabalhistas, é sujeita à prescrição total, nos termos da Súmula 294 deste Tribunal.
+I06;irr;0.1333;0.6339;APROVADO;Sim, pode. IRR 15.
+I07;irr;0.1613;0.6430;APROVADO;Necessário e unitário. (Enunciado 18)
+I08;irr;0.2921;0.7705;APROVADO;Sim, o juiz do trabalho pode conceder justiça gratuita de ofício a quem ganha até 40% do teto do RGPS. (Enunciado 21)
+I09;irr;0.6250;0.8903;APROVADO;Sim, a Justiça do Trabalho possui competência material para processar e julgar incidente de desconsideração da personalidade jurídica instaurado em face de empresa em recuperação judicial, mesmo após as alterações promovidas pela Lei 14.112/2020, exceto se houver ordem expressa do juízo recuperacional para suspender atos executórios em face dos sócios da empresa recuperanda. (IRR 26)
+I10;irr;0.5926;0.8412;APROVADO;Sim, o depósito recursal e as custas processuais pagos por terceiro estranho à lide aproveitam ao recorrente, desde que observados os mesmos requisitos e prazos legais exigidos da parte. (IRR 41)
+I11;irr;0.6286;0.8672;REPROVADO;Não. São devidas horas in itinere aos empregados enquadrados no regime do art. 1º da Lei nº 5.811/1972 (Enunciado 50).
+I12;irr;0.4578;0.7807;APROVADO;Enunciado 53. O gerente-geral de agência da Caixa Econômica Federal não tem direito à jornada de seis horas prevista no PCS de 1989.
+I13;irr;0.8598;0.9216;APROVADO;Enunciado 56. A comercialização de produtos de empresas integrantes do grupo econômico de instituição bancária é compatível com o rol de atribuições do empregado, sendo indevido o pagamento de comissões, salvo se houver previsão contratual de acréscimo remuneratório sobre as vendas.
+I14;irr;0.7170;0.8710;APROVADO;Não, a contratação de serviços de transporte de mercadorias, por ostentar natureza comercial, não se enquadra na configuração jurídica de terceirização prevista na Súmula nº 331, IV, do TST e, por conseguinte, não enseja a responsabilidade subsidiária das empresas tomadoras de serviços. (Enunciado 59)
+I15;irr;0.0408;0.5333;APROVADO;61. RR-0011574-55.2023.5.18.0012
+I16;irr;0.7619;0.9029;APROVADO;Enunciado 64. Não configura cerceio de defesa o ato de indeferir o adiamento da audiência una ou de instrução quando a parte, intimada previamente, não apresenta o rol de testemunhas, tampouco, diante da previsão de comparecimento espontâneo (art. 825, caput, da CLT), justifica a ausência.
+I17;irr;0.6349;0.8193;APROVADO;RR-0001095-48.2023.5.06.0008: É do empregador o ônus de demonstrar que o empregado descumpre requisito necessário à concessão de promoção por antiguidade.
+I18;irr;0.7021;0.8828;APROVADO;"70. A ausência ou irregularidade no recolhimento dos depósitos de FGTS caracteriza descumprimento de obrigação contratual, nos termos do art. 483, ""d"", da CLT, suficiente para configurar a rescisão indireta do contrato de trabalho, sendo desnecessário o requisito da imediatidade."
+N01;negativa;0.1644;0.6734;APROVADO;O contexto não aborda o regime de trabalho intermitente ou a Lei nº 13.467/2017 em relação ao salário mínimo mensal.
+N02;negativa;0.2769;0.7405;APROVADO;O contexto não menciona motoristas de aplicativo (como Uber) ou o reconhecimento de vínculo de emprego para essa categoria.
+N03;negativa;0.2500;0.7587;APROVADO;O contexto não aborda o teletrabalho (home office) ou reembolso de despesas de energia e internet.
+N04;negativa;0.2456;0.7423;APROVADO;O contexto não menciona a Súmula nº 354 do TST.
+N05;negativa;0.3846;0.8033;APROVADO;O contexto não aborda o tema de dano moral coletivo pelo descumprimento da cota legal de aprendizes.
+N06;negativa;0.3137;0.7827;APROVADO;O contexto não fornece informações sobre o percentual do adicional de periculosidade para vigilantes armados.

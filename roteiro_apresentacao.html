@@ -63,7 +63,7 @@
   <tr><td><b>Alexandre Garcia</b></td><td>1 · 2 · 3</td><td>Abertura, problema e corpus/chunks</td><td>5 min</td></tr>
   <tr><td><b>Alexandre Hugo</b></td><td>4 · 5</td><td>As três fases e a arquitetura técnica (BM25, embeddings, RRF, top-k)</td><td>5 min</td></tr>
   <tr><td><b>Antônio de Pádua</b></td><td>6 · 7</td><td>Pipeline agêntico (geração local + auditoria) e metodologia de avaliação</td><td>5 min</td></tr>
-  <tr><td><b>Rafael Monteiro</b></td><td>8 · 9 · 10 · 11 · 12 · 13</td><td>Resultados (chunking, embeddings, sistemas e gerador local), conclusões e encerramento</td><td>5 min</td></tr>
+  <tr><td><b>Rafael Monteiro</b></td><td>8 · 9 · 10 · 11 · 12 · 13 · 14</td><td>Resultados (chunking, embeddings, sistemas, gerador local e interação), conclusões e encerramento</td><td>5 min</td></tr>
 </table>
 <div class="note"><b>Regra de ouro dos 20 min:</b> cerca de 1,8 min por slide. Deixem ~1 min de folga para perguntas. Quem estiver falando controla o tempo do próprio bloco (5 min cada).</div>
 
@@ -190,7 +190,7 @@
 </div>
 
 <!-- ================= BLOCO 4 — RAFAEL ================= -->
-<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 8–13 · 5 min</h2>
+<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 8–14 · 5 min</h2>
 
 <div class="slide">
   <h3><span class="pill m4">8</span> Resultado principal — chunking <span class="time">~1 min</span></h3>
@@ -207,7 +207,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">9</span> Resultado — modelos de embedding <span class="time">~1 min</span></h3>
+  <h3><span class="pill m4">9</span> Resultado — modelos de embedding <span class="time">~0,75 min</span></h3>
   <ul class="roteiro">
     <li>Outro eixo de recuperação: trocamos <b>só o modelo de embedding</b> (mpnet × Qwen3-Embedding-0.6B), tudo o mais igual.</li>
     <li>Contraintuitivo: o Qwen3-Embedding-0.6B (mais novo e maior) <b>não superou</b> o mpnet — empate dentro do ruído (0,410/0,757/68,3% vs 0,401/0,753/65,0%).</li>
@@ -252,7 +252,16 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">12</span> Conclusões e valor público <span class="time">~0,75 min</span></h3>
+  <h3><span class="pill m4">12</span> Interação: chunking × gerador <span class="time">~0,75 min</span></h3>
+  <ul class="roteiro">
+    <li>ROUGE-L por chunking em cada gerador: com <b>Qwen3-4B</b> as três empatam (0,38–0,39); com <b>Gemma-3-12B</b> o estrutural vence (0,466) e o 500/75 despenca (0,343).</li>
+    <li>Síntese: o chunking <b>só importa quando o gerador é forte</b> o bastante para explorar o contexto completo — gerador e chunking <b>interagem</b>.</li>
+    <li>Nuance: no 500/75 o % aprovado segue alto (fiel aos fragmentos), mas ROUGE/BERT caem (incompleto) → auditoria ≠ completude.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m4">13</span> Conclusões e valor público <span class="time">~0,5 min</span></h3>
   <ul class="roteiro">
     <li>Chunking estrutural se justifica (métricas competitivas + rastreabilidade).</li>
     <li>O gerador é o maior <i>lever</i>: Gemma-12B local ≈ Haiku (API), de forma soberana.</li>
@@ -262,7 +271,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">13</span> Encerramento <span class="time">~0,5 min</span></h3>
+  <h3><span class="pill m4">14</span> Encerramento <span class="time">~0,5 min</span></h3>
   <ul class="roteiro">
     <li>Agradecer e mostrar o repositório e a página animada.</li>
     <li>Recapitular o pipeline em uma frase: <code>01–05 indexação · 06 consulta · 07 agêntico · 08 avaliação</code>.</li>

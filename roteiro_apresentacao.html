@@ -63,7 +63,7 @@
   <tr><td><b>Alexandre Garcia</b></td><td>1 · 2 · 3</td><td>Abertura, problema e corpus/chunks</td><td>5 min</td></tr>
   <tr><td><b>Alexandre Hugo</b></td><td>4 · 5</td><td>As três fases e a arquitetura técnica (BM25, embeddings, RRF, top-k)</td><td>5 min</td></tr>
   <tr><td><b>Antônio de Pádua</b></td><td>6 · 7</td><td>Pipeline agêntico (geração local + auditoria) e metodologia de avaliação</td><td>5 min</td></tr>
-  <tr><td><b>Rafael Monteiro</b></td><td>8 · 9 · 10 · 11 · 12 · 13 · 14</td><td>Resultados (chunking, embeddings, sistemas, gerador local e interação), conclusões e encerramento</td><td>5 min</td></tr>
+  <tr><td><b>Rafael Monteiro</b></td><td>8 · 9 · 10 · 11 · 12 · 13 · 14 · 15</td><td>Resultados (chunking Qwen e Gemma, embeddings, sistemas, gerador local e interação), conclusões e encerramento</td><td>5 min</td></tr>
 </table>
 <div class="note"><b>Regra de ouro dos 20 min:</b> cerca de 1,8 min por slide. Deixem ~1 min de folga para perguntas. Quem estiver falando controla o tempo do próprio bloco (5 min cada).</div>
 
@@ -190,14 +190,14 @@
 </div>
 
 <!-- ================= BLOCO 4 — RAFAEL ================= -->
-<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 8–14 · 5 min</h2>
+<h2><span class="pill m4">Rafael Monteiro</span> &nbsp;Slides 8–15 · 5 min</h2>
 
 <div class="slide">
-  <h3><span class="pill m4">8</span> Resultado principal — chunking <span class="time">~1 min</span></h3>
+  <h3><span class="pill m4">8</span> Chunking com Qwen3-4B <span class="time">~0,75 min</span></h3>
   <ul class="roteiro">
-    <li>Ler a tabela: as três estratégias <b>praticamente empatam</b> em ROUGE-L e BERTScore (diferenças ~0,01).</li>
+    <li>Ler a tabela (gerador Qwen3-4B): as três estratégias <b>praticamente empatam</b> em ROUGE-L e BERTScore (diferenças ~0,01).</li>
     <li>Conclusão: num corpus <b>já pré-segmentado</b> em unidades curtas, o chunking <b>estrutural</b> é competitivo <b>e</b> preserva a citação limpa.</li>
-    <li>A fragmentação agressiva (500/75) <b>reduziu a fidelidade</b> (% aprovado 61,7%) — top-5 passa a cobrir menos enunciados.</li>
+    <li>Gancho: “mas isso muda com um gerador mais forte” → próximo slide.</li>
   </ul>
   <div class="tech"><h4>Conceito técnico</h4>
     <dl>
@@ -207,7 +207,16 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">9</span> Resultado — modelos de embedding <span class="time">~0,75 min</span></h3>
+  <h3><span class="pill m4">9</span> Chunking com Gemma-3-12B <span class="time">~0,75 min</span></h3>
+  <ul class="roteiro">
+    <li>Mesma tabela, agora com o Gemma-3-12B: estrutural <b>0,466 / 0,797 / 90,0%</b>; fixo 1000/200 0,431 / 0,780 / 93,3%; fixo 500/75 0,343 / 0,738 / 93,3%.</li>
+    <li>Diferente do Qwen: aqui o <b>estrutural lidera</b> em ROUGE-L/BERTScore e a fragmentação 500/75 <b>derruba</b> a qualidade.</li>
+    <li>Ou seja, com gerador forte a <b>escolha do chunking deixa de ser neutra</b> (gancho para o slide de interação).</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <h3><span class="pill m4">10</span> Resultado — modelos de embedding <span class="time">~0,5 min</span></h3>
   <ul class="roteiro">
     <li>Outro eixo de recuperação: trocamos <b>só o modelo de embedding</b> (mpnet × Qwen3-Embedding-0.6B), tudo o mais igual.</li>
     <li>Contraintuitivo: o Qwen3-Embedding-0.6B (mais novo e maior) <b>não superou</b> o mpnet — empate dentro do ruído (0,410/0,757/68,3% vs 0,401/0,753/65,0%).</li>
@@ -223,7 +232,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">10</span> Resultado complementar — sistemas <span class="time">~0,75 min</span></h3>
+  <h3><span class="pill m4">11</span> Resultado complementar — sistemas <span class="time">~0,5 min</span></h3>
   <ul class="roteiro">
     <li>Variando o <b>gerador</b>: o <b>Haiku (API)</b> supera o Qwen3-4B local nas três métricas (0,503 / 0,791 / 91,7%).</li>
     <li>Esperado: modelo de API × 4B quantizado local.</li>
@@ -237,7 +246,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">11</span> Gerador local: Qwen3-4B × Gemma-3-12B <span class="time">~1 min</span></h3>
+  <h3><span class="pill m4">12</span> Gerador local: Qwen3-4B × Gemma-3-12B <span class="time">~0,75 min</span></h3>
   <ul class="roteiro">
     <li>Trocando <b>só o gerador local</b>: o <b>Gemma-3-12B</b> melhora nas três métricas sobre o Qwen3-4B — ROUGE-L 0,466 vs 0,410; BERTScore 0,797 vs 0,757; <b>% aprovado 90% vs 65%</b>.</li>
     <li>Mensagem forte: o <b>gerador é o principal determinante</b> (ao contrário da troca de embedding, que não mudou nada).</li>
@@ -252,7 +261,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">12</span> Interação: chunking × gerador <span class="time">~0,75 min</span></h3>
+  <h3><span class="pill m4">13</span> Interação: chunking × gerador <span class="time">~0,75 min</span></h3>
   <ul class="roteiro">
     <li>ROUGE-L por chunking em cada gerador: com <b>Qwen3-4B</b> as três empatam (0,38–0,39); com <b>Gemma-3-12B</b> o estrutural vence (0,466) e o 500/75 despenca (0,343).</li>
     <li>Síntese: o chunking <b>só importa quando o gerador é forte</b> o bastante para explorar o contexto completo — gerador e chunking <b>interagem</b>.</li>
@@ -261,7 +270,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">13</span> Conclusões e valor público <span class="time">~0,5 min</span></h3>
+  <h3><span class="pill m4">14</span> Conclusões e valor público <span class="time">~0,5 min</span></h3>
   <ul class="roteiro">
     <li>Chunking estrutural se justifica (métricas competitivas + rastreabilidade).</li>
     <li>O gerador é o maior <i>lever</i>: Gemma-12B local ≈ Haiku (API), de forma soberana.</li>
@@ -271,7 +280,7 @@
 </div>
 
 <div class="slide">
-  <h3><span class="pill m4">14</span> Encerramento <span class="time">~0,5 min</span></h3>
+  <h3><span class="pill m4">15</span> Encerramento <span class="time">~0,5 min</span></h3>
   <ul class="roteiro">
     <li>Agradecer e mostrar o repositório e a página animada.</li>
     <li>Recapitular o pipeline em uma frase: <code>01–05 indexação · 06 consulta · 07 agêntico · 08 avaliação</code>.</li>

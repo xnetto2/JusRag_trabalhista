@@ -162,6 +162,26 @@ Haiku **gera e também audita** as respostas (mesma família de modelo), então 
 `% aprovado` de 91,7% deve ser lido com cautela; nos sistemas `*_qwen`, gerador
 (Qwen) e auditor (Haiku) são modelos distintos — avaliação mais independente.
 
+### Gerador local: Qwen3-4B × Gemma-3-12B
+
+Variando apenas o **modelo gerador local** (mesma recuperação híbrida, *chunking*
+estrutural, `top-k=5`, auditoria pelo Haiku):
+
+| Gerador local | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|
+| Qwen3-4B (Q4_K_M) | 0,410 | 0,757 | 65,0% |
+| **Gemma-3-12B (Q4_K_M)** | **0,466** | **0,797** | **90,0%** |
+
+Diferente da ablação de embeddings, aqui o ganho é **nítido e nas três métricas**
+— sobretudo em fidelidade (% aprovado: **65% → 90%**). Confirma que, neste
+pipeline, o **gerador é o principal determinante** da qualidade. Mais: o Gemma-3-12B
+**local** praticamente alcança o `hybrid_haiku` (API) — BERTScore 0,797 vs 0,791 e
+% aprovado 90,0% vs 91,7% — com a vantagem de rodar **soberano**, sem API. Como o
+Gemma é auditado pelo Haiku (modelos distintos), seu 90,0% é uma avaliação mais
+"limpa" que o 91,7% do `hybrid_haiku` (auto-auditado). Ressalvas: o Gemma-12B Q4
+não cabe inteiro na RTX 3050 6 GB (offload parcial, ~24 de 48 camadas na GPU →
+inferência mais lenta); temperatura 0,2 introduz variância.
+
 Os números dos temas IRR podem conter lacunas porque a tabela oficial não
 apresenta uma sequência contínua. O recorte considera os primeiros 50 registros
 identificados, e não os temas numerados estritamente de 1 a 50.

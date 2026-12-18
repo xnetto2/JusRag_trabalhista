@@ -27,6 +27,7 @@ SYSTEMS = {
     "bm25_qwen": ("bm25", "qwen"),
     "hybrid_qwen": ("hybrid", "qwen"),
     "hybrid_haiku": ("hybrid", "api"),
+    "hybrid_local": ("hybrid", "local"),  # gerador GGUF arbitrário via --gguf (ex.: Gemma)
 }
 
 
@@ -36,11 +37,15 @@ def load_questions(path: Path, limit: int | None) -> list[dict]:
     return rows[:limit] if limit else rows
 
 
-def answer(pergunta: str, mode: str, backend: str, documents, index_dir) -> str:
+def answer(pergunta: str, mode: str, backend: str, documents, index_dir,
+           gguf=None, ngl=-1, nctx=8192) -> str:
     selected = rag_core.retrieve(pergunta, top_k=5, mode=mode, documents=documents, index_dir=index_dir)
     prompt = rag_core.build_prompt(pergunta, selected)
     if backend == "qwen":
         return rag_core.qwen_generate(prompt)
+    if backend == "local":
+        return rag_core.local_generate(prompt, gguf, system_in_user=True,
+                                       n_gpu_layers=ngl, n_ctx=nctx)
     return rag_core.openrouter_generate(prompt)
 
 
@@ -69,6 +74,9 @@ def main() -> None:
     ap.add_argument("--index-dir", type=Path, default=rag_core.INDEX_DIR,
         help="Diretório do índice (bm25.json/embeddings.npy).")
     ap.add_argument("--label", default="", help="Sufixo para nomear as saídas (ex.: fixo_1000_200).")
+    ap.add_argument("--gguf", type=Path, default=None, help="Caminho do GGUF para o backend 'local' (ex.: Gemma).")
+    ap.add_argument("--ngl", type=int, default=-1, help="n_gpu_layers do backend 'local' (-1 = tudo na GPU).")
+    ap.add_argument("--nctx", type=int, default=8192, help="n_ctx do backend 'local'.")
     ap.add_argument("--limit", type=int, default=None, help="Avaliar só as N primeiras perguntas.")
     ap.add_argument("--audit", action="store_true", help="Também roda a auditoria do Haiku por resposta.")
     args = ap.parse_args()
@@ -78,6 +86,8 @@ def main() -> None:
     for s in systems:
         if s not in SYSTEMS:
             raise SystemExit(f"Sistema desconhecido: {s}. Opções: {', '.join(SYSTEMS)}")
+    if any(SYSTEMS[s][1] == "local" for s in systems) and not args.gguf:
+        raise SystemExit("O sistema 'hybrid_local' requer --gguf <caminho do GGUF>.")
 
     questions = load_questions(args.questions, args.limit)
     rouge_l, bert_batch = make_metrics()
@@ -89,7 +99,8 @@ def main() -> None:
         print(f"\n=== Sistema: {sys_name}  (recuperação={mode}, geração={backend}) ===")
         preds, refs, meta = [], [], []
         for i, q in enumerate(questions, 1):
-            resp = answer(q["pergunta"], mode, backend, args.documents, args.index_dir)
+            resp = answer(q["pergunta"], mode, backend, args.documents, args.index_dir,
+                          gguf=args.gguf, ngl=args.ngl, nctx=args.nctx)
             preds.append(resp)
             refs.append(q["resposta_referencia_gold"])
             veredicto = ""

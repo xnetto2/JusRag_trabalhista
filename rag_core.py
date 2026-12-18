@@ -84,18 +84,20 @@ def _get_st_model(name: str):
     return _ST_CACHE[name]
 
 
-def _get_qwen(model_path):
-    key = str(model_path)
+def _get_llama(model_path, n_gpu_layers: int = -1, n_ctx: int = 8192):
+    """Carrega (e cacheia) um GGUF via llama.cpp. n_gpu_layers=-1 descarrega tudo
+    na GPU; use um valor parcial quando o modelo não couber na VRAM."""
+    key = (str(model_path), n_gpu_layers, n_ctx)
     if key not in _QWEN_CACHE:
-        if not Path(key).exists():
-            raise SystemExit(f"Modelo GGUF não encontrado em {key}. "
-                "Ajuste QWEN_GGUF_PATH ou o caminho informado.")
+        if not Path(key[0]).exists():
+            raise SystemExit(f"Modelo GGUF não encontrado em {key[0]}.")
         try:
             from llama_cpp import Llama
         except ImportError:
             raise SystemExit("Instale llama-cpp-python para a geração local: "
                 "pip install llama-cpp-python")
-        _QWEN_CACHE[key] = Llama(model_path=key, n_ctx=8192, n_gpu_layers=-1, verbose=False)
+        _QWEN_CACHE[key] = Llama(model_path=key[0], n_ctx=n_ctx,
+                                 n_gpu_layers=n_gpu_layers, verbose=False)
     return _QWEN_CACHE[key]
 
 
@@ -190,25 +192,36 @@ def openrouter_generate(prompt: str, model: str = OPENROUTER_MODEL,
     return data["choices"][0]["message"]["content"]
 
 
-def qwen_generate(prompt: str, model_path: Path = QWEN_GGUF) -> str:
-    llm = _get_qwen(model_path)
-    result = llm.create_chat_completion(
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT + " /no_think"},
-            {"role": "user", "content": prompt},
-        ],
-        max_tokens=1024, temperature=0.2)
-    raw = result["choices"][0]["message"]["content"]
-    # O Qwen3 pode emitir um bloco de raciocínio <think>...</think>; a resposta
-    # final é o que vem depois. Se nada vier depois, usa o conteúdo sem as tags
-    # (evita devolver resposta vazia quando o modelo "pensa" dentro do bloco).
+def _strip_think(raw: str) -> str:
+    # Remove o bloco de raciocínio <think>...</think> (Qwen3); a resposta final é
+    # o que vem depois. Se nada vier depois, usa o conteúdo sem as tags.
     if "</think>" in raw:
-        answer = raw.rsplit("</think>", 1)[-1].strip()
+        txt = raw.rsplit("</think>", 1)[-1].strip()
     else:
-        answer = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
-    if not answer:
-        answer = re.sub(r"</?think>", "", raw).strip()
-    return answer
+        txt = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
+    return txt or re.sub(r"</?think>", "", raw).strip()
+
+
+def local_generate(prompt: str, model_path, *, no_think: bool = False,
+                   system_in_user: bool = False, n_gpu_layers: int = -1,
+                   n_ctx: int = 8192) -> str:
+    """Geração com um GGUF local (llama.cpp). Genérico: serve Qwen, Gemma etc.
+    - no_think: anexa ' /no_think' ao system (Qwen3) para suprimir o raciocínio.
+    - system_in_user: funde a instrução no turno do usuário, para modelos cujo
+      template não tem papel 'system' (ex.: Gemma)."""
+    llm = _get_llama(model_path, n_gpu_layers=n_gpu_layers, n_ctx=n_ctx)
+    sys_txt = SYSTEM_PROMPT + (" /no_think" if no_think else "")
+    if system_in_user:
+        messages = [{"role": "user", "content": sys_txt + "\n\n" + prompt}]
+    else:
+        messages = [{"role": "system", "content": sys_txt},
+                    {"role": "user", "content": prompt}]
+    result = llm.create_chat_completion(messages=messages, max_tokens=1024, temperature=0.2)
+    return _strip_think(result["choices"][0]["message"]["content"])
+
+
+def qwen_generate(prompt: str, model_path: Path = QWEN_GGUF) -> str:
+    return local_generate(prompt, model_path, no_think=True)
 
 
 # --------------------------------------------------------------------------- #

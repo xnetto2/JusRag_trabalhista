@@ -38,8 +38,8 @@ def load_questions(path: Path, limit: int | None) -> list[dict]:
 
 
 def answer(pergunta: str, mode: str, backend: str, documents, index_dir,
-           gguf=None, ngl=-1, nctx=8192) -> str:
-    selected = rag_core.retrieve(pergunta, top_k=5, mode=mode, documents=documents, index_dir=index_dir)
+           gguf=None, ngl=-1, nctx=8192, top_k=5) -> str:
+    selected = rag_core.retrieve(pergunta, top_k=top_k, mode=mode, documents=documents, index_dir=index_dir)
     prompt = rag_core.build_prompt(pergunta, selected)
     if backend == "qwen":
         return rag_core.qwen_generate(prompt)
@@ -77,6 +77,7 @@ def main() -> None:
     ap.add_argument("--gguf", type=Path, default=None, help="Caminho do GGUF para o backend 'local' (ex.: Gemma).")
     ap.add_argument("--ngl", type=int, default=-1, help="n_gpu_layers do backend 'local' (-1 = tudo na GPU).")
     ap.add_argument("--nctx", type=int, default=8192, help="n_ctx do backend 'local'.")
+    ap.add_argument("--top-k", type=int, default=5, help="Nº de trechos recuperados (top-k).")
     ap.add_argument("--limit", type=int, default=None, help="Avaliar só as N primeiras perguntas.")
     ap.add_argument("--audit", action="store_true", help="Também roda a auditoria do Haiku por resposta.")
     args = ap.parse_args()
@@ -100,12 +101,12 @@ def main() -> None:
         preds, refs, meta = [], [], []
         for i, q in enumerate(questions, 1):
             resp = answer(q["pergunta"], mode, backend, args.documents, args.index_dir,
-                          gguf=args.gguf, ngl=args.ngl, nctx=args.nctx)
+                          gguf=args.gguf, ngl=args.ngl, nctx=args.nctx, top_k=args.top_k)
             preds.append(resp)
             refs.append(q["resposta_referencia_gold"])
             veredicto = ""
             if args.audit and rag_core.audit_available():
-                selected = rag_core.retrieve(q["pergunta"], top_k=5, mode=mode,
+                selected = rag_core.retrieve(q["pergunta"], top_k=args.top_k, mode=mode,
                                              documents=args.documents, index_dir=args.index_dir)
                 ctx = rag_core.build_context(selected)
                 veredicto = rag_core.audit_answer(q["pergunta"], ctx, resp).get("veredicto", "")

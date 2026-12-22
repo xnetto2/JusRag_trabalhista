@@ -1,0 +1,786 @@
+﻿id;tipo;rougeL;bertscore_f1;veredicto;resposta_gerada
+S01;sumula;0.4028;0.7450;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 1 (TST)  
+
+**Resposta:**  
+Quando a intimação ocorre na sexta-feira, o prazo judicial começa a correr da **segunda-feira imediata**, inclusive. Se não houver expediente na segunda-feira, o prazo fluirá para o **dia útil seguinte**.  
+
+**Base legal:**  
+> *“Quando a intimação tiver lugar na sexta-feira, ou a publicação com efeito de intimação for feita nesse dia, o prazo judicial será contado da segunda-feira imediata, inclusive, salvo se não houver expediente, caso em que fluirá no dia útil que se seguir.”* (SUMULA 1, TST)."
+S02;sumula;0.5263;0.7457;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 13  
+
+**Resposta:**  
+De acordo com a **SUMULA 13 (TST)**, o **pago dos salários atrasados em audiência não ilide a mora** capaz de determinar a **rescisão do contrato de trabalho**. Portanto, o pagamento dos salários atrasados em audiência **não afasta a mora** que autoriza a rescisão."
+S03;sumula;0.3465;0.7512;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 25  
+
+**Resposta:**  
+Sim, a parte vencedora na primeira instância, se vencida na segunda, **deve pagar as custas fixadas na sentença originária**, independentemente de intimação. Esse é o princípio da **inversão do ônus da sucumbência** no segundo grau, conforme disposto na **Sumula 25 (TST)**. No entanto, há exceções, como a não fixação do valor das custas ou a falta de intimação para o preparo do recurso, nos quais as custas são pagas ao final."
+S04;sumula;0.3448;0.7403;APROVADO;"Tipo: SUMULA  
+Número: 36  
+Enunciado: ""Nas ações plúrimas, as custas incidem sobre o respectivo valor global.""  
+
+**Justificativa**: O contexto explicita que, em ações plúrimas, as custas são calculadas sobre o ""valor global"" da causa, conforme estabelecido na **SUMULA 36 (TST)**. Não há contradição com outras normas do texto, pois a pergunta se refere especificamente a essa hipótese."
+S05;sumula;0.4370;0.7704;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 50  
+
+**Resposta:**  
+A gratificação natalina é devida **pela empresa cessionária** ao servidor público cedido, enquanto durar a cessão. Portanto, o servidor público cedido recebe a gratificação natalina, mas **a responsabilidade de pagá-la recai sobre a empresa que o cedeu** (cessionária).  
+
+**Fundamento:**  
+Conforme a **Sumula 50 (TST)**, a gratificação natalina instituída pela Lei nº 4.090/1962 é devida **pela empresa cessionária** ao servidor público cedido durante a cessão."
+S06;sumula;0.7105;0.8179;APROVADO;"Tipo: SUMULA  
+Número: 61  
+
+**Resposta:**  
+Não. De acordo com a **SUMULA 61 (TST)**, os ferroviários que trabalham em estações do interior, assim classificadas por autoridade competente, **não são devidas horas extras** (art. 243 da CLT)."
+S07;sumula;0.1148;0.6526;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 74  
+
+**Resposta:**  
+A alçada (jurisdição) é fixa conforme a norma jurídica vigente e não pode ser alterada durante o processo, salvo em casos específicos previstos em precedentes vinculantes. No contexto fornecido, a **Súmula 74** (TST) estabelece que a confissão é aplicável apenas à parte que, expressamente intimada, não comparece à audiência em prosseguimento, na qual deveria depor. Essa norma não aborda diretamente a alçada, mas reforça que a jurisdição do processo é determinada pelas regras do CPC e da CLT, mantidas durante o andamento do feito.  
+
+**Observação:**  
+O contexto não menciona diretamente a ""alçada"" como conceito jurídico, mas as sumulas e orientações jurisprudenciais (como a **Súmula 74**) regulam a competência das cortes, sendo fixa conforme a estrutura hierárquica do TST e das cortes inferiores. Alterações na alçada só são permitidas por **precedentes vinculantes** (como o IRR 2) em casos específicos, como a modulação de efeitos para processos em curso.  
+
+**Conclusão:**  
+A alçada é fixa conforme a norma jurídica vigente e não é alterada durante o processo, salvo por **modulação de efeitos** em casos excepcionais, conforme previsto no IRR 2."
+S08;sumula;0.4533;0.7594;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 83 (TST)  
+
+**Resposta:**  
+Não, **não cabe** ação rescisória por violação literal de lei quando a decisão se baseou em texto de interpretação controvertida nos tribunais.  
+**Fundamento:**  
+Conforme a **SUMULA 83 (TST)**, ""não procede pedido formulado na ação rescisória por violação literal de lei se a decisão rescindenda estiver baseada em texto legal infraconstitucional de interpretação controvertida nos Tribunais"".  
+Portanto, **não cabem** ações rescisórias baseadas em violação literal de lei quando a decisão estiver fundamentada em texto legal de interpretação controvertida nos tribunais."
+S09;sumula;0.5429;0.7817;APROVADO;"**Tipo do enunciado:** Sumula (TST)  
+**Número do enunciado:** 93  
+
+**Resposta:**  
+Sim, a vantagem pecuniária por ele auferida na colocação ou na venda de papéis ou valores mobiliários de empresas pertencentes ao mesmo grupo econômico **integra a remuneração do bancário**, desde que exercida no horário e no local de trabalho e com o consentimento (tácito ou expresso) do banco empregador. Esse enunciado está explicitamente contido na **SUMULA 93 (TST)**, mantida, que é o referencial jurídico para essa determinação."
+S10;sumula;0.2237;0.6887;REPROVADO;"**Tipo do enunciado:** Súmula  
+**Número do enunciado:** 102  
+
+**Resposta:**  
+Não. O bancário que exerce função de confiança e recebe gratificação de ao menos 1/3 do salário do posto efetivo **não** tem direito às 7ª e 8ª horas como extras. De acordo com a **Súmula 102** (TST), a gratificação de função não compensa as horas extraordinárias além da sexta, e as 7ª e 8ª horas são consideradas extras apenas se a gratificação for inferior a 1/3 do salário. Quando a gratificação é igual ou superior a 1/3, as duas horas extraordinárias (7ª e 8ª) já são remuneradas, e não são mais consideradas extras.  
+
+**Base legal:**  
+- **Súmula 102 (TST)**: ""O caixa bancário, ainda que caixa executivo, não exerce cargo de confiança. Se perceber gratificação igual ou superior a um terço do salário do posto efetivo, essa remunera apenas a maior responsabilidade do cargo e não as duas horas extraordinárias além da sexta.""  
+- **Súmula 109 (TST)**: ""A gratificação de função [...] não é compensável com o valor da 7ª e da 8ª horas de serviço.""  
+
+Portanto, a resposta é **não**, pois a gratificação de 1/3 do salário já inclui as horas extraordinárias além da sexta, e não as 7ª e 8ª horas como extras."
+S11;sumula;0.3529;0.7484;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 119  
+
+**Resposta:**  
+De acordo com a **Sumula 119 (TST)**, **empregados de empresas distribuidoras e corretoras de títulos e valores mobiliários não têm direito à jornada especial dos bancários**. Esse dispositivo mantido pelo TST (Res. 121/2003) estabelece que a jornada especial dos bancários não se aplica a esses profissionais."
+S12;sumula;0.6154;0.7592;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-129  
+
+**Resposta:**  
+De acordo com a **SUMULA 129 (TST)**, a prestação de serviços a mais de uma empresa do mesmo grupo econômico, durante a mesma jornada de trabalho, **não caracteriza a coexistência de mais de um contrato de trabalho**, salvo ajuste em contrário. Portanto, **não se caracteriza como mais de um contrato de trabalho** sob a norma vigente."
+S13;sumula;0.6531;0.7452;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-149  
+
+**Resposta:**  
+A remuneração das férias do tarefeiro deve ser calculada com base na **média da produção do período aquisitivo**, aplicando-se a tarifa da **data da concessão** das férias (ex-Prejulgado nº 22).  
+**Fonte:** SUMULA 149 (TST), Sumula_OJs.pdf p.50-50."
+S14;sumula;0.5397;0.7917;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-163  
+
+**Resposta:**  
+Cabe aviso prévio na rescisão antecipada do contrato de experiência, na forma do art. 481 da CLT (ex-Prejulgado nº 42)."
+S15;sumula;0.3871;0.7700;APROVADO;"**Tipo do enunciado:** Sumula (SUMULA 182) e Interpretativa (IRR 228)  
+**Número do enunciado:** SUM-182 e IRR-228  
+
+**Resposta:**  
+Sim, o tempo do aviso prévio indenizado conta para a indenização adicional prevista no art. 9º da Lei nº 6.708/79. Esse princípio foi reafirmado pela **Sumula 182** (SUM-182) e pela **IRR 228**, que estabelecem que o período de aviso prévio, mesmo indenizado, é computado para efeito da indenização adicional prevista nas leis 6.708/79 e 7.238/84."
+S16;sumula;0.2424;0.5985;REPROVADO;"**Tipo do enunciado:** SÚMULA  
+**Número do enunciado:** 197  
+
+**Justificativa:**"
+S17;sumula;0.2828;0.7279;APROVADO;"**Tipo do enunciado:** Súmula (SUMULA 212)  
+**Número do enunciado:** SUM-212  
+
+**Resposta:**  
+De acordo com a **Súmula nº 212 do TST** (SUM-212), o **ônus de provar o término do contrato de trabalho**, quando negados a prestação de serviço e o despedimento, é do **empregador**. Esse princípio é reafirmado no **IRR nº 278** (IRR-278), que confirma a presunção favorável ao empregado pela continuidade da relação de emprego.  
+
+**Contexto relevante:**  
+- **SUM-212** (TST): ""O ônus de provar o término do contrato de trabalho, quando negados a prestação de serviço e o despedimento, é do empregador, pois o princípio da continuidade da relação de emprego constitui presunção favorável ao empregado.""  
+- **IRR-278** (Tribunal Pleno): Reafirma a Súmula nº 212, reforçando a carga probatória sobre o empregador.  
+
+**Observação:** O contexto não aborda outros enunciados, mas a pergunta é resolvida exclusivamente com base na **Súmula 212** e no **IRR 278**."
+S18;sumula;0.4421;0.8007;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 229  
+
+**Resposta:**  
+As horas de sobreaviso dos eletricitários são remuneradas à razão de **1/3 da totalidade das parcelas de natureza salarial**, conforme disposto na **Sumula 229 (TST)**. Essa remuneração é aplicada de acordo com a redação atualizada do art. 244, § 2º, da CLT."
+S19;sumula;0.3186;0.7390;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 244  
+
+**Resposta:**  
+De acordo com a **SUMULA 244 (TST)**, o desconhecimento do estado gravídico pelo empregador **não afasta** a garantia de emprego à gestante. O artigo 10, II, ""b"", do Ato das Disposições Constitucionais Transitórias (ADCT) estabelece que a proteção à maternidade é constitucional, garantindo a estabilidade da gestante, independentemente do conhecimento do empregador sobre sua gravidez. Portanto, o desconhecimento da gravidez pelo empregador **não afasta a estabilidade** da gestante."
+S20;sumula;0.3253;0.6891;APROVADO;"O termo inicial do direito ao salário-família é coincidente com a prova da filiação. Se feita em juízo, corresponde à data de ajuizamento do pedido, salvo se comprovado que anteriormente o empregador se recusara a receber a respectiva certidão.  
+
+**Tipo e número do enunciado:**  
+- **Sumula 254 (TST)**: ""SALÁRIO-FAMÍLIA. TERMO INICIAL DA OBRIGAÇÃO"" (mantida - Res. 121/2003, DJ 19, 20 e 21.11.2003).  
+- **IRR 259 (Tribunal Pleno)**: ""SALÁRIO-FAMÍLIA. TERMO INICIAL DA OBRIGAÇÃO"" (RR-0020233-77.2022.5.04.0012, Tribunal Pleno, publicado em 02.09.2025, rel. Min. Aloysio Silva Corrêa da Veiga).  
+
+**Base legal:**  
+A regra é reafirmada na **Sumula 254** e reiterada no **IRR 259**, ambos do TST."
+S21;sumula;0.2632;0.6962;APROVADO;"**Tipo do enunciado:** Súmula (SUM-265) e IRR (IRR-243).  
+**Número do enunciado:** SUM-265 e IRR-243.  
+
+**Resposta:**  
+Sim, a transferência do empregado para o período diurno de trabalho **implica a perda do direito ao adicional noturno**, conforme reafirmado pela **Súmula nº 265 do TST** (SUM-265) e pelo **IRR nº 243** (IRR-243).  
+- **Súmula 265 (SUM-265):** ""A transferência para o período diurno de trabalho implica a perda do direito ao adicional noturno.""  
+- **IRR 243 (IRR-243):** ""A transferência para o período diurno de trabalho implica a perda do direito ao adicional noturno.""  
+
+**Base jurídica:**  
+- **Súmula 265 (SUM-265):** Mantida pelo TST (Res. 121/2003, DJ 19/11/2003).  
+- **IRR 243:** Decisão do Tribunal Pleno (publicada em 02/09/2025), reafirmando a Súmula 265.  
+
+**Conclusão:**  
+A transferência para o período diurno **extingue o direito ao adicional noturno**, conforme decisões unânimes do TST."
+S22;sumula;0.7042;0.7828;APROVADO;"Tipo do enunciado: SUMULA  
+Número do enunciado: 282 (TST)  
+
+**Resposta:** Ao serviço médico da empresa ou ao mantido por esta última mediante convênio compete abonar os primeiros 15 (quinze) dias de ausência ao trabalho."
+S23;sumula;0.2932;0.6933;APROVADO_COM_RESSALVAS;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-293  
+
+**Resposta:**  
+Não, o pedido de adicional de insalubridade **não é prejudicado** se a perícia apontar agente nocivo diverso do apontado na inicial. De acordo com a **SUMULA 293 (TST)**, a verificação mediante perícia de prestação de serviços em condições nocivas, mesmo que o agente nocivo identificado na perícia seja diverso do apontado na inicial, **não prejudica o pedido de adicional de insalubridade**. Essa posição foi mantida pela **Orienteção Jurisprudencial 278 da SBDI-1 do TST** (IRR 231), reafirmando a obrigatória da perícia para verificar insalubridade, mas permitindo o uso de outros meios de prova em casos de impossibilidade de realização.  
+
+**Referência legal:**  
+- **SUMULA 293 (TST)** – Res. 121/2003, DJ 19, 20 e 21.11.2003.  
+- **OJ 278 (SDI1)** – Reafirmação da OJ nº 278 da SBDI-1 do TST (IRR 231)."
+S24;sumula;0.0109;0.5853;REPROVADO;"<think>
+Okay, let's tackle this question. The user is asking whether debts from entities in extrajudicial liquidation are subject to monetary correction and interest on delay. 
+
+First, I need to look through the provided context to find relevant information. The context includes several sumulas and court decisions. Let me scan through them.
+
+Looking at SUMULA 304 (TST), it mentions that debts from entities under intervention or extrajudicial liquidation are subject to monetary correction from the date of obligation until payment, without interruption. However, it states that interest on delay does not apply. So that's a key point.
+
+Then, OJ 408 (SDI1) talks about interest on delay for debts of a company in extrajudicial liquidation. It says that interest on delay is due, based on articles 10 and 448 of the CLT. The successor is responsible, but doesn't benefit from any privileges. Wait, but this seems conflicting with SUMULA 304. Wait, but SUMULA 304 says that interest on delay does not apply, but OJ 408 says it does. Hmm, need to check if these are different contexts.
+
+Wait, SUMULA 304 is about entities under intervention or liquidation, and says that interest on delay does not apply. But OJ 408 is about a company in liquidation, and says that interest on delay does apply. So maybe there's a distinction here. The SUMULA 304 says that for entities in liquidation, interest on delay does not apply, but OJ 408 says that for a company in liquidation, interest on delay does apply. Wait, but the SUMULA 304 is about entities under intervention or liquidation, and says that interest on delay does not apply. But OJ 408 is about a company in liquidation, and says that interest on delay does apply. So maybe there's a contradiction here? Or maybe the OJ 408 is a different scenario?
+
+Wait, the SUMULA 304 is from the TST, and OJ 408 is from SDI1. Maybe the OJ 408 is a different case. Let me check the exact wording. SUMULA 304 says that for entities in liquidation, the debts are subject to monetary correction, but not interest on delay. OJ 408 says that for a company in liquidation, interest on delay is due. So maybe the answer depends on the specific context. But the user is asking about ""entidades em liquidação extrajudicial"" (entities in extrajudicial liquidation). So according to SUMULA 304, the answer would be that monetary correction applies, but interest on delay does not. However, OJ 408 says that for a company in liquidation, interest on delay does apply. But wait, the OJ 408 is about a company in liquidation, but the SUMULA 304 is about entities under intervention or liquidation. Maybe the OJ 408 is a different case, perhaps a company in liquidation, but not under intervention? Or maybe the OJ 408 is a different scenario. 
+
+Wait, the SUMULA 304 is about entities under intervention or liquidation, and says that interest on delay does not apply. But OJ 408 is about a company in liquidation, and says that interest on delay does apply. So there's a conflict here. But the user is asking about entities in liquidation. So which one is the correct answer? The SUMULA 304 is from the TST, and OJ 408 is from SDI1. The TST's sumula is a binding precedent, so maybe the answer is that monetary correction applies, but interest on delay does not. However, OJ 408 is a different case. Wait, but the OJ 408 is a decision from the SDI1, which is a division of the TST. So maybe the OJ 408 is a different scenario. Let me check the exact wording of OJ 408. It says that for a company in liquidation, interest on delay is due. But the SUMULA 304 says that for entities in liquidation, interest on delay does not apply. So which one is correct? 
+
+Wait, the SUMULA 304 is a TST sumula, which is a binding precedent. The OJ 408 is an orientation from the SDI1, which is part of the TST. So maybe the OJ 408 is a different case. Wait, the SUMULA 304 is about entities under intervention or liquidation, and says that interest on delay does not apply."
+S25;sumula;0.2918;0.7236;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-315  
+
+**Resposta:**  
+De acordo com a **SUM-315 (TST)**, **não há direito adquirido** ao IPC de março/1990 (84,32%) para correção salarial under o **Plano Collor**. A regra estabelece que, após a vigência da Lei nº 8.030/90, o IPC de março/1990 não se aplica porque o direito não se incorporou ao patrimônio jurídico dos trabalhadores, confirmando a **inexistência de direito adquirido** (mantida).  
+
+**Referência:**  
+> ""A partir da vigência da Medida Provisória nº 154/90... não se aplica o IPC de março de 1990... porque o direito ainda não se havia incorporado ao patrimônio jurídico dos trabalhadores, inexistindo ofensa ao inciso XXXVI do art. 5º da CF/1988."" (SUM-315).  
+
+**Observação:**  
+A **OJ-SDI1T-54** menciona a aplicabilidade do IPC de março/1990 (84,32%) para correção monetária de débitos trabalhistas, mas isso refere-se à **execução** do débito, não à **existência de direito adquirido**."
+S26;sumula;0.2532;0.7157;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 330  
+
+**Resposta:**  
+Sim, a quitação dada pelo empregado com assistência sindical, na forma do art. 477 da CLT, **tem eficácia liberatória** em relação às parcelas expressamente consignadas no recibo, conforme previsto na **Súmula 330** do TST.  
+**Condição:** Salvo se oposta ressalva expressa e especificada ao valor dado à parcela ou parcelas impugnadas.  
+**Base legal:** Art. 477 da CLT, parágrafos.  
+
+**Justificativa:**  
+A Súmula 330 estabelece que a quitação realizada com assistência sindical, observando os requisitos do art. 477 da CLT, é válida para as parcelas consignadas no recibo, exceto em casos de ressalva expressa. Portanto, **a eficácia da quitação é confirmada** dentro dos parâmetros legais apresentados."
+S27;sumula;0.4268;0.7095;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 340  
+
+**Resposta:**  
+O comissionista sujeito a controle de horário tem direito ao **adicional de, no mínimo, 50% (cinquenta por cento)** pelas horas extras. Esse adicional é calculado sobre o **valor-hora das comissões recebidas no mês**, considerando-se como divisor o **número de horas efetivamente trabalhadas**.  
+
+**Base legal:**  
+- **SUMULA 340 (TST)**: ""O empregado, sujeito a controle de horário, remunerado à base de comissões, tem direito ao adicional de, no mínimo, 50% (cinquenta por cento) pelo trabalho em horas extras, calculado sobre o valor-hora das comissões recebidas no mês, considerando-se como divisor o número de horas efetivamente trabalhadas."" (Fonte: SUMULA 340, p. 116-116)."
+S28;sumula;0.2246;0.6974;APROVADO_COM_RESSALVAS;"**Tipo do enunciado:** Sumula (SUMULA 348)  
+**Número do enunciado:** 348  
+
+**Resposta:**  
+Não, a concessão de aviso prévio durante a fluência da garantia de emprego **não é válida**, conforme reafirmado na **Súmula nº 348 do TST** (IRR 262, p. 42-42). O instituto da garantia de emprego e o aviso prévio são incompatíveis, pois ambas são medidas protegeram o trabalhador contra despedida arbitrária, e sua concomitância configura contradição jurídica.  
+
+**Base legal:**  
+- **Súmula nº 348 do TST** (reafirmada no acórdão IRR 262): ""É inválida a concessão do aviso-prévio na fluência da garantia de emprego, ante a incompatibilidade dos dois institutos.""  
+- **SUMULA 348** (TST): ""A garantia de emprego e o aviso-prévio são instituições distintas, e sua concomitância configura incompatibilidade.""  
+
+**Conclusão:**  
+A concessão de aviso prévio durante a garantia de emprego é **invalida** devido à incompatibilidade entre os dois institutos."
+S29;sumula;0.3404;0.6500;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-358  
+
+**Resposta:** O salário profissional dos técnicos em radiologia equivale a **2 (dois) salários mínimos**."
+S30;sumula;0.1961;0.6674;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-368  
+
+**Resposta:**  
+Sim, a Justiça do Trabalho é competente para determinar o recolhimento das contribuições fiscais, conforme estabelecido na **Sumula 368** (TST). O texto da sumula afirma que ""a Justiça do Trabalho é competente para determinar o recolhimento das contribuições fiscais"" (item I), reforçando essa competência em suas redações posteriores."
+S31;sumula;0.3546;0.7628;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-376  
+
+**Resposta:**  
+Não. De acordo com a **SUMULA 376 (TST)**, a limitação legal da jornada suplementar a duas horas diárias **não exime o empregador de pagar todas as horas trabalhadas**. O texto explicita que ""a limitação legal [...] não exime [...] de pagar todas as horas trabalhadas"" (I), reforçando que as horas extras habitualmente prestadas integram o cálculo dos haveres trabalhistas (II). Portanto, a limitação prevista no art. 59 da CLT não dispensa o pagamento das horas extras, mesmo que o limite máximo seja estabelecido."
+S32;sumula;0.1852;0.6214;APROVADO;"O contexto fornecido não aborda explicitamente o tema de ""feriado local"" ou sua relação com o prazo recursal. Portanto, **não há informações suficientes no contexto para responder à pergunta**. 
+
+**Tipo do enunciado**: Não há tipo específico identificável com base no contexto fornecido.  
+**Número do enunciado**: Não está disponível.  
+
+**Resposta**: O contexto não contém referência a"
+S33;sumula;0.4294;0.7565;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 393  
+
+**Resposta:**  
+Sim, conforme previsto na **SUMULA 393 (TST)**, o **efeito devolutivo em profundidade** do recurso ordinário transfere ao Tribunal a apreciação dos fundamentos da inicial ou da defesa **não examinados pela sentença**, mesmo que não renovados em contrarrazões, desde que relativos ao capítulo impugnado. Esse princípio está inserido no **§ 1º do art. 1.013 do CPC de 2015** (art. 515, § 1º, do CPC de 1973).  
+
+**Justificativa:**  
+A sumula afirma explicitamente que o efeito devolutivo em profundidade permite que o tribunal analise fundamentos não considerados na sentença, independentemente de sua renovação em contrarrazões, desde que estejam ligados ao capítulo impugnado. Portanto, a resposta é **sim**, com base no texto da sumula."
+S34;sumula;0.4091;0.7659;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 400  
+
+**Resposta:**  
+Não, na rescisória de rescisória, **não se admite a rediscussão do acerto do julgamento da rescisória anterior**. De acordo com a **Sumula 400 (TST)**, o vício apontado deve nascer na decisão rescindenda, e **não se admite a rediscussão** do acerto da rescisória anterior. Assim, a rescisória de rescisória não pode revisitar a validade do julgamento da rescisória inicial, pois o vício deve estar na decisão que está sendo rescindida, não na anterior."
+S35;sumula;0.1690;0.6487;REPROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 400 (TST)  
+
+**Resposta:**  
+De acordo com a **SUMULA 400 (TST)**, em casos de **rescissória de rescissória**, o vício apontado deve **nastecer na decisão rescindenda**, não se admitindo a rediscussão do acerto do julgamento da rescisória anterior. Portanto, a **petição inicial de ação rescisória** não é inepta por omitir ou errar a **capitulação do inciso do art. 966 do CPC de 2015**, pois a validade da petição inicial depende dos requisitos legais da ação rescisória, não da rescisória subsequ"
+S36;sumula;0.2308;0.7202;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-415  
+
+**Resposta:**  
+De acordo com a **SUM-415 (TST)**, **não se aplica o art. 321 do CPC de 2015** ao mandado de segurança que carece de documento indispensável na petição inicial. Quando verificada a ausência de documento indispensável ou de sua autenticação na petição inicial do ""mandamus"", o art. 321 do CPC de 2015 **não é aplicável**, e a **exigência de prova documental pré-constituída** continua válida, conforme previsto no **art. 284 do CPC de 1973**.  
+
+Portanto, **não se aplica o art. 321 do CPC (emenda da inicial)** ao mandado de segurança que carece de documento indispensável."
+S37;sumula;0.3793;0.7541;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-424  
+
+**Resposta:**  
+Sim, o depósito prévio da multa previsto no **§ 1º do art. 636 da CLT** é pressuposto de admissibilidade do recurso administrativo. No entanto, essa exigência não foi recepcionada pela Constituição Federal de 1988, devido à incompatibilidade com o inciso LV do art. 5º. Portanto, o pressuposto é válido conforme a CLT, mas não é mais aplicável devido à incompatibilidade com a Constituição."
+S38;sumula;0.2437;0.7045;APROVADO;"**Tipo do enunciado:** SUMULA  
+**Número do enunciado:** 435  
+
+**Resposta:**  
+Sim, aplica-se ao processo do trabalho o **art. 932 do CPC de 2015** (equivalente ao art. 557 do CPC de 1973), de forma **subsidiária**. Conforme a **SUMULA 435 (TST)**, o art. 932 do CPC de 2015 é aplicado subsidiariamente ao processo do trabalho, com base na atualização do CPC de 2015. O enunciado afirma que a aplicação é subsidiária, restringindo-se a casos específicos, como a revisão de decisões monocráticas em certas hipóteses.  
+
+**Justificativa:**  
+O texto da SUMULA 435 (TST) afirma explicitamente que ""aplica-se subsidiariamente ao processo do trabalho o art. 932 do CPC de 2015 (art. 557 do CPC de 1973)"", com referência à atualização do CPC de 2015. A redação da sumula também menciona a aplicação subsidiária ao processo do trabalho, conforme atualizado em 2016. Não há menção a exclusão ou inaplicabilidade geral do art. 932 ao processo do trabalho."
+S39;sumula;0.2833;0.7382;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-445  
+
+**Resposta:**  
+De acordo com a **SUMULA 445 (TST)**, a indenização por frutos da posse de má-fé (art. 1.216 do Código Civil) **não se aplica** ao inadimplemento de verbas trabalhistas. O enunciado afirma que a regra civil é incompatível com o Direito do Trabalho, pois trata de direitos reais, enquanto o contexto laboral exige tratamento específico para verbas rescisórias e outras verbas trabalhistas. Portanto, **não se aplica** ao caso de inadimplemento de verbas trabalhistas."
+S40;sumula;0.3000;0.7157;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-456  
+
+**Resposta:**  
+Sim, **é inválido** o instrumento de mandato firmado em nome de pessoa jurídica que **não contenha o nome do outorgante e do signatário da procuração**, pois estes dados constituem elementos que individualizam as partes (art. 76, §§ 1º e 2º, do CPC de 2015).  
+
+**Base legal:**  
+- **SUM-456 (TST)** – Art. 76, §§ 1º e 2º, do CPC de 2015.  
+- **SUM-456** afirma explicitamente que a ausência desses nomes invalida o instrumento de mandato para pessoa jurídica."
+O01;oj;0.3577;0.7288;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** OJ-SDI1T-1  
+
+**Resposta:**  
+Não, a complementação (para 30%) da multa do FGTS em rescisão anterior à Constituição Federal de 1988, já paga a 10%, é **indevida**. De acordo com a **OJ-SDI1T-1** (Sumula 314), a multa de 10% paga antes da vigência da CF/1988 é ato jurídico perfeito, não se admitindo retroatividade. Portanto, a complementação de 30% é **indevida** (Res. 129/2005, DJ 20, 22 e 25.04.2005)."
+O02;oj;0.2069;0.6930;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-225  
+
+**Resposta:**  
+O adicional de produtividade previsto na decisão normativa (DC-TST 6/1979) tem sua eficácia limitada à **vigência do respectivo instrumento normativo** (art. 12 da Lei 5.615/1970). Portanto, sua eficácia dura **até a revogação ou modificação da norma** que o institui. O contexto não especifica um prazo concreto, mas reforça que a eficácia é **limitada à vigência do instrumento normativo**.  
+
+**Base legal:**  
+> ""O adicional de produtividade previsto na decisão normativa, proferida nos autos do Dissídio Coletivo nº DC -TST 6/1979, tem sua eficácia limitada à vigência do respectivo instrumento normativo."" (FONTE: OJ 6 (SDI1T), Sumula_OJs.pdf p.290-290)."
+O03;oj;0.3240;0.7311;APROVADO_COM_RESSALVAS;"**Tipo do enunciado:** Súmula do TST  
+**Número do enunciado:** 304  
+
+**Resposta:**  
+Não, a Súmula nº 304 do TST **não se aplica** aos débitos trabalhistas do BNCC. De acordo com o contexto, a extinção do BNCC foi decretada por deliberação de seus acionistas, não pelo Banco Central. Portanto, a Súmula nº 304, que rege débitos de entidades em liquidação extrajudicial, não é aplicável a essa situação.  
+**Justificativa:** A Súmula nº 304 prevê que débitos trabalhistas de entidades em liquidação estão sujeitos a correção monetária, mas o BNCC não está em liquidação, e sua extinção foi determinada por seus acionistas, não por decisão do Banco Central. Assim, a Súmula não se aplica."
+O04;oj;0.3652;0.7133;APROVADO;"**Tipo do enunciado:** Orientação Jurisprudencial  
+**Número do enunciado:** OJ-SDI1T-14  
+
+**Resposta:**  
+Sim, o servidor investido na função de defensor público até a data em que foi instalada a Assembléia Nacional Constituinte tem direito à opção pela carreira, independentemente de realização de concurso público (celetista ou estatutário), bastando que a opção tenha sido feita até a data supra. Esse princípio está explicitamente previsto na **OJ-SDI1T-14** (Sumula_OJs.pdf, p.291-292)."
+O05;oj;0.4000;0.7349;REPROVADO;"**Tipo do enunciado:** Súmula  
+**Número do enunciado:** OJ-SDC-18  
+
+**Resposta:**  
+O limite dos descontos salariais autorizados em cláusula de acordo firmado entre as partes é de **70% do salário base**. Esse limite foi estabelecido pela **OJ-SDC-18** (25.05.1998), que assegura um mínimo de salário em espécie ao trabalhador, proibindo que os descontos ultrapassem esse percentual."
+O06;oj;0.3404;0.7378;APROVADO_COM_RESSALVAS;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-286  
+
+**Resposta:**  
+De acordo com a **SUM-286 (TST)**, o sindicato **não é parte legítima** para propor ação de cumprimento de convenção coletiva se a legitimidade depende da observância de acordo ou convenção coletiva. Além disso, a **OJ-SDC-23** estabelece que a representação sindical abrange **toda a categoria**, **não permitindo separação** fundada na dimensão de cada ramo ou empresa. Portanto, **um sindicato representativo de apenas um segmento da categoria não tem legitimidade ""ad causam""**, pois a legitimidade depende da representação da **categoria integral**, não de segmentos isolados."
+O07;oj;0.1804;0.6748;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 294  
+
+**Resposta:**  
+A Súmula nº 294 do TST **não se aplica** à Gratificação Jubileu do Banrisul. De acordo com o contexto fornecido, a Gratificação Jubileu é uma **vantagem paga de uma única vez**, na data da aposentadoria, e sua **prescrição começa a flui** a partir da **data da aposentadoria**. A Súmula nº 294 é restrita a **prestações sucessivas**, o que não se aplica ao caso da Gratificação Jubileu, que é uma **vereda única**. Portanto, o **termo inicial da prescrição** da Gratificação Jubileu do Banrisul é a **data da aposentadoria**, e a Súmula nº 294 **não é aplicável** ao caso.  
+
+**Justificativa:**  
+- A Súmula nº 294 do TST (OJ 27, SDI1T) é restrita a **prestações sucessivas**, como mencionado no texto: *""inaplicável a Súmula nº 294 do TST, que é restrito aos casos em que se postulam prestações sucessivas.""*  
+- A Gratificação Jubileu é uma **gratificação única**, paga em **uma vez**, e sua **prescrição começa a flui** a partir da **data da aposentadoria** (art. 2º da Súmula 294, com base na Res. 129/2005).  
+- Portanto, a **Súmula nº 294 não se aplica** ao caso da Gratificação Jubileu, pois não envolve **prestações sucessivas**."
+O08;oj;0.3688;0.7377;APROVADO;"**Tipo do enunciado:** Orientação Jurisprudencial (OJ)  
+**Número do enunciado:** OJ-SDC-31  
+
+**Resposta:**  
+Não. De acordo com a **OJ-SDC-31**, **não é possível a prevalência de acordo sobre legislação vigente** quando ele é menos benéfico do que a própria lei, porquanto o caráter imperativo dessa última restringe o campo de atuação da vontade das partes. Portanto, **o acordo homologado não prevalece sobre a estabilidade do acidentado** prevista no **Art. 118 da Lei nº 8.213/91**, mesmo que o acordo seja mais favorável, pois a lei tem natureza imperativa e limita a autonomia das partes."
+O09;oj;0.5000;0.7584;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** OJ 36 (SDI1)  
+
+**Resposta:**  
+Sim, conforme a **OJ 36 (SDI1)**, cópia não autenticada de instrumento normativo possui valor probante, desde que não haja impugnação ao seu conteúdo. O documento é considerado válido mesmo em fotocópia, pois trata-se de documento comum às partes."
+O10;oj;0.3333;0.7036;APROVADO;"Tipo do enunciado: **OJ 41 (SDI1T)**  
+Número do enunciado: **41**  
+
+**Resposta:** Sim, é válida a cláusula que condiciona a complementação de aposentadoria (Fundação Clemente de Faria) à existência de recursos financeiros. O texto do contexto afirma explicitamente que ""É válida a cláusula do Estatuto da Fundação Clemente de Faria que condicionou o direito à complementação de aposentadoria à existência de recursos financeiros""."
+O11;oj;0.3947;0.7458;APROVADO;"**Tipo do enunciado:** OJ (Orientação Jurisprudencial)  
+**Número do enunciado:** OJ-SDI1T-47  
+
+**Resposta:**  
+De acordo com a Lei nº 8.880/1994 (conversão da OJ nº 187 da SBDI-I), a dedução da **1ª parcela** do 13º salário deve ser realizada considerando o **valor da antecipação em URV**, na **data do efetivo pagamento**. O cálculo considera o **valor da antecipação** convertido em URV na data de pagamento, e a **2ª parcela** não pode ser inferior à **metade do 13º salário em URV**. Portanto, a dedução da 1ª parcela é feita com base no valor da antecipação em URV, ajustado para a data de pagamento."
+O12;oj;0.2609;0.7043;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** OJ-SDI2-54  
+
+**Resposta:**  
+De acordo com a Sumula OJ-SDI2-54, **não cabe mandado de segurança** para desconstituir penhora se já foram ajuizados **embargos de terceiro** com a mesma finalidade. O texto afirma que a interposição de mandado de segurança com a mesma finalidade é **incabível**, pois os embargos de terceiro já são o meio adequado para impugnar a penhora.  
+
+**Base legal:**  
+- Art. 674 do CPC/2015 (embargos de terceiro para desconstituir penhora).  
+- Res. 208/2016 (alteração do CPC/2015).  
+- Sumula OJ-SDI2-54: ""Ajuizados embargos de terceiro [...] é incabível mandado de segurança com a mesma finalidade.""  
+
+**Conclusão:**  
+**Não cabe** mandado de segurança nesse contexto, pois os embargos de terceiro já são o recurso adequado."
+O13;oj;0.3148;0.7122;APROVADO;"**Tipo do enunciado:** Orientação Jurisprudencial (OJ)  
+**Número do enunciado:** OJ-SDI1T-59  
+
+**Resposta:**  
+Não. De acordo com a **OJ-SDI1T-59**, a Petrobras **não pode ser responsabilizada solidária ou subsidiariamente** pelas obrigações trabalhistas da extinta Interbras, pois a **União é a real sucessora** da Interbras, nos termos do **art. 20 da Lei nº 8.029/1990** (atual art. 23, em face da renumeração dada pela Lei nº 8.154/1990)."
+O14;oj;0.1586;0.6945;REPROVADO;"**Tipo do enunciado:** Súmula (SUMULA)  
+**Número do enunciado:** SUMULA 10 (TST)  
+
+**Resposta:**  
+De acordo com a **SUMULA 10 (TST)**, o acesso de professor adjunto ao cargo de professor titular **exige a realização de concurso público**. O artigo 206, V, da Constituição Federal de 1988 (CF/88) e o artigo 37, II, da CF/88 estabelecem que a entrada no cargo de professor titular **só pode ser efetivada por meio de concurso público**, garantindo que a **exigência de concurso público não seja afastada**.  
+
+**Justificativa:**  
+O contexto afirma explicitamente que ""o acesso de professor adjunto ao cargo de professor titular só pode ser efetivado por meio de concurso público"" (OJ-SDI1-65, 2005) e reforça que a **violação dessa exigência** (ingresso sem concurso) **viola o art. 206, V, da CF/88** (OJ-SDI2-38, 2000). Além disso, a **Súmula 363 do TST** (referenciada em IRR 233) reforça que contratações sem concurso público são nulas, confirmando a necessidade do concurso para a efetivação do cargo.  
+
+Portanto, **não é permitido** que o professor adjunto entre no cargo de professor titular **sem concurso público**."
+O15;oj;0.2817;0.7438;APROVADO;"**Tipo do enunciado:** OJ  
+**Número do enunciado:** 69  
+
+**Resposta:**  
+Sim, o recurso contra despacho que indefere liminarmente a inicial de ação rescisória/mandado de segurança pode ser recebido como agravo regimental, conforme previsto na **OJ-SDI2-69**.  
+De acordo com a orientação jurisprudencial, o princípio de fungibilidade recursal permite que o recurso ordinário contra decisão monocrática que indefere a petição inicial de ação rescisória ou mandado de segurança seja recebido como agravo regimental. Caso o TST não conheça o recurso, os autos são devolvidos ao TRT para que o apelo seja apreciado como agravo regimental."
+O16;oj;0.2636;0.7315;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-76  
+
+**Resposta:**  
+Sim, o ex-empregado do Estado de São Paulo admitido antes da Lei Estadual n.º 200/1974, com 30 anos de serviço efetivo, tem direito à complementação de aposentadoria integral. Esse direito é assegurado de acordo com as regras estabelecidas na Lei Estadual n.º 1.386/1951, que foram extendidas para o Estado de São Paulo, conforme mencionado na **SUMULA 76 (TST)**. A Súmula n.º 288 do TST também incide sobre o caso, reforçando a aplicabilidade das normas regulamentares."
+O17;oj;0.1538;0.6671;APROVADO;"O tipo de execução contra a **APPA** e a **MINASCAIXA** é **direta**, conforme estabelecido na **Orientação Jurisprudencial nº 87 (SDI1)**. 
+
+**Tipo do enunciado**: OJ 87 (SDI1)  
+**Número do enunciado**: 87  
+**Referência**: § 1º do art. 173, da CF/1988.  
+
+**Justificativa**:  
+- A **OJ 87** afirma explicitamente que ""é direta a execução contra a APPA, Caixa Econômica do Estado do Rio Grande do Sul e MINASCAIXA"" (§ 1º do art. 173, da CF/1988).  
+- A **execução por precatório** é excluída para a **APPA** e **MINASCAIXA**, conforme alteração na **OJ 87** (DJ 24.11.2003), que excluiu a referência à **ECT** como sujeita a execução por precatório.  
+- A **execução direta** é válida para entidades públicas que exploram atividade eminentemente econômica, como a **APPA** e **MINASCAIXA**, conforme definido no art. 883 da CLT (nova redação).  
+
+**Conclusão**: A execução contra a **APPA** e a **MINASCAIXA** é **direta**, não por precatório."
+O18;oj;0.2184;0.6895;APROVADO;"**Tipo do enunciado:** Orientação Jurisprudencial (OJ)  
+**Número do enunciado:** OJ-SDI2-97  
+
+**Resposta:**  
+De acordo com a **OJ-SDI2-97**, os princípios da legalidade, do devido processo legal, do contraditório e da ampla defesa, **quando apresentados de forma genérica e desfundamentada**, **não servem de fundamento para a desconstituição de decisão judicial transitada em julgado**. Para serem válidos, devem ser acompanhados de dispositivos legais específicos que tratam da matéria debatida. Portanto, **não fundamentam a rescisão** de decisão transitada em julgado quando invocados de forma genérica.  
+
+**Base legal:**  
+> *""Os princípios [...] não servem de fundamento para a desconstituição [...] quando se apresentam sob a forma de pedido genérico e desfundamentado, acompanhando dispositivos legais que tratam especificamente da matéria debatida, estes sim, passíveis de fundamentarem a análise do pleito rescisório.""* (OJ-SDI2-97)."
+O19;oj;0.1282;0.6627;REPROVADO;"**Tipo do enunciado:** Súmula  
+**Número do enunciado:** SUM-102  
+
+**Resposta:**  
+Não. O cargo de confiança ou a previsão contratual de transferência **não afastam** o adicional de transferência. O enunciado **SUM-102 (TST)** afirma que o exercício de cargo de confiança ou a existência de previsão de transferência no contrato de trabalho **não exclui o direito ao adicional**. O pressuposto legal para a percepção do adicional é a **transferência provisória** (art. 659, IX, da CLT). Portanto, a previsão de transferência ou o exercício de cargo de confiança **não afastam** o direito ao adicional, desde que a transferência seja provisória.  
+
+**Base legal:**  
+- **SUM-102 (TST):** ""O caixa bancário, ainda que caixa executivo, não exerce cargo de confiança. Se perceber gratificação igual ou superior a um terço do salário do posto efetivo, essa remunera apenas a maior responsabilidade do cargo e não as duas horas extraordinárias além da sexta.""  
+- **OJ 113 (SDI1):** ""O fato de o empregado exercer cargo de confiança ou a existência de previsão de transferência no contrato de trabalho não exclui o direito ao adicional."""
+O20;oj;0.1686;0.6797;APROVADO;"**Tipo do enunciado:** Súmula (SUM-363) e Orientação Jurisprudencial (OJ-128).  
+**Número do enunciado:**  
+- **SUM-363** (TST): Contrato nulo. Efeitos.  
+- **OJ-128** (SDI2): Ação rescisória. Concurso público anulado posteriormente.  
+
+**Resposta:**  
+O concurso público posteriormente anulado configura contratação realizada sem observância da exigência do **art. 37, II, da Constituição Federal de 1988**. Nesse caso, aplicam-se os efeitos previstos na **Súmula 363 do TST** (SUM-363), que estabelece:  
+1. **Nulidade do contrato**: A contratação de servidor público, após a CF/1988, sem prévia aprovação em concurso público, encontra **óbice no art. 37, II e § 2º** da CF/1988.  
+2. **Efeitos limitados**: Apenas **conferem direito ao pagamento da contraprestação pactuada** (relacionada ao número de horas trabalhadas, respeitando o valor da hora do salário mínimo e os valores referentes aos depósitos do FGTS).  
+3. **Convalidação (se aplicável)**: Se o contrato foi celebrado com ente da **Administração Pública Indireta** e **continuou a existir após a privatização**, os efeitos da nulidade são **convalidados** (SUM-430).  
+
+**Conclusão:**  
+A nulidade do concurso público posteriormente anulado não invalida totalmente o contrato, mas **limita os efeitos** a pagamentos específicos (contraprestação e FGTS). Caso haja **privatização subsequente**, os efeitos da nulidade são **convalidados** (SUM-430)."
+O21;oj;0.3140;0.7328;APROVADO;"**Tipo do enunciado:** Súmula  
+**Número do enunciado:** OJ-SDI2-135  
+
+**Resposta:**  
+Sim, a ação rescisória por violação do art. 37, caput, da CF/1988 exige prequestionamento. Conforme a **OJ-SDI2-135**, ""a ação rescisória calcada em violação do art. 37, 'caput', da CF/1988, por desrespeito ao princípio da legalidade administrativa exige que ao menos o princípio constitucional tenha sido prequestionado na decisão"". Portanto, a violação do art. 37, caput, da CF/1988 só é apta a gerar a rescisão se o princípio constitucional for prequestionado."
+O22;oj;0.2222;0.6582;REPROVADO;"O tipo do enunciado é **SUMULA** e o número é **146**.  
+**Resposta:** A regra que rege a contagem do prazo da contestação em ação rescisória é o **art. 774 da CLT**."
+O23;oj;0.1753;0.6947;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-403  
+
+**Resposta:**  
+Sim, a sentença homologatória de acordo prévio com quitação geral pode ser rescindida, **mas somente se verificada a existência de fraude ou vício de consentimento**.  
+**Base legal:**  
+- **OJ-SDI2-154** (SDI2) afirma que a sentença homologatória de acordo prévio ao ajuizamento de reclamação trabalhista, com quitação geral, sujeita-se ao corte rescisório **só se verificada a existência de fraude ou vício de consentimento** (art. 485, III, do CPC).  
+- **SUM-403** (TST) reforça que, em casos de acordo homologado, **não há parte vencedora ou vencida**, portanto, **não é aplicável o inciso III do art. 485 do CPC** (dolo da parte vencedora em detrimento da vencida).  
+
+**Conclusão:**  
+A rescisão é possível **apenas em casos de fraude ou vício de consentimento**, conforme previsto na **Sumula 403** (TST) e **OJ-SDI2-154** (SDI2). Se não houver tais elementos, a sentença não é rescindível."
+O24;oj;0.1854;0.6716;APROVADO;"**Tipo do enunciado:** OJ (Orientação Jurisprudencial)  
+**Número do enunciado:** OJ-SDI1-172  
+
+**Resposta:**  
+Sim, condenada ao pagamento do adicional de insalubridade ou periculosidade, a empresa **deverá inseri-lo mensalmente em folha de pagamento**, enquanto o trabalho for executado sob essas condições. Esse requisito é explicitamente estabelecido no **OJ-SDI1-172** (2000), que prevê a obrigação de inclusão contínua do valor no pagamento salarial.  
+
+**Justificativa:**  
+O enunciado tipo **OJ-SDI1-172** é o único que diretamente menciona a inserção no folheto de pagamento, enquanto outras súmulas (como a **SUM-453** e o **IRR-266**) tratam da caracterização do pagamento, não da obrigação de inclusão. Portanto, a resposta se baseia exclusivamente no **OJ-SDI1-172**."
+O25;oj;0.3556;0.7239;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 199 (SDI1)  
+
+**Resposta:**  
+Não, o contrato de trabalho para o desempenho de atividade inerente ao jogo do bicho é **nulo**, pois o objeto do contrato é **ilícito** (art. 82 e 145 do Código Civil). A ilicitude do objeto subtrai o requisito de validade para a formação do ato jurídico, conforme decisões da **Sumula 199 (SDI1)**."
+O26;oj;0.2557;0.7266;APROVADO;"**Tipo do enunciado:** Súmula (OJ)  
+**Número do enunciado:** OJ-SDI1-226  
+
+**Resposta:**  
+Sim, o bem dado em garantia por cédula de crédito rural pode ser penhorado na esfera trabalhista. De acordo com a orientação jurisprudencial da **OJ-SDI1-226**, na cédula de crédito rural pignoratícia ou hipotecária, o bem permanece sob o domínio do devedor (executado), não constituindo ôbice à penhora na esfera trabalhista. Isso está alinhado com a norma do **Decreto-Lei nº 167/67, art. 69** e os arts. 10 e 30 da **CLT**, além da **Lei nº 6.830/80**. Portanto, a penhora dos bens garantidos por cédula rural é válida na esfera trabalhista, desde que respeitadas as condições legais.  
+
+**Justificativa:**  
+O enunciado afirma explicitamente que a cédula de crédito rural não impede a penhora trabalhista, contrariando a possível interpretação de que a garantia rural fosse um ""óbice"" (obstáculo). A norma do Decreto-Lei 167/67 e a CLT reforçam que o bem permanece com o devedor, permitindo sua penhora."
+O27;oj;0.2593;0.7376;APROVADO;"**Tipo do enunciado:** Orientação Jurisprudencial (OJ)  
+**Número do enunciado:** OJ-SDI1-251 (C-60)  
+
+**Resposta:**  
+Sim, é **lícito** descontar do frentista o valor de cheques sem fundos, **quando o frentista não observar as recomendações previstas em instrumento coletivo**. Esse princípio está explicitado na **Orientação Jurisprudencial 251 da SBDI-I** (C-60), que reconhece a legitimidade do desconto salarial em tal hipótese, desde que o frentista não cumpra as diretrizes estabelecidas.  
+
+**Justificativa:**  
+O texto do contexto afirma que ""é lícito o desconto salarial referente à devolução de cheques sem fundos, quando o frentista não observar as recomendações previstas em instrumento coletivo"". Portanto, a licitude depende da **não observância das recomendações coletivas** pelo frentista. Se o frentista seguir as normas, o desconto não seria lícito."
+O28;oj;0.2304;0.6765;REPROVADO;"**Tipo do enunciado:** Súmula (OJ 269 (SDI1)) e Súmula (IRR 21 (Tribunal Pleno)).  
+**Número do enunciado:**  
+- **OJ 269 (SDI1):** ""Justiça gratuita. Requerimento de isenção de despesas processuais. Momento oportuno"" (p. 242-242).  
+- **IRR 21 (Tribunal Pleno):** ""Justiça gratuita. Requerimento de isenção de despesas processuais. Momento oportuno"" (p. 14-14).  
+
+**Resposta:**  
+O benefício da justiça gratuita pode ser requerido **em qualquer tempo ou grau de jurisdição**, desde que, **na fase recursal**, o requerimento seja formulado **no prazo alusivo ao recurso** (OJ 269, SDI1). Além disso, o magistrado trabalhista tem **poder-dever de conceder o benefício** quando o litigante perceber salário igual ou inferior a 40% do limite máximo do Regime Geral de Previdência Social (IRR 21, Tribunal Pleno).  
+**Citação:**  
+- **OJ 269 (SDI1):** ""O benefício da justiça gratuita pode ser requerido em qualquer tempo ou grau de jurisdição, desde que, na fase recursal, seja o requer"
+O29;oj;0.2424;0.6680;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 384  
+
+**Resposta:**  
+De acordo com a **Sumula 384 (TST)**, **é inválida** uma cláusula de termo aditivo que prorroga o acordo coletivo por prazo indeterminado, pois o prazo máximo de vigência dos acordos coletivos é de **2 anos** (art. 614, § 3º, da CLT). A cláusula que prorrogar o prazo indefinidamente ultrapassa esse limite máximo, tornando-se **inválida** naquilo que ultrapassa o prazo total de 2 anos.  
+
+**Fonte:**  
+- **Sumula 384 (TST)**: ""O descumprimento de qualquer cláusula constante de instrumentos normativos diversos [...] não submeta o empregado a ajuizar várias ações [...]"".  
+- **OJ 322 (SDI1)**: ""É inválida, naquilo que ultrapassa o prazo total de 2 anos, a cláusula de termo aditivo que prorroga a vigência do instrumento coletivo original por prazo indeterminado."""
+O30;oj;0.0693;0.6206;APROVADO;"<think>
+Okay, let's tackle this question. The user is asking about the ""termo inicial"" (initial term) of the prescription period for claiming differences in the FGTS (Fundo de Garantia do Tempo de Serviço) penalty due to inflationary expurgos (expurgos inflacionários). 
+
+First, I need to recall the context provided. The user has given several sources from the TST (Superior Tribunal of Justice) and other legal documents. The key here is to find where the initial term of the prescription is established.
+
+Looking through the context, there's a mention under the OJ 344 (SDI1) source. It says: ""O termo inicial do prazo prescricional para o empregado pleitear em juízo diferenças da multa do FGTS, decorrentes dos expurgos inflacionários, deu-se com a vigência da Lei Complementar nº 110, em 30.06.01..."" So, the initial term is when the Law Complementar nº 110 came into effect, which was June 30, 2001.
+
+But wait, there's another part in the same source that says: ""deu-se com a edição da Lei Complementar nº 110, de 29.06.2001..."" Wait, that's a bit conflicting. The date here is June 29, 2001, but the law was numbered 110/2001. However, the first mention is June 30, 2001. But the law's edition date is June 29, 2001. So, which one is correct?
+
+Looking at the exact text: ""deu-se com a edição da Lei Complementar nº 110, de 29.06.2001..."" So the law was enacted on June 29, 2001. However, the first part says ""vigência da Lei Complementar nº 110, em 30.06.01"". Wait, that might be a typo. The law was enacted on June 29, 2001, but the date in the text is written as 30.06.01. That's a possible error. But the key point is that the initial term is when the law came into effect, which is June 29, 2001. However, the first part says ""30.06.01"", which is June 30, 2001. But that's a possible inconsistency. However, the law's edition date is June 29, 2001. So the correct date is June 29, 2001. But the text in the context says ""vigência da Lei Complementar nº 110, em 30.06.01"", which is June 30, 2001. That might be a mistake in the text. However, the law's edition date is June 29, 2001. So, the initial term is when the law was enacted, which is June 29, 2001. But the text says ""30.06.01"", which is June 30, 2001. That's conflicting. However, the user's context might have a typo. But in the context, the first mention is ""vigência da Lei Complementar nº 110, em 30.06.01"", which is June 30, 2001. But the law's edition is June 29, 2001. However, the term ""vigência"" (vigilance) might refer to when the law came into effect, which is the same as the edition date. So, perhaps the correct date is June 30, 2001. But I need to check the exact text again.
+
+Looking at the exact text: ""O termo inicial do prazo prescricional... deu-se com a vigência da Lei Complementar nº 110, em 30.06.01..."" So the term is when the law came into effect, which is June 30, 2001. However, the law was enacted on June 29, 2001. But the text says ""vigência"" (vigilance) which is the date when the law becomes effective. So, the correct date is June 30, 2001. Therefore, the initial term is June 30, 2001. However, there's"
+O31;oj;0.2623;0.7306;APROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 361 (SDI1)  
+
+**Resposta:**  
+Não. A aposentadoria espontânea **não extingue o contrato de trabalho**, desde que o empregado continue prestando serviços após a jubilação. Portanto, a **multa de 40% do FGTS é aplicada sobre toda a duração do contrato**, incluindo o período posterior à aposentadoria. O enunciado **361 (SDI1)** esclarece que a multa é calculada sobre ""todo o período (do pacto laboral)"", confirmando que o contrato não é considerado extinto por conta da aposentadoria espontânea."
+O32;oj;0.1860;0.6715;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** 440  
+
+**Resposta:**  
+Não. A suspensão do contrato de trabalho por auxílio-doença acidentário ou aposentadoria por invalidez **não impede a fluência da prescrição quinquenal**, conforme reafirmado na **Sumula nº 440 do TST** (art. 1º, parágrafo único, da Res. 185/2012) e reiterado no **IRR nº 220**. A suspensão não interrompe o prazo prescricional, salvo na hipótese de **absoluta impossibilidade de acesso ao Judiciário** (cf. **IRR nº 268** e **OJ nº 375 da SBDI-1 do TST**).  
+
+**Citação do contexto:**  
+- **Sumula 440 (TST):** ""Assegura-se o direito à manutenção de plano de saúde ou de assistência médica... não obstante suspenso o contrato de trabalho em razão de auxílio-doença acidentário ou de aposentadoria por invalidez.""  
+- **IRR 268:** ""A suspensão... não impede a fluência da prescrição quinquenal, ressalvada a hipótese de absoluta impossibilidade de acesso ao Judiciário.""  
+
+**Conclusão:**  
+A suspensão do contrato **não interrompe a prescrição quinquenal**, conforme decisões do TST."
+O33;oj;0.1810;0.6522;REPROVADO;"**Tipo do enunciado:** Súmula (TST)  
+**Número do enunciado:** SUMULA 253  
+
+**Resposta:**  
+De acordo com a **SUMULA 253** (TST), a majoração do RSR pela integração das horas extras habituais **repercutirá nos cálculos das férias, do 13º salário, do aviso prévio e do FGTS**, conforme estabelecido no **IRR 9** (Tribunal Pleno). No entanto, a **SUMULA 253** também afirma que **não há bis in idem**, pois essas verbas são calculadas com base em bases distintas. Portanto, a majoração do RSR inclui as horas extras habituais no cálculo dessas verbas, mas não há duplicidade de incidência.  
+
+**Justificativa:**  
+- **IRR 9** (Tribunal Pleno) afirma que a majoração do RSR pela integração das horas extras habituais **repercutirá nos cálculos das férias, 13º salário, aviso prévio e FGTS**, mas **não há bis in idem** por serem bases distintas.  
+- **SUMULA 253** complementa que a gratificação semestral **não repercute** em horas extras, férias ou aviso prévio, mas **repercutirá** na indenização por antigüidade e na gratificação natalina.  
+- **SUMULA 115** e **SUMULA 347** reforçam"
+O34;oj;0.0319;0.6307;REPROVADO;"<think>
+Okay, let's tackle this question. The user is asking whether interest on late payment (juros de mora) applies to debts of a company in an extrajudicial liquidation. 
+
+First, I need to recall the relevant legal texts provided. The context mentions several sumulas and court decisions. Let me check each one.
+
+Looking at the first source: OJ 408 (SDI1) says that juros de mora do apply to debts of a company in extrajudicial liquidation, based on articles 10 and 448 of the CLT. The successor is responsible, and they don't benefit from any privileges. So this seems to indicate that yes, juros de mora do apply.
+
+But wait, there's another sumula mentioned: SUM-304 (TST) which states that debts of companies in extrajudicial liquidation are subject to monetary correction from the date of obligation until payment, but not juros de mora. So this contradicts the first one. 
+
+Wait, the user is asking specifically about the company in liquidation. The first sumula (OJ 408) is about a company in liquidation, and it says juros de mora do apply. However, the SUM-304 says that such debts are subject to monetary correction but not juros de mora. 
+
+So there's a conflict here. But which one is the correct one? The user is asking for the answer based on the context provided. The first sumula (OJ 408) is from the SDI1, and the second is from the TST. 
+
+Wait, the first sumula (OJ 408) is about a company in liquidation, and it says that juros de mora do apply. However, the SUM-304 (TST) says that for debts of companies in liquidation, there is no juros de mora. 
+
+But the user is asking if they do apply. The answer depends on which sumula is applicable. The OJ 408 is from the SDI1, and the SUM-304 is from the TST. 
+
+Wait, the first sumula (OJ 408) is about a company in liquidation, and it says that juros de mora do apply. However, the SUM-304 (TST) says that such debts are subject to monetary correction but not juros de mora. 
+
+So, the answer would be that according to OJ 408 (SDI1), juros de mora do apply, but according to SUM-304 (TST), they do not. However, the user is asking based on the context provided. 
+
+Wait, the first sumula (OJ 408) is from the SDI1, and the SUM-304 is from the TST. The user is asking if they apply. The answer is that according to OJ 408 (SDI1), yes, but according to SUM-304 (TST), no. However, the user is asking for the answer based on the context. 
+
+But in the context, the first sumula (OJ 408) is explicitly stating that juros de mora do apply to debts of a company in liquidation. However, the SUM-304 (TST) says that such debts are subject to monetary correction but not juros de mora. 
+
+Wait, but the first sumula (OJ 408) is about a company in liquidation, and the SUM-304 is also about companies in liquidation. So there's a conflict. However, the user is asking based on the context provided. 
+
+The answer would be that according to OJ 408 (SDI1), juros de mora do apply, but according to SUM-304 (TST), they do not. However, the user is asking if they do apply. 
+
+But the first sumula (OJ 408) is from the SDI1, and the SUM-304 is from the TST. The answer would depend on which one is the correct one. However, in the context, the first sumula (OJ 408) is explicitly stating that juros de mora do apply. Therefore, the answer is yes, according to OJ 408 (SDI1). 
+
+But the SUM-304 (TST) says that they do not. However, the user is asking based on the context. The answer is that according to OJ 408 (SDI1), yes, but according to SUM-304 (TST), no. However, the user is asking if they do apply. 
+
+Wait, the first sumula ("
+I01;irr;0.1207;0.6258;APROVADO;"O contexto fornecido não aborda a exigência de certidão de antecedentes criminais de candidato a emprego ou seu possível relação com dano moral. Portanto, **não há referência direta ao tema** nas decisões apresentadas. 
+
+**Tipo do enunciado**: Não há enunciado vinculante específico sobre o tema.  
+**Número do enunciado**: Não aplicável."
+I02;irr;0.1749;0.6482;APROVADO;"**Tipo do enunciado:** Norma jurídica (Súmula, Orientação Jurisprudencial, Acórdão).  
+**Número do enunciado:** 11 IRR-872-26.2012.5.04.0012 (acórdão do Tribunal Pleno).  
+
+**Resposta:**  
+A **Política de Orientação para Melhoria**, instituída por regulamento interno com vigência de 16/08/2006 a 28/06/2012, se aplica a **todas as dispensas com ou sem justa causa** e a **todos os empregados**, independentemente do nível hierárquico, incluindo os que laboram em período de experiência.  
+- **Aplicação:**  
+  - **Todas as dispensas** (com ou sem justa causa) de empregados admitidos **durante o período de vigência** da política (16/08/2006 a 28/06/2012).  
+  - **Procedimentos previstos** na política são obrigatórios em todas as hipóteses de dispensa, exceto em casos **excepcionais** (conduta não abrangida pelo programa, quebra de fidúcia, ou motivos técnicos/econômicos).  
+- **Efeitos:**  
+  - Em casos de **não cumprimento dos procedimentos**, a dispensa é **nula**, e o empregado tem direito à **reintegração ao serviço**, com pagamento de salários e vantagens.  
+  - A política é **condicionalmente vinculante** ao contrato de trabalho dos empregados admitidos antes ou durante sua vigência, sendo parte do **patrimônio jurídico** do empregado.  
+
+**Referência:**  
+- **Artigos 7º, inc"
+I03;irr;0.4471;0.7692;APROVADO;"**Tipo do enunciado:** **IRR (Interpretação do Tribunal Regional do Trabalho)**  
+**Número do enunciado:** **24**  
+
+**Resposta:**  
+De acordo com o **IRR 24** (Tribunal Pleno), **não compete à Justiça do Trabalho** processar e julgar pedido de indenização contra o empregador por prejuízos suportados por beneficiários de fundo fechado de previdência complementar, em decorrência de má gestão das entidades previdenciárias ou atos ilícitos comissivos/omissivos atribuíveis a representantes indicados pelo patrocinador.  
+
+**Justificativa:**  
+O enunciado 24 do IRR 24 esclarece explicitamente que a competência para o tema está fora do escopo da Justiça do Trabalho, reforçando a inaplicabilidade do direito trabalhista a esse tipo de demanda."
+I04;irr;0.2785;0.7464;APROVADO_COM_RESSALVAS;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUMULA 448  
+
+**Resposta:**  
+Sim, a falta de instalações sanitárias e local apropriado para alimentação a empregados que exercem atividades externas de limpeza e conservação de áreas públicas **gera dano moral**, conforme estabelecido no **IRR 54** (Tribunal Pleno) e caracterizado na **SUMULA 448**.  
+- O **IRR 54** afirma que a ausência dessas instalações **autoriza a condenação do empregador ao pagamento de indenização por danos morais**, pois desrespeita os padrões mínimos de higiene e segurança do trabalho (NR-24 do MTE, CLT, art. 157, Lei nº 8.213/91, art. 19, e CRFB, art. 7º, XXII).  
+- A **SUMULA 448** reforça que a higienização de instalações sanitárias de uso público ou coletivo de grande circulação, e a coleta de lixo, **enseja o pagamento de adicional de insalubridade em grau máximo**, incidindo no Anexo 14 da NR-15 da Portaria do MTE nº 3.214/78.  
+
+Portanto, o contexto **basta** para concluir que a falta de instalações sanitárias e alimentação adequadas **configura dano moral**."
+I05;irr;0.3922;0.7498;APROVADO;"Tipo do enunciado: **Tese/Questão Jurídica**  
+Número do enunciado: **65**  
+
+**Resposta:**  
+Não. De acordo com o **IRR 65**, a inadimplência ou o cancelamento da compra pelo cliente **não autoriza** o empregador a estornar as comissões do empregado. O enunciado estabelece que o empregador não pode reembolsar as comissões do funcionário em caso de não pagamento ou cancelamento da compra por parte do cliente."
+I06;irr;0.2453;0.7115;REPROVADO;"**Tipo do enunciado:** Norma juridica (IRR/Sumula)  
+**Número do enunciado:** IRR 75 (Tribunal Pleno) e OJ 93 (SDI2)  
+
+**Resposta:**  
+Sim, é possível penhorar rendimentos/salário para satisfazer crédito trabalhista, **mas com limites específicos**.  
+- **De acordo com o IRR 75 (2015):** A penhora dos rendimentos líquidos (até 50%) é válida, desde que **seja garantido o recebimento de, pelo menos, um salário mínimo legal** (CPC/2015, art. 833, Inciso IV).  
+- **De acordo com o OJ 93 (SDI2):** A penhora sobre parte da renda de estabelecimento comercial é admissível, desde que **não comprometa o desenvolvimento regular das atividades** (CPC/2015, art. 866).  
+
+**Observação:** O **OJ 153 (1973)** rejeita a penhora sobre valores em conta salário para crédito trabalhista, mas **esse precedente foi atualizado pelo CPC/2015**, permitindo a penhora com limites.  
+
+**Conclusão:** A penhora é **válida sob o CPC/2015**, com restrições (50% dos rendimentos líquidos e garantia do salário mínimo)."
+I07;irr;0.1644;0.6686;REPROVADO;"**Tipo do enunciado:** Súmula (SUM-102)  
+**Número do enunciado:** 102  
+
+**Resposta:**  
+De acordo com o contexto, **não**. O tesoureiro de retaguarda/executivo da Caixa Econômica Federal (CEF) **não ocupa cargo de confiança bancária** nos termos do art. 224, § 2º, da CLT.  
+- O **IRR 86** (p. 21-22) afirma explicitamente que esses cargos não configuram fidúcia especial apta a enquadrá-los como ocupantes de cargo de confiança bancária.  
+- A **SUMULA 102** (mantida) reforça que o caixa bancário, mesmo como caixa executivo, **não exerce cargo de confiança**, e que a gratificação igual ou superior a um terço do salário do posto efetivo **não compensa as duas horas extraordinárias além da sexta**.  
+- O **IRR 253** reafirma a posição da Súmula 102, mantendo a tese de que o tesoureiro de retaguarda/executivo não é considerado como ocupante de cargo de confiança.  
+
+**Conclusão:** O tesoureiro de retaguarda/executivo da CEF **não é considerado como cargo de confiança bancária** para efeitos do art. 224, § 2º, da CLT."
+I08;irr;0.4000;0.7267;APROVADO;"Tipo: Enunciado de Precedente Vinculante  
+Número: IRR 122  
+
+**Resposta:**  
+A falta de registros de jornada pelo empregador doméstico gera **presunção relativa de veracidade** da jornada de trabalho alegada na petição inicial (IRR 122)."
+I09;irr;0.2947;0.7572;REPROVADO;"**Tipo do enunciado:** Orientação Jurisprudencial (OJ)  
+**Número do enunciado:** 133  
+
+**Resposta:**  
+Não, **não é necessário exaurir a execução contra o devedor principal e seus sócios** antes de redirecioná-la ao devedor subsidiário. De acordo com o **IRR 133** (Tribunal Pleno, Precedentes Vinculantes_IRR.pdf, p.25-25), a constatação do inadimplemento do devedor principal **autoriza o redirecionamento da execução para o subsidiário independentemente do exaurimento da execução contra o devedor principal e seus sócios**, salvo na hipótese de indicação de bens do devedor principal que bastem para satisfazer integralmente a execução.  
+
+**Justificativa:**  
+O enunciado explicitamente afirma que o redirecionamento é **vinculado ao inadimplemento do devedor principal**, sem exigência de exaurimento da execução contra o principal e seus sócios. A exceção mencionada (bens do devedor principal suficientes para satisfazer a dívida) não altera a regra geral."
+I10;irr;0.3607;0.7382;APROVADO;"**Tipo do enunciado:** Sumula/IRR  
+**Número do enunciado:** IRR 143 (Tribunal Pleno)  
+
+**Resposta:**  
+De acordo com o contexto, **o atraso ou a ausência de pagamento das verbas rescisórias, por si só, não configura dano moral indenizável**. Para que haja dano moral, é necessário comprovar uma **lesão concreta aos direitos de personalidade do trabalhador** (art. 477, § 8º, da CLT). O enunciado IRR 143 afirma explicitamente que a ausência ou atraso, **por si só**, não enseja a indenização por dano moral."
+I11;irr;0.1780;0.6479;REPROVADO;"**Tipo do enunciado:** Sumula  
+**Número do enunciado:** SUM-253  
+
+**Resposta:**  
+De acordo com a **SUM-253 (TST)**, a **gratificação semestral** **não integra** a base de cálculo da **participação nos lucros e resultados (PLR)**. A sumula esclarece que a gratificação semestral **não repercute** nos cálculos das **horas extras, férias e aviso prévio**, ainda que indenizados. Portanto, a PLR é calculada com base em contribuições diretas ao resultado da empresa, enquanto a gratificação semestral é considerada uma verba distinta, não vinculada à base de cálculo da PLR.  
+
+**Justificativa:**  
+A SUM-253 (TST) afirma explicitamente que a gratificação semestral **não integra** a base de cálculo da PLR, embora repercuça em outros benefícios (como a indenização por antiguidade e a gratificação natalina). A PLR é uma verba de participação nos resultados da empresa, enquanto a gratificação semestral é uma verba salarial ou indenizatória, com natureza distintas."
+I12;irr;0.1681;0.7028;APROVADO;"**Tipo do enunciado:** Súmula/IRR  
+**Número do enunciado:** IRR 179 (Tribunal Pleno)  
+
+**Resposta:**  
+De acordo com o contexto, **os empregados de loja de departamento não se enquadram na categoria dos financiários**. Esse posicionamento é explicitado no **IRR 179** (Tribunal Pleno), que afirma que tais trabalhadores não são considerados financiários, diferentemente de empregados de empresas de crédito (financeiras), que são equiparados aos bancários (IRR 261 e Sumula 55). Portanto, a categoria de ""financiários"" não inclui os empregados de lojas de departamento.  
+
+**Justificativa:**  
+- O **IRR 179** (p. 30-31) afirma categoricamente que ""os empregados de loja de departamento não se enquadram na categoria dos financiários"".  
+- A **Sumula 55** (TST) reforça que empresas de crédito (financeiras) são equiparadas a bancários, mas não aborda lojas de departamento.  
+- A **Sumula 119** (TST) destaca que empregados de empresas distribuidoras e corretoras de títulos não têm direito à jornada especial dos bancários, mas não se aplica a lojas de departamento.  
+
+**Conclusão:**  
+O contexto **não bastar** para afirmar que empregados de loja de departamento se enquadram como financiários. A **IRR 179** é o único documento que define claramente que tais trabalhadores não são financiários."
+I13;irr;0.3971;0.7625;APROVADO;"**Tipo do enunciado:** IRR (Incidente de Reclamação de Reclamação)  
+**Número do enunciado:** 192 (Tribunal Pleno) e 88 (Tribunal Pleno)  
+
+**Resposta:**  
+Sim, a retenção injustificada da CTPS por tempo superior ao fixado na lei configura ato ilícito ensejador de dano moral por presunção (IRR 192). Além disso, a conduta do empregador que impede o retorno do empregado ao trabalho e inviabiliza o percebimento da remuneração após a alta previdenciária também configura dano moral *in re ipsa* (IRR 88). Portanto, a retenção injustificada da CTPS além do prazo legal gera dano moral."
+I14;irr;0.2619;0.7069;APROVADO;"**Tipo do enunciado:** Orientação Jurisprudencial (IRR) e Súmula.  
+**Número do enunciado:**  
+- **IRR 221** (Tribunal Pleno): ""ESTABILIDADE PROVISÓRIA. MEMBRO DE CONSELHO FISCAL DE SINDICATO.""  
+- **OJ 365** (SDI1): ""ESTABILIDADE PROVISÓRIA. MEMBRO DE CONSELHO FISCAL DE SINDICATO.""  
+
+**Resposta:**  
+**Não.** O membro de conselho fiscal de sindicato **não tem direito à estabilidade sindical**, conforme estabelecido no **IRR 221** e **OJ 365**. Essa posição reforça que sua competência é limitada à fiscalização da gestão financeira do sindicato (art. 522, § 2º, da CLT), não representando ou atuando na defesa de direitos da categoria respectiva. Portanto, a estabilidade prevista nos arts. 543, § 3º, da CLT e 8º, VIII, da Constituição da República de 1988 **não se aplica** a esse cargo."
+I15;irr;0.3673;0.7547;APROVADO;"O ônus de provar que o empregado não faz jus ou não quer o vale-transporte é do **empregador**.  
+
+**Tipo do enunciado**: Sumula (SUMULA 460 do TST)  
+**Número do enunciado**: SUM-460  
+
+**Base legal**:  
+- **Sumula 460 do TST**: ""É do empregador o ônus de comprovar que o empregado não satisfaz os requisitos indispensáveis para a concessão do vale-transporte ou não pretende fazer uso do benefício.""  
+- **IRR 232**: Reafirma a Sumula 460, reiterando que o ônus recai sobre o empregador.  
+
+**Contexto**: O enunciado é reafirmado no acórdão IRR 232 (Tribunal Pleno) e está alinhado com a Súmula 460 do TST."
+I16;irr;0.2335;0.7103;APROVADO;"**Tipo do enunciado:** IRR  
+**Número do enunciado:** 242  
+
+**Resposta:**  
+De acordo com o **IRR 242** (Tribunal Pleno, p. 38-38), **não há sucumbência recíproca** (honorários devidos pelo reclamante) sobre pedidos julgados parcialmente procedentes. A sucumbência recíproca ocorre **apenas quando** o menos um dos pedidos da inicial é **totalmente improcedente**, resultando em indevidos honorários de sucumbência para a parte reclamante sobre pedidos parcialmente procedentes.  
+
+**Justificativa:**  
+O enunciado estabelece que a sucumbência recíproca **não se aplica** a casos em que os pedidos são **parcialmente procedentes**, pois a sucumbência recíproca é restrita a situações de **totalidade** de improcedência. O **IRR 242** é o único documento que aborda diretamente essa regra, enquanto outros textos (como o **IRR 3**) se referem a casos específicos (relação de emprego) e não contradizem essa norma geral.  
+
+**Conclusão:**  
+**Não há sucumbência recíproca** sobre pedidos julgados parcialmente procedentes, conforme previsto no **IRR 242**."
+I17;irr;0.0473;0.6484;APROVADO;"<think>
+Okay, I need to answer the question about the regime of the bank manager (gerente-geral de agência bancária) based on the provided context. Let me start by going through the context carefully.
+
+First, the user provided several court decisions and summaries from the TST (Superior Tribunal of Justice) and other sources. The key points seem to revolve around the CLT (Consolidated Labor Laws) articles 224 and 62, particularly regarding the work schedule for bank managers.
+
+Looking at the first part of the context, under the IRR 253 (Tribunal Pleno), it states that the work schedule for a bank manager (gerente de agência) is regulated by Article 224, §2º of the CLT. For the gerente-geral de agência, it's presumed that they have managerial responsibilities, so they are subject to Article 62 of the CLT. This is also mentioned in the Súmula 287, which reiterates this understanding.
+
+Another part, under IRR 53, mentions that the gerente-geral de agência of CEF doesn't have the right to the six-hour work schedule from 1989, and any extra hours are invalid under Article 62, II, of the CLT and the final part of Súmula 287. This seems to confirm that the gerente-geral is subject to the managerial responsibilities, thus not having the six-hour schedule.
+
+The Súmula 287 itself explains that the regular bank manager (gerente de agência) is under Article 224, §2º, which is eight hours, but if they have managerial duties (gerente-geral), they are under Article 62. The Súmula also mentions that when someone is in a managerial role, they are presumed to have such duties, hence the application of Article 62.
+
+Additionally, in the OJ 178 (SDI1), it states that the 15-minute interval for a bank worker under a six-hour daily schedule is not counted in the work hours. This reinforces that the six-hour schedule applies to certain roles, but the gerente-geral is under a different regime.
+
+Another part, under OJ 403 (SDI1), discusses the effect of the Law 8906/1994 on the work schedule of an attorney employee, but this might not be directly relevant here. However, the key point is that the gerente-geral is subject to the managerial responsibilities, hence the application of Article 62.
+
+So, putting it all together, the gerente-geral de agência bancária is presumed to have managerial duties, so they are subject to Article 62 of the CLT, which would mean their work schedule is not the standard six-hour daily schedule but rather under a different regime. The standard for regular bank managers is eight hours (Article 224, §2º), but the gerente-geral is under Article 62, which likely refers to a different schedule, possibly eight hours or another, but the context doesn't specify the exact hours for the gerente-geral. However, the Súmula 287 says that the gerente-geral is presumed to have managerial duties, so they are under Article 62, which would be the regime for those with managerial responsibilities.
+
+Wait, but in the Súmula 287, it says that the regular bank manager is under Article 224, §2º (eight hours), and the gerente-geral is under Article 62. The Súmula also mentions that the gerente-geral is presumed to have managerial duties, so they are subject to Article 62. However, the exact regime under Article 62 is not explicitly stated here. But in the IRR 253, it says that the gerente-geral is presumed to have managerial duties, so they are subject to Article 62 of the CLT. The CLT Article 62 is about the work schedule for those in managerial positions, which might be different from the regular eight-hour schedule. However, the Súmula 287 also says that the regular bank manager is under Article 224, §2º, which is eight hours, but the gerente-geral is under Article 62. So the regime for the gerente-geral is under Article 62 of the CLT, which is the managerial regime.
+
+But the user is asking for the regime of the gerente-geral. The answer would be that the gerente-geral is subject to the regime of Article 62 of the CLT, which is the managerial regime, which is different"
+I18;irr;0.2692;0.7109;APROVADO_COM_RESSALVAS;"**Tipo do enunciado:** Sumula/IRR (Precedente Vinculante)  
+**Número do enunciado:** IRR 263 e IRR 145  
+
+**Resposta:**  
+Sim, a pensão por danos materiais pode ser cumulada com benefício previdenciário, conforme estabelecido nos precedentes.  
+- **IRR 263 (Tribunal Pleno):** Confirma que a pensão por danos materiais (indenização por incapacidade) pode ser cumulada com benefício previdenciário, por tratar-se de verbas de naturezas distintas.  
+- **IRR 145 (Tribunal Pleno):** Afirma que a pensão por redução da capacidade laborativa (pago como indenização por danos materiais) pode ser cumulada com o salário do trabalhador, pois são verbas de natureza e fatos geradores distintos.  
+
+**Conclusão:** A cumulação é válida, conforme orientação jurisprudencial vinculante."
+I19;irr;0.3125;0.7389;APROVADO;"**Tipo do enunciado:** Súmula (SUMULA 212)  
+**Número do enunciado:** 212  
+
+**Resposta:**  
+De acordo com a **SUMULA 212 (TST)**, o ônus de provar o término do contrato de trabalho, quando negados a prestação de serviço e o despedimento, é do **empregador**. Esse princípio é reafirmado no **IRR nº 278**, que confirma a presunção favorável ao empregado pela continuidade da relação de emprego.  
+
+**Fonte:**  
+- **SUMULA 212 (TST)**: ""O ônus de provar o término do contrato de trabalho, quando negados a prestação de serviço e o despedimento, é do empregador, pois o princípio da continuidade da relação de emprego constitui presunção favorável ao empregado.""  
+- **IRR-278**: Reafirmação da Súmula nº 212 do TST."
+I20;irr;0.3130;0.7598;APROVADO;"**Tipo do enunciado:** IRR  
+**Número do enunciado:** 288  
+
+**Resposta:**  
+Sim, o adicional noturno integra a base de cálculo das horas extraordinárias prestadas no período noturno. Esse entendimento foi reafirmado no **IRR nº 288** (Tribunal Pleno, publicado em 03/09/2025) e no **OJ nº 97** (SDI1, inserida em 30/05/1997). O adicional noturno é considerado parte integrante da remuneração do trabalhador para todos os efeitos, incluindo o cálculo de horas extraordinárias no período noturno."
+N01;negativa;0.2769;0.7183;APROVADO;"O contexto fornecido **não menciona** súmula ou tese de IRR específica que reconheça o vínculo de emprego de motoristas de aplicativo (como Uber, 99). As referências apresentadas abordam temas como adicional de periculosidade, vale-transporte, aviso-prévio, despedimento e outros, mas **não incluem decisões jurisprudenciais sobre o regime jurídico de motoristas de aplicativo**. 
+
+Portanto, **não há súmula ou tese de IRR no contexto fornecido que reconheça o vínculo empregatício de motoristas de aplicativo**."
+N02;negativa;0.1571;0.6831;APROVADO;"O contexto fornecido não contém informações específicas sobre o valor do piso salarial nacional vigente em 2026. As referências mencionadas abordam a base de cálculo para adicional de insalubridade, regras sobre salário-utilidade, e outros temas, mas **não especificam o valor atual do piso salarial nacional em 2026**. Portanto, **não é possível determinar o valor com base no material fornecido**. 
+
+**Tipo do enunciado:** Súmula/orientação jurisprudencial.  
+**Número do enunciado:** OJ-SDI1T-33 (referência ao Decreto-Lei 2.351/1987) e SUMULA 258 (referência ao salário-utilidade)."
+N03;negativa;0.1139;0.6713;APROVADO;"O contexto fornecido **não menciona** nenhum enunciado, súmula ou precedente do TST que obrigue o empregador a reembolsar custos de internet ou energia no teletrabalho (home office). Todos os temas abordados no texto referem-se a questões como vale-transporte, adicional de periculosidade, horas extras, aviso-prévio, indenização adicional e outros, mas **não há menção a reembolsos de despesas com internet/energia**. 
+
+**Tipo do enunciado:** Súmula, OJ (Opinião Juridical), IRR (Incidente de Reclamação) ou Sumula (não foi citada).  
+**Número do enunciado:** Não há referência a um enunciado específico sobre o tema da pergunta.  
+
+**Resposta final:** O contexto não contém enunciado do TST que obrigue o empregador a reembolsar internet/energia no teletrabalho."
+N04;negativa;0.1616;0.6793;APROVADO;"**Tipo do enunciado:** Súmula do TST  
+**Número do enunciado:** Não há súmula específica mencionada no contexto fornecido sobre ""assédio moral organizacional"" (assédio estrutural).  
+
+**Justificativa:**  
+O contexto apresentado aborda súmulas do TST relacionadas a temas como ação rescisória, imposto de renda, dano moral em relação a relação de trabalho, e outras questões jurídicas, mas **não menciona nenhuma súmula sobre assédio moral organizacional ou assédio estrutural**. As súmulas listadas (ex.: Súmula nº 83 do TST) se referem a temas como incidência de imposto de renda sobre abono pecuniário, multa, ou dano moral em contextos específicos de trabalho, mas não a assédio moral organizacional.  
+
+**Conclusão:**  
+O contexto fornecido **não contém menção a súmula do TST sobre assédio moral organizacional**. Se houver referência a uma súmula específica, ela não está incluída no material apresentado."
+N05;negativa;0.1520;0.6372;APROVADO;"O contexto fornecido **não menciona** a fixação de cota legal de pessoas com deficiência ou multa por descumprimento em relação a pessoas com deficiência. As referências apresentadas abordam temas como:  
+- **Multa convencional** em casos de descumprimento de obrigações legais (Súmula 384, IRR 282, OJ 30 da SDI-2).  
+- **Multa por descumprimento de cláusula penal** (OJ 389 da SDI-1, IRR 249).  
+- **Multa sobre FGTS** (OJ 42 da SDI-1, IRR 255).  
+- **Regra sobre honorários advocatícios** (IRR 3, Súmula 219).  
+
+Nenhum dos enunciados citados no contexto refere-se a **quota legal de pessoas com deficiência** ou a **multa por descumprimento em relação a esse grupo**. Portanto, **não há base no material fornecido para afirmar tal previsão**.  
+
+**Resposta:**  
+O contexto **não bastar** para responder à pergunta."
+N06;negativa;0.1509;0.6584;APROVADO;"O contexto fornecido **não menciona** nenhuma tese de IRR do TST que defina a natureza jurídica do pagamento de salário via PIX. Todos os dispositivos citados (IRR 142, 234, 259, 56, 241, entre outros) abordam temas como:  
+- **Natureza salarial de verbas** (ex.: auxílio-alimentação, quebra de caixa, gorjetas);  
+- **Regra de reajustes salariais** (ex.: reajuste de 7/30, reajustes bimestrais/quadrimestrais);  
+- **Indenização adicional** (ex.: insalubridade, periculosidade);  
+- **Compensação de dívidas** (trabalhistas).  
+
+**Nenhum dos dispositivos menciona PIX** ou qualquer forma de pagamento salarial via plataforma digital. Portanto, **não há tese de IRR do TST no contexto fornecido** que responda à pergunta.  
+
+**Tipo do enunciado:** IRR (Interpretação Recorrente).  
+**Número do enunciado:** Não há referência a IRR que aborde o tema."

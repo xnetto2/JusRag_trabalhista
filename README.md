@@ -81,7 +81,7 @@ sem credencial, o passo de auditoria é apenas pulado.
 - `rag_data/indexes/bm25.json`: índice léxico;
 - `rag_data/indexes/embeddings.npy`: matriz vetorial normalizada.
 
-## Avaliação
+## Avaliação (corpus de 150)
 
 O conjunto de avaliação está em `avaliacao/perguntas_avaliacao.csv`: 60 perguntas
 com resposta de referência (*gold*) — 18 Súmulas, 18 OJs, 18 teses de IRR e 6
@@ -93,6 +93,39 @@ OpenRouter):
 ```powershell
 python 08_evaluate.py --systems bm25_qwen,hybrid_qwen,hybrid_haiku --audit
 ```
+
+### Síntese e decisões
+
+Resultados consolidados dos geradores (chunking estrutural, híbrido RRF, `top-k=5`,
+auditoria pelo Haiku; 60 perguntas):
+
+| Gerador | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|
+| Qwen3-4B (local, `/no_think`) | 0,410 | 0,757 | 65,0% |
+| Qwen3-14B (local, *thinking*) | 0,437 | 0,759 | 95,0% |
+| Mistral NeMo 12B (local) | 0,468 | 0,815 | 88,3% |
+| Gemma-3-12B (local) | 0,466 | 0,797 | 90,0% |
+| Claude Haiku 4.5 (API) | 0,503 | 0,791 | 91,7% |
+
+Achados centrais:
+
+- O **gerador é o principal determinante** da qualidade: 4 B « 12–14 B ≈ Haiku (API).
+  Modelos locais de 12 B (NeMo, Gemma) alcançam ou superam o Haiku em métricas semânticas.
+- A **estratégia de *chunking* só "importa" com um gerador forte**: com o Qwen3-4B as três
+  estratégias empatam (ruído); com o Gemma-3-12B o estrutural lidera e a fragmentação 500/75 derruba a qualidade.
+- O **modelo de embedding não é o gargalo**: o Qwen3-Embedding-0.6B não superou o mpnet.
+
+**Decisões adotadas para a fase do corpus completo:**
+
+- **Embedding:** `paraphrase-multilingual-mpnet-base-v2` (suficiente, leve, multilíngue).
+- **Chunking:** estrutural (1 enunciado = 1 *chunk*; citação rastreável ao enunciado).
+- **Recuperação:** híbrida **BM25 + embeddings via RRF**, `top-k=5`.
+- **Auditoria:** **Claude Haiku 4.5** (independente do gerador).
+- **Gerador:** **Qwen3-4B em modo *thinking*** — cabe inteiro na RTX 3050 6 GB (sem *offload* →
+  rápido e soberano) e o *thinking* eleva a fidelidade; os modelos de 12 B ficam como
+  alternativa de maior qualidade (exigem *offload* parcial, mais lento).
+
+Os detalhes de cada ablação estão nas subseções a seguir.
 
 ### Comparação de estratégias de *chunking* (eixo principal do estudo)
 
@@ -219,3 +252,40 @@ avaliação mais "limpa" que o 91,7% do `hybrid_haiku` (auto-auditado).
 Os números dos temas IRR podem conter lacunas porque a tabela oficial não
 apresenta uma sequência contínua. O recorte considera os primeiros 50 registros
 identificados, e não os temas numerados estritamente de 1 a 50.
+
+## Avaliação no corpus completo (899 vigentes)
+
+Fase seguinte: avaliação sobre o **corpus completo de enunciados vigentes** do TST —
+**899** (305 Súmulas + 384 OJs + 210 IRR), obtido removendo os cancelados do universo
+extraído dos PDFs. É um **snapshot datado**: "vigentes" é um alvo móvel (a Resolução
+225/2025 cancelou/alterou enunciados e o TST publica novos IRR continuamente), então os
+números aproximam — e não cravam — os ~921 oficiais. Corpus em
+`rag_data/processed/documentos_vigentes.parquet`; índices (BM25 + mpnet) em
+`rag_data/indexes_vigentes/` (gerados por `05_build_indexes.py`).
+
+Gold próprio em **`avaliacao/perguntas_avaliacao_899.csv`**: **100 perguntas** com
+resposta de referência (40 Súmulas + 34 OJs + 20 teses de IRR + 6 negativas), ancoradas
+nos enunciados vigentes e revisadas pelo grupo.
+
+### Gerador: Qwen3-4B (*thinking*)
+
+| Gerador | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|
+| Qwen3-4B (local, *thinking*) | 0,294 | 0,711 | 63,0% |
+
+Reprodução:
+
+```powershell
+python 08_evaluate.py --systems hybrid_local `
+  --gguf "C:\LLMs\Qwen\Qwen3-4B-GGUF\Qwen3-4B-Q4_K_M.gguf" --nctx 8192 `
+  --documents rag_data/processed/documentos_vigentes.parquet `
+  --index-dir rag_data/indexes_vigentes `
+  --questions avaliacao/perguntas_avaliacao_899.csv --label q4think_899 --audit
+```
+
+Leitura: as métricas caem em relação ao corpus de 150 (ROUGE-L 0,41 → 0,29; aprovado
+65% → 63%), como esperado — recuperar o enunciado correto entre **899** candidatos
+(`top-5`) é bem mais difícil que entre 150, sobretudo nas **OJs** (384 enunciados, muitos
+processuais e semelhantes entre si; ROUGE-L ~0,25 por tipo). É a **linha de base** da fase
+de corpus completo. Próximos passos: avaliar geradores maiores (Gemma-3-12B, Mistral NeMo)
+e ajustar a recuperação (`top-k`, *reranking*) para o corpus ampliado.

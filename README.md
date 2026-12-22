@@ -183,7 +183,7 @@ Haiku **gera e também audita** as respostas (mesma família de modelo), então 
 `% aprovado` de 91,7% deve ser lido com cautela; nos sistemas `*_qwen`, gerador
 (Qwen) e auditor (Haiku) são modelos distintos — avaliação mais independente.
 
-### Gerador local: Qwen3-4B × Gemma-3-12B
+### Geradores locais: Qwen3-4B × Mistral NeMo 12B × Gemma-3-12B
 
 Variando apenas o **modelo gerador local** (mesma recuperação híbrida, *chunking*
 estrutural, `top-k=5`, auditoria pelo Haiku):
@@ -191,17 +191,20 @@ estrutural, `top-k=5`, auditoria pelo Haiku):
 | Gerador local | ROUGE-L | BERTScore | % aprovado |
 |---|---|---|---|
 | Qwen3-4B (Q4_K_M) | 0,410 | 0,757 | 65,0% |
-| **Gemma-3-12B (Q4_K_M)** | **0,466** | **0,797** | **90,0%** |
+| Mistral NeMo 12B (Q4_K_M) | **0,468** | **0,815** | 88,3% |
+| Gemma-3-12B (Q4_K_M) | 0,466 | 0,797 | **90,0%** |
 
-Diferente da ablação de embeddings, aqui o ganho é **nítido e nas três métricas**
-— sobretudo em fidelidade (% aprovado: **65% → 90%**). Confirma que, neste
-pipeline, o **gerador é o principal determinante** da qualidade. Mais: o Gemma-3-12B
-**local** praticamente alcança o `hybrid_haiku` (API) — BERTScore 0,797 vs 0,791 e
-% aprovado 90,0% vs 91,7% — com a vantagem de rodar **soberano**, sem API. Como o
-Gemma é auditado pelo Haiku (modelos distintos), seu 90,0% é uma avaliação mais
-"limpa" que o 91,7% do `hybrid_haiku` (auto-auditado). Ressalvas: o Gemma-12B Q4
-não cabe inteiro na RTX 3050 6 GB (offload parcial, ~24 de 48 camadas na GPU →
-inferência mais lenta); temperatura 0,2 introduz variância.
+O ganho é **nítido e nas três métricas** ao passar de 4 B para 12 B — sobretudo em
+fidelidade (% aprovado: 65% → ~90%). Confirma que, neste pipeline, o **gerador é o
+principal determinante** da qualidade. Os dois modelos de 12 B praticamente empatam:
+o **Mistral NeMo** lidera em ROUGE-L e BERTScore e o **Gemma-3-12B** em fidelidade.
+Mais: ambos, **locais**, alcançam ou superam o `hybrid_haiku` (API) em métricas
+semânticas — o NeMo chega a **superar o Haiku em BERTScore (0,815 vs 0,791)** —, com a
+vantagem de rodar **soberano**; o Haiku ainda lidera no ROUGE-L (0,503). Como os
+geradores locais são auditados pelo Haiku (modelo distinto), seu % aprovado é uma
+avaliação mais "limpa" que o 91,7% do `hybrid_haiku` (auto-auditado). Ressalva:
+nenhum 12 B Q4 cabe inteiro na RTX 3050 6 GB (offload parcial → inferência mais
+lenta); temperatura 0,2 introduz variância.
 
 Os números dos temas IRR podem conter lacunas porque a tabela oficial não
 apresenta uma sequência contínua. O recorte considera os primeiros 50 registros

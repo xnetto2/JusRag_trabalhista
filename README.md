@@ -4,9 +4,7 @@
 
 **Corpus de trabalho (vigentes):** 899 enunciados vigentes do TST — 305 Súmulas +
 384 Orientações Jurisprudenciais + 210 teses de IRR — extraídos dos PDFs oficiais e
-filtrados (remoção dos cancelados). É um *snapshot* datado que aproxima o universo
-oficial (~921 vigentes; "vigente" é um alvo móvel — ver a seção de avaliação no
-corpus completo).
+filtrados (remoção dos cancelados).
 
 **Base de teste do protótipo:** um recorte equilibrado de 150 enunciados (50
 Súmulas + 50 OJs + as primeiras 50 teses/questões IRR identificáveis, na ordem

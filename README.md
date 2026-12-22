@@ -267,6 +267,10 @@ Gold próprio em **`avaliacao/perguntas_avaliacao_899.csv`**: **100 perguntas** 
 resposta de referência (40 Súmulas + 34 OJs + 20 teses de IRR + 6 negativas), ancoradas
 nos enunciados vigentes e revisadas pelo grupo.
 
+A configuração emprega o **chunking estrutural** (1 enunciado = 1 *chunk*) — a estratégia
+**vencedora na fase de testes do corpus de 150** —, além de recuperação híbrida
+(BM25 + mpnet via RRF), `top-k=5` e auditoria pelo Haiku; varia-se apenas o gerador.
+
 ### Gerador: Qwen3-4B (*thinking*)
 
 | Gerador | ROUGE-L | BERTScore | % aprovado |

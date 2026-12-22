@@ -273,11 +273,19 @@ A configuração emprega o **chunking estrutural** (1 enunciado = 1 *chunk*) —
 
 ### Gerador: Qwen3-4B (*thinking*)
 
-| Gerador | ROUGE-L | BERTScore | % aprovado |
+| Configuração | ROUGE-L | BERTScore | % aprovado |
 |---|---|---|---|
-| Qwen3-4B (local, *thinking*) | 0,294 | 0,711 | 63,0% |
+| Qwen3-4B (*thinking*), `top-k=5` | 0,294 | 0,711 | 63,0% |
+| Qwen3-4B (*thinking*), `top-k=11` | 0,294 | 0,711 | 70,0% |
 
-Reprodução:
+**Efeito do `top-k` (5 × 11):** ROUGE-L e BERTScore ficam **idênticos** (0,294 / 0,711) —
+mais contexto não aproxima a resposta do *gold*; já o **% aprovado sobe (63% → 70%)**,
+pois com mais trechos cresce a chance de o enunciado correto estar no contexto, tornando a
+resposta mais fiel (ressalvas caíram de 12 para 6; reprovados de 25 para 24). O ganho de
+fidelidade, porém, vem a custo alto de tempo/compute, e o gargalo segue sendo o gerador de
+4 B — por isso o `top-k=5` é mantido como padrão e o ganho real deve vir da troca do gerador.
+
+Reprodução (`top-k=11` usa `--top-k 11 --nctx 16384` para acomodar prompts maiores):
 
 ```powershell
 python 08_evaluate.py --systems hybrid_local `

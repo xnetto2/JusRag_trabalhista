@@ -94,6 +94,9 @@ OpenRouter):
 python 08_evaluate.py --systems bm25_qwen,hybrid_qwen,hybrid_haiku --audit
 ```
 
+> Todas as tabelas reportam o **ROUGE-L na variante F1** (`fmeasure` do pacote
+> `rouge-score`) e o **BERTScore também como F1**.
+
 ### Síntese e decisões
 
 Resultados consolidados dos geradores (chunking estrutural, híbrido RRF, `top-k=5`,

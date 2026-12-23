@@ -303,5 +303,21 @@ Leitura: as métricas caem em relação ao corpus de 150 (ROUGE-L 0,41 → 0,29;
 65% → 63%), como esperado — recuperar o enunciado correto entre **899** candidatos
 (`top-5`) é bem mais difícil que entre 150, sobretudo nas **OJs** (384 enunciados, muitos
 processuais e semelhantes entre si; ROUGE-L ~0,25 por tipo). É a **linha de base** da fase
-de corpus completo. Próximos passos: avaliar geradores maiores (Gemma-3-12B, Mistral NeMo)
-e ajustar a recuperação (`top-k`, *reranking*) para o corpus ampliado.
+de corpus completo.
+
+### Escala do gerador: Qwen3-4B × Qwen3-14B (`top-k=5`)
+
+| Gerador (*thinking*) | ROUGE-L | BERTScore | % aprovado | Aprov./Ressalva/Reprov. |
+|---|---|---|---|---|
+| Qwen3-4B | 0,294 | 0,711 | 63,0% | 63 / 12 / 25 |
+| **Qwen3-14B** | **0,347** | **0,734** | **90,0%** | **90 / 7 / 3** |
+
+O **Qwen3-14B supera o 4B nas três métricas**, de forma marcante na **fidelidade**
+(63% → 90% aprovado; reprovados de 25 para 3). Confirma, **agora no corpus completo**, o
+achado central da fase de 150: **o gerador é o principal determinante** — a troca 4 B → 14 B
+rende o ganho real, bem acima do efeito do `top-k`. As **OJs** seguem o tipo mais difícil
+(ROUGE-L 0,246 → 0,316). O Qwen3-14B Q4 (~8,4 GB) exige *offload* parcial na RTX 3050 6 GB
+(`--ngl 16`), com inferência mais lenta.
+
+Próximos passos: avaliar os demais geradores de 12 B (Gemma-3-12B, Mistral NeMo) no corpus
+completo e estudar *reranking* para elevar a recuperação, hoje o gargalo nas OJs.

@@ -106,10 +106,13 @@ def main() -> None:
             refs.append(q["resposta_referencia_gold"])
             veredicto = ""
             if args.audit and rag_core.audit_available():
-                selected = rag_core.retrieve(q["pergunta"], top_k=args.top_k, mode=mode,
-                                             documents=args.documents, index_dir=args.index_dir)
-                ctx = rag_core.build_context(selected)
-                veredicto = rag_core.audit_answer(q["pergunta"], ctx, resp).get("veredicto", "")
+                try:
+                    selected = rag_core.retrieve(q["pergunta"], top_k=args.top_k, mode=mode,
+                                                 documents=args.documents, index_dir=args.index_dir)
+                    ctx = rag_core.build_context(selected)
+                    veredicto = rag_core.audit_answer(q["pergunta"], ctx, resp).get("veredicto", "")
+                except Exception:
+                    veredicto = "ERRO_AUDITORIA"  # não aborta a run inteira por um blip
             meta.append((q["id"], q["tipo"], veredicto))
             print(f"  [{i}/{len(questions)}] {q['id']} ok", end="\r")
         print()

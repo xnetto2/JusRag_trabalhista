@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -151,6 +152,21 @@ def build_prompt(pergunta: str, selected: list[dict]) -> str:
 # --------------------------------------------------------------------------- #
 # Geração
 # --------------------------------------------------------------------------- #
+def _post_json(request, retries: int = 4, timeout: int = 120) -> dict:
+    """POST HTTP com retry/backoff — tolera blips de rede (ex.: RemoteDisconnected)
+    que, numa avaliação longa, não podem derrubar a execução inteira."""
+    last = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.load(response)
+        except Exception as e:  # URLError, RemoteDisconnected, timeout, etc.
+            last = e
+            if attempt < retries - 1:
+                time.sleep(2 ** attempt)  # 1s, 2s, 4s...
+    raise last
+
+
 def anthropic_generate(prompt: str, model: str = ANTHROPIC_MODEL,
                        system: str = SYSTEM_PROMPT, max_tokens: int = 1024) -> str:
     key = os.environ.get("ANTHROPIC_API_KEY")
@@ -164,8 +180,7 @@ def anthropic_generate(prompt: str, model: str = ANTHROPIC_MODEL,
     }).encode("utf-8")
     request = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        data = json.load(response)
+    data = _post_json(request)
     return "\n".join(x["text"] for x in data["content"] if x["type"] == "text")
 
 
@@ -187,8 +202,7 @@ def openrouter_generate(prompt: str, model: str = OPENROUTER_MODEL,
     request = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
         data=body, method="POST",
         headers={"Authorization": f"Bearer {key}", "content-type": "application/json"})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        data = json.load(response)
+    data = _post_json(request)
     return data["choices"][0]["message"]["content"]
 
 

@@ -114,8 +114,10 @@ def main() -> None:
                 except Exception:
                     veredicto = "ERRO_AUDITORIA"  # não aborta a run inteira por um blip
             meta.append((q["id"], q["tipo"], veredicto))
-            print(f"  [{i}/{len(questions)}] {q['id']} ok", end="\r")
-        print()
+            # flush=True + nova linha: progresso visível em tempo real mesmo com a
+            # saída redirecionada para arquivo (log), facilitando acompanhar a run.
+            print(f"  [{i}/{len(questions)}] {q['id']} ok", flush=True)
+        print(flush=True)
 
         rouges = [rouge_l(p, r) for p, r in zip(preds, refs)]
         berts = bert_batch(preds, refs)

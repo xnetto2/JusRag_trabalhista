@@ -58,7 +58,10 @@ def make_metrics():
 
     def bert_batch(preds: list[str], refs: list[str]) -> list[float]:
         from bert_score import score
-        _, _, f1 = score(preds, refs, lang="pt", verbose=False, rescale_with_baseline=False)
+        # device="cpu": evita colisão de VRAM com o gerador local (GGUF) ainda
+        # residente na GPU — no 14B com nctx grande, o BERTScore dava CUDA OOM.
+        _, _, f1 = score(preds, refs, lang="pt", verbose=False,
+                         rescale_with_baseline=False, device="cpu")
         return [float(x) for x in f1]
 
     return rouge_l, bert_batch

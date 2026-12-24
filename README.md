@@ -319,5 +319,22 @@ rende o ganho real, bem acima do efeito do `top-k`. As **OJs** seguem o tipo mai
 (ROUGE-L 0,246 → 0,316). O Qwen3-14B Q4 (~8,4 GB) exige *offload* parcial na RTX 3050 6 GB
 (`--ngl 16`), com inferência mais lenta.
 
+### Efeito do `top-k` (5 × 11) no corpus de 899
+
+| Gerador (*thinking*) | `top-k` | ROUGE-L | BERTScore | % aprovado |
+|---|---|---|---|---|
+| Qwen3-4B | 5 | 0,294 | 0,711 | 63,0% |
+| Qwen3-4B | 11 | 0,294 | 0,711 | 70,0% |
+| Qwen3-14B | 5 | 0,347 | 0,734 | 90,0% |
+| Qwen3-14B | 11 | 0,353 | 0,739 | 86,0% |
+
+Em ambos os geradores, passar de `top-k=5` para `11` **não move ROUGE-L/BERTScore**
+(diferenças dentro do ruído). O efeito na **fidelidade** é pequeno e **inconsistente**: no
+4 B (que partia de fidelidade baixa) o k=11 ajudou (63% → 70%); no 14 B (já muito fiel) até
+reduziu (90% → 86%). Mais contexto também traz mais ruído, e o custo de tempo do k=11 é alto
+(14 B + *offload* parcial). Conclusão: **mantém-se `top-k=5` como padrão**; o ganho real vem
+do gerador, não do `top-k`. *(No 14 B k=11, 1 pergunta teve `ERRO_AUDITORIA` — tolerado pelo
+retry/try-except, sem derrubar a execução; o % aprovado é sobre as 99 auditadas.)*
+
 Próximos passos: avaliar os demais geradores de 12 B (Gemma-3-12B, Mistral NeMo) no corpus
 completo e estudar *reranking* para elevar a recuperação, hoje o gargalo nas OJs.

@@ -334,20 +334,23 @@ Q4 (~7–8 GB) exigem *offload* parcial na RTX 3050 6 GB (`--ngl 16`–`24`), co
 | Qwen3-14B (*thinking*) | 11 | 0,353 | 0,739 | 86,0% |
 | Gemma-3-12B | 5 | 0,369 | 0,746 | 89,0% |
 | **Gemma-3-12B** | **11** | **0,448** | **0,787** | **91,0%** |
+| Mistral NeMo 12B | 5 | 0,416 | 0,789 | 80,0% |
+| Mistral NeMo 12B | 11 | 0,435 | 0,800 | 83,0% |
 
 Achado-chave: **o efeito do `top-k` depende da capacidade do gerador**.
 - Nos modelos **Qwen** (4 B e 14 B), passar de `k=5` para `11` **não move ROUGE-L/BERTScore**
   (ruído) e o efeito na fidelidade é pequeno/inconsistente (4 B: 63% → 70%; 14 B: 90% → 86%).
 - No **Gemma-3-12B**, o `k=11` **melhora as três métricas de forma nítida** (ROUGE-L 0,369 →
   **0,448**; BERTScore 0,746 → **0,787**; aprovado 89% → 91%) — súmulas chegam a 0,526 por tipo.
+- No **Mistral NeMo 12B**, o `k=11` melhora as três métricas, mas **de forma modesta** (ROUGE-L
+  0,416 → 0,435; BERTScore 0,789 → 0,800; aprovado 80% → 83%): o NeMo já tinha métricas altas
+  em `k=5`, sobrando menos margem para o contexto extra render — um ganho decrescente.
 
-Interpretação: um gerador mais forte e com bom aproveitamento de **contexto longo** (Gemma)
-converte os trechos extras em respostas mais próximas do *gold*, enquanto os Qwen só absorvem
-ruído. Ou seja, `top-k` **interage com o gerador** (assim como o *chunking*). Recomendação:
-`top-k=5` como padrão econômico; **`top-k=11` compensa quando o gerador é forte** (Gemma),
-ao custo de mais tempo (*offload* parcial). *(Runs tolerantes a falhas: `ERRO_AUDITORIA`
-eventual é contornado pelo retry/try-except sem derrubar a execução.)*
+Interpretação: um gerador mais forte e com bom aproveitamento de **contexto longo** (Gemma, e
+em menor grau o NeMo) converte os trechos extras em respostas mais próximas do *gold*, enquanto
+os Qwen só absorvem ruído. Ou seja, `top-k` **interage com o gerador** (assim como o *chunking*).
+Recomendação: `top-k=5` como padrão econômico; **`top-k=11` compensa quando o gerador é forte**
+(nítido no Gemma, marginal no NeMo), ao custo de mais tempo (*offload* parcial). *(Runs tolerantes
+a falhas: `ERRO_AUDITORIA` eventual é contornado pelo retry/try-except sem derrubar a execução.)*
 
-Próximos passos: avaliar o Mistral NeMo 12B em `top-k=11` (para checar se o ganho de
-contexto longo visto no Gemma se repete) e estudar *reranking* para elevar a recuperação,
-hoje o gargalo nas OJs.
+Próximos passos: estudar *reranking* para elevar a recuperação, hoje o gargalo nas OJs.

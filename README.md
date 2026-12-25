@@ -353,4 +353,32 @@ Recomendação: `top-k=5` como padrão econômico; **`top-k=11` compensa quando 
 (nítido no Gemma, marginal no NeMo), ao custo de mais tempo (*offload* parcial). *(Runs tolerantes
 a falhas: `ERRO_AUDITORIA` eventual é contornado pelo retry/try-except sem derrubar a execução.)*
 
-Próximos passos: estudar *reranking* para elevar a recuperação, hoje o gargalo nas OJs.
+### Reranking (cross-encoder) no corpus de 899
+
+Segunda etapa de recuperação: a busca híbrida traz um **pool maior** (`--pool 30`) e um
+**cross-encoder** (`BAAI/bge-reranker-v2-m3`, que lê pergunta + enunciado *juntos*) reordena e
+corta no `top-k`. Rodado no gerador mais forte (Gemma-3-12B, `top-k=5`):
+
+| Gerador (top-k 5) | Recuperação | ROUGE-L | BERTScore | % aprovado | OJs (ROUGE-L) |
+|---|---|---|---|---|---|
+| Gemma-3-12B | híbrida (RRF) | 0,369 | 0,746 | 89,0% | 0,382 |
+| **Gemma-3-12B** | **híbrida + rerank** | **0,403** | **0,764** | **94,0%** | **0,401** |
+
+O reranking **melhora as três métricas** e, principalmente, eleva a **fidelidade** de 89% → **94%**
+(reprovados de 8 para 5): ao entregar ao gerador trechos mais precisos, reduz a alucinação. O
+ganho aparece inclusive nas **OJs** (0,382 → 0,401), o tipo-gargalo, confirmando a hipótese de que
+o problema estava na **recuperação**, não no gerador.
+
+> Comparação com o `top-k=11` sem rerank (0,448 / 0,787 / 91%): aumentar o `k` por força bruta
+> ainda rende **mais em ROUGE-L/BERTScore**, mas o **rerank em `k=5` vence em fidelidade** (94% vs
+> 91%) com contexto bem menor — *precisão* da recuperação em vez de *volume*. Combinar os dois
+> (rerank com `k=11`) é o próximo passo natural.
+
+> Nota de dados: 2 registros tinham erro de extração (SÚMULA 463 e OJ-SDC-38 absorveram o restante
+> do PDF). O enunciado real está no início; o `build_context` passou a **truncar cada trecho em
+> 8.000 chars** — preserva todos os 899 enunciados legítimos (o maior tem 8.326) e só poda esses
+> outliers, evitando estourar o contexto do gerador. As *embeddings* não foram afetadas (o encoder
+> já truncava em 512 tokens).
+
+Próximos passos: avaliar **rerank com `top-k=11`** (precisão + volume) e estender o reranking aos
+demais geradores de 12 B.

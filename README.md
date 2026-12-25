@@ -311,14 +311,18 @@ de corpus completo.
 |---|---|---|---|---|
 | Qwen3-4B (*thinking*) | 0,294 | 0,711 | 63,0% | 63 / 12 / 25 |
 | Qwen3-14B (*thinking*) | 0,347 | 0,734 | **90,0%** | 90 / 7 / 3 |
-| **Gemma-3-12B** | **0,369** | **0,746** | 89,0% | 89 / 3 / 8 |
+| Gemma-3-12B | 0,369 | 0,746 | 89,0% | 89 / 3 / 8 |
+| **Mistral NeMo 12B** | **0,416** | **0,789** | 80,0% | 80 / 6 / 14 |
 
 O **gerador é o principal determinante** também no corpus completo: o salto 4 B → classe
-12–14 B é grande (fidelidade 63% → ~90%; reprovados de 25 para 3–8). O **Gemma-3-12B lidera
-ROUGE-L e BERTScore** e empata em fidelidade com o Qwen3-14B — e, importante, é **muito
-melhor nas OJs** (ROUGE-L por tipo: 0,382, contra 0,316 do 14 B e 0,246 do 4 B), justamente o
-tipo mais difícil. Confirma o achado da fase de 150. Os modelos de 12–14 B Q4 (~7–8 GB)
-exigem *offload* parcial na RTX 3050 6 GB (`--ngl 16`–`24`), com inferência mais lenta.
+12–14 B é grande (fidelidade 63% → ~90%; reprovados de 25 para 3–8). O **Mistral NeMo 12B
+lidera ROUGE-L e BERTScore** (0,416 / 0,789), seguido do Gemma-3-12B — reproduzindo o empate
+técnico dessa dupla já observado na fase de 150. Os dois modelos de 12 B são **muito melhores
+nas OJs** (ROUGE-L por tipo: NeMo 0,368 e Gemma 0,382, contra 0,316 do 14 B e 0,246 do 4 B),
+justamente o tipo mais difícil. Em **fidelidade** (auditoria), porém, o Qwen3-14B e o Gemma
+(~90%) superam o NeMo (80%): o NeMo gera respostas semanticamente mais próximas do *gold*, mas
+é mais sujeito a ressalvas/reprovações. Confirma o achado da fase de 150. Os modelos de 12–14 B
+Q4 (~7–8 GB) exigem *offload* parcial na RTX 3050 6 GB (`--ngl 16`–`24`), com inferência mais lenta.
 
 ### Efeito do `top-k` (5 × 11) no corpus de 899
 
@@ -344,5 +348,6 @@ ruído. Ou seja, `top-k` **interage com o gerador** (assim como o *chunking*). R
 ao custo de mais tempo (*offload* parcial). *(Runs tolerantes a falhas: `ERRO_AUDITORIA`
 eventual é contornado pelo retry/try-except sem derrubar a execução.)*
 
-Próximos passos: avaliar os demais geradores de 12 B (Gemma-3-12B, Mistral NeMo) no corpus
-completo e estudar *reranking* para elevar a recuperação, hoje o gargalo nas OJs.
+Próximos passos: avaliar o Mistral NeMo 12B em `top-k=11` (para checar se o ganho de
+contexto longo visto no Gemma se repete) e estudar *reranking* para elevar a recuperação,
+hoje o gargalo nas OJs.

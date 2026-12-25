@@ -174,10 +174,25 @@ def rerank(pergunta: str, candidatos: list[dict], top_k: int = 5,
     return reordenados
 
 
+# Teto de caracteres por trecho ao montar o contexto. O corpus tem 2 registros
+# com erro de extração (SÚMULA 463 e OJ-SDC-38 absorveram o resto do PDF: ~440k e
+# ~380k chars), cujo enunciado real está no início. O maior enunciado legítimo
+# tem 8.326 chars, então 8.000 preserva praticamente todos e só poda esses outliers
+# — evitando estourar o contexto do gerador (bug só aparecia na geração).
+MAX_CHUNK_CHARS = 8000
+
+
+def _chunk_text(r: dict) -> str:
+    txt = r["texto_enunciado"] or ""
+    if len(txt) > MAX_CHUNK_CHARS:
+        txt = txt[:MAX_CHUNK_CHARS] + " […]"
+    return txt
+
+
 def build_context(selected: list[dict]) -> str:
     return "\n\n".join(
         f"FONTE: {r['tipo'].upper()} {r['numero']} ({r['orgao']}), "
-        f"{r['fonte_arquivo']} p.{r['pagina_inicio']}-{r['pagina_fim']}\n{r['texto_enunciado']}"
+        f"{r['fonte_arquivo']} p.{r['pagina_inicio']}-{r['pagina_fim']}\n{_chunk_text(r)}"
         for r in selected
     )
 

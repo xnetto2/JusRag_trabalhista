@@ -40,6 +40,7 @@ QWEN_GGUF = Path(os.environ.get("QWEN_GGUF_PATH",
     r"C:\LLMs\Qwen\Qwen3-4B-GGUF\Qwen3-4B-Q4_K_M.gguf"))
 ANTHROPIC_MODEL = "claude-haiku-4-5"
 OPENROUTER_MODEL = os.environ.get("OPENROUTER_AUDIT_MODEL", "anthropic/claude-haiku-4.5")
+RERANKER_MODEL = os.environ.get("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
 
 
 def audit_available() -> bool:
@@ -76,6 +77,19 @@ def rrf(*rankings: np.ndarray, k: int = 60) -> np.ndarray:
 # Caches de modelos: evitam recarregar a cada consulta (essencial na avaliação).
 _ST_CACHE: dict = {}
 _QWEN_CACHE: dict = {}
+_RERANKER_CACHE: dict = {}
+
+
+def _get_reranker(name: str, device: str = "cpu"):
+    key = (name, device)
+    if key not in _RERANKER_CACHE:
+        try:
+            from sentence_transformers import CrossEncoder
+        except ImportError:
+            raise SystemExit("Instale sentence-transformers para o reranking: "
+                "pip install sentence-transformers")
+        _RERANKER_CACHE[key] = CrossEncoder(name, max_length=512, device=device)
+    return _RERANKER_CACHE[key]
 
 
 def _get_st_model(name: str):
@@ -135,6 +149,29 @@ def retrieve(pergunta: str, top_k: int = 5, mode: str = "hybrid",
         row["_score"] = float(scores[idx])
         selected.append(row)
     return selected
+
+
+def rerank(pergunta: str, candidatos: list[dict], top_k: int = 5,
+           name: str = RERANKER_MODEL, device: str = "cpu") -> list[dict]:
+    """2ª etapa de recuperação: reordena os candidatos da 1ª etapa com um
+    cross-encoder (lê pergunta + trecho JUNTOS, muito mais preciso que o
+    bi-encoder) e corta no top_k. Use um pool maior em retrieve() antes.
+
+    device='cpu' por padrão: evita disputar VRAM com o gerador GGUF residente
+    na GPU (mesmo motivo do BERTScore na avaliação). O cross-encoder é pequeno
+    (~560M no bge-reranker-v2-m3), então roda bem em CPU sobre uma lista curta."""
+    if not candidatos:
+        return []
+    ce = _get_reranker(name, device=device)
+    pares = [(pergunta, r["texto_enunciado"]) for r in candidatos]
+    scores = ce.predict(pares)
+    ordem = sorted(range(len(candidatos)), key=lambda i: scores[i], reverse=True)
+    reordenados = []
+    for i in ordem[:top_k]:
+        r = dict(candidatos[i])
+        r["_rerank_score"] = float(scores[i])
+        reordenados.append(r)
+    return reordenados
 
 
 def build_context(selected: list[dict]) -> str:

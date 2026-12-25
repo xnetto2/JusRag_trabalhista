@@ -38,15 +38,27 @@ def load_questions(path: Path, limit: int | None) -> list[dict]:
 
 
 def answer(pergunta: str, mode: str, backend: str, documents, index_dir,
-           gguf=None, ngl=-1, nctx=8192, top_k=5) -> str:
-    selected = rag_core.retrieve(pergunta, top_k=top_k, mode=mode, documents=documents, index_dir=index_dir)
+           gguf=None, ngl=-1, nctx=8192, top_k=5,
+           rerank=False, pool=30, reranker_model=None):
+    """Recupera, (opcionalmente) reordena por cross-encoder e gera. Devolve
+    (resposta, selected) — o selected é reaproveitado pela auditoria para que
+    ela avalie exatamente o contexto que foi para o gerador."""
+    # Com rerank: a 1ª etapa traz um pool maior e o cross-encoder corta no top_k.
+    k_first = pool if rerank else top_k
+    selected = rag_core.retrieve(pergunta, top_k=k_first, mode=mode,
+                                 documents=documents, index_dir=index_dir)
+    if rerank:
+        selected = rag_core.rerank(pergunta, selected, top_k=top_k,
+                                   name=reranker_model or rag_core.RERANKER_MODEL)
     prompt = rag_core.build_prompt(pergunta, selected)
     if backend == "qwen":
-        return rag_core.qwen_generate(prompt)
-    if backend == "local":
-        return rag_core.local_generate(prompt, gguf, system_in_user=True,
+        resp = rag_core.qwen_generate(prompt)
+    elif backend == "local":
+        resp = rag_core.local_generate(prompt, gguf, system_in_user=True,
                                        n_gpu_layers=ngl, n_ctx=nctx)
-    return rag_core.openrouter_generate(prompt)
+    else:
+        resp = rag_core.openrouter_generate(prompt)
+    return resp, selected
 
 
 def make_metrics():
@@ -80,7 +92,13 @@ def main() -> None:
     ap.add_argument("--gguf", type=Path, default=None, help="Caminho do GGUF para o backend 'local' (ex.: Gemma).")
     ap.add_argument("--ngl", type=int, default=-1, help="n_gpu_layers do backend 'local' (-1 = tudo na GPU).")
     ap.add_argument("--nctx", type=int, default=8192, help="n_ctx do backend 'local'.")
-    ap.add_argument("--top-k", type=int, default=5, help="Nº de trechos recuperados (top-k).")
+    ap.add_argument("--top-k", type=int, default=5, help="Nº de trechos que vão ao gerador (top-k).")
+    ap.add_argument("--rerank", action="store_true",
+        help="Ativa a 2ª etapa de recuperação (cross-encoder) antes de cortar no top-k.")
+    ap.add_argument("--pool", type=int, default=30,
+        help="Candidatos da 1ª etapa (híbrido) antes do reranking. Só com --rerank.")
+    ap.add_argument("--reranker-model", default=None,
+        help="Modelo cross-encoder (padrão: bge-reranker-v2-m3).")
     ap.add_argument("--limit", type=int, default=None, help="Avaliar só as N primeiras perguntas.")
     ap.add_argument("--audit", action="store_true", help="Também roda a auditoria do Haiku por resposta.")
     args = ap.parse_args()
@@ -103,16 +121,15 @@ def main() -> None:
         print(f"\n=== Sistema: {sys_name}  (recuperação={mode}, geração={backend}) ===")
         preds, refs, meta = [], [], []
         for i, q in enumerate(questions, 1):
-            resp = answer(q["pergunta"], mode, backend, args.documents, args.index_dir,
-                          gguf=args.gguf, ngl=args.ngl, nctx=args.nctx, top_k=args.top_k)
+            resp, selected = answer(q["pergunta"], mode, backend, args.documents, args.index_dir,
+                          gguf=args.gguf, ngl=args.ngl, nctx=args.nctx, top_k=args.top_k,
+                          rerank=args.rerank, pool=args.pool, reranker_model=args.reranker_model)
             preds.append(resp)
             refs.append(q["resposta_referencia_gold"])
             veredicto = ""
             if args.audit and rag_core.audit_available():
                 try:
-                    selected = rag_core.retrieve(q["pergunta"], top_k=args.top_k, mode=mode,
-                                                 documents=args.documents, index_dir=args.index_dir)
-                    ctx = rag_core.build_context(selected)
+                    ctx = rag_core.build_context(selected)  # mesmo contexto que foi ao gerador
                     veredicto = rag_core.audit_answer(q["pergunta"], ctx, resp).get("veredicto", "")
                 except Exception:
                     veredicto = "ERRO_AUDITORIA"  # não aborta a run inteira por um blip

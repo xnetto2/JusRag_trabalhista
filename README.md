@@ -380,11 +380,25 @@ fica em 91% (um pouco abaixo dos 94% do `rerank + k=5`): o contexto maior rende 
 precisão do `k=5` ainda é imbatível em evitar alucinação. Resumindo o *trade-off*: **`rerank + k=5`
 para máxima fidelidade; `rerank + k=11` para máxima qualidade semântica.**
 
+**Generaliza para outro gerador?** Repetindo o `rerank` em `k=5` no Mistral NeMo 12B:
+
+| Gerador (top-k 5) | Recuperação | ROUGE-L | BERTScore | % aprovado | OJs (ROUGE-L) |
+|---|---|---|---|---|---|
+| Mistral NeMo 12B | híbrida (RRF) | 0,416 | 0,789 | 80,0% | 0,368 |
+| **Mistral NeMo 12B** | **híbrida + rerank** | 0,425 | **0,798** | **87,0%** | 0,347 |
+
+O efeito central **se confirma**: o rerank eleva a **fidelidade** também no NeMo, e de forma ainda
+mais marcante (80% → **87%**, +7 pp) — justamente porque a fidelidade era o ponto fraco do NeMo. As
+métricas semânticas sobem pouco (o NeMo já partia de valores altos). Uma ressalva: nas **OJs** o
+NeMo *cai* levemente (0,368 → 0,347), ao contrário do Gemma (que sobe) — o contexto reranqueado é o
+mesmo, mas cada gerador o converte de forma distinta nesse tipo (n=34; ROUGE-L é ruidoso). Conclusão:
+o ganho de **fidelidade** via reranking é **robusto entre geradores**; o ganho semântico é
+**dependente do gerador** (expressivo no Gemma, marginal no NeMo).
+
 > Nota de dados: 2 registros tinham erro de extração (SÚMULA 463 e OJ-SDC-38 absorveram o restante
 > do PDF). O enunciado real está no início; o `build_context` passou a **truncar cada trecho em
 > 8.000 chars** — preserva todos os 899 enunciados legítimos (o maior tem 8.326) e só poda esses
 > outliers, evitando estourar o contexto do gerador. As *embeddings* não foram afetadas (o encoder
 > já truncava em 512 tokens).
 
-Próximos passos: estender o reranking ao **Mistral NeMo 12B** (líder em BERTScore sem rerank) para
-confirmar a generalidade do efeito.
+Próximos passos: redação do artigo (formato SBC) com o conjunto de resultados já consolidado.

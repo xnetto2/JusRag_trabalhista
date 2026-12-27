@@ -380,20 +380,29 @@ fica em 91% (um pouco abaixo dos 94% do `rerank + k=5`): o contexto maior rende 
 precisão do `k=5` ainda é imbatível em evitar alucinação. Resumindo o *trade-off*: **`rerank + k=5`
 para máxima fidelidade; `rerank + k=11` para máxima qualidade semântica.**
 
-**Generaliza para outro gerador?** Repetindo o `rerank` em `k=5` no Mistral NeMo 12B:
+**Generaliza para outro gerador?** Repetindo a matriz `top-k` × `rerank` no Mistral NeMo 12B:
 
-| Gerador (top-k 5) | Recuperação | ROUGE-L | BERTScore | % aprovado | OJs (ROUGE-L) |
-|---|---|---|---|---|---|
-| Mistral NeMo 12B | híbrida (RRF) | 0,416 | 0,789 | 80,0% | 0,368 |
-| **Mistral NeMo 12B** | **híbrida + rerank** | 0,425 | **0,798** | **87,0%** | 0,347 |
+| Gerador | Recuperação | top-k | ROUGE-L | BERTScore | % aprovado | OJs (ROUGE-L) |
+|---|---|---|---|---|---|---|
+| Mistral NeMo 12B | híbrida (RRF) | 5 | 0,416 | 0,789 | 80,0% | 0,368 |
+| Mistral NeMo 12B | híbrida (RRF) | 11 | 0,435 | 0,800 | 83,0% | 0,387 |
+| Mistral NeMo 12B | híbrida + rerank | 5 | 0,425 | 0,798 | **87,0%** | 0,347 |
+| **Mistral NeMo 12B** | **híbrida + rerank** | **11** | **0,446** | **0,806** | 84,0% | **0,401** |
 
-O efeito central **se confirma**: o rerank eleva a **fidelidade** também no NeMo, e de forma ainda
-mais marcante (80% → **87%**, +7 pp) — justamente porque a fidelidade era o ponto fraco do NeMo. As
-métricas semânticas sobem pouco (o NeMo já partia de valores altos). Uma ressalva: nas **OJs** o
-NeMo *cai* levemente (0,368 → 0,347), ao contrário do Gemma (que sobe) — o contexto reranqueado é o
-mesmo, mas cada gerador o converte de forma distinta nesse tipo (n=34; ROUGE-L é ruidoso). Conclusão:
-o ganho de **fidelidade** via reranking é **robusto entre geradores**; o ganho semântico é
-**dependente do gerador** (expressivo no Gemma, marginal no NeMo).
+O padrão do Gemma **se repete quase perfeitamente**:
+- `rerank + k=11` é a melhor configuração **semântica** do NeMo (ROUGE-L **0,446** e BERTScore
+  **0,806**, os maiores), e recupera as **OJs** para 0,401;
+- `rerank + k=5` continua **campeão de fidelidade** (87%) — o `k` maior troca um pouco de fidelidade
+  (84%) por mais qualidade semântica, exatamente como no Gemma.
+
+O efeito mais robusto segue sendo a **fidelidade**: o rerank a eleva em ambos os geradores, e de
+forma ainda mais marcante no NeMo em `k=5` (80% → **87%**, +7 pp) — justamente seu ponto fraco. Uma
+ressalva pontual: no NeMo, o rerank em `k=5` *derruba* as OJs (0,368 → 0,347), efeito que **some ao
+usar `k=11`** (volta a 0,401); no Gemma as OJs já subiam em `k=5`. Conclusão: o **efeito de fidelidade
+do reranking é robusto entre geradores**; o ganho semântico é **dependente do gerador e do `top-k`**
+(expressivo no Gemma; no NeMo precisa de `k=11` para se firmar). Entre os dois com `rerank + k=11`,
+mantém-se o achado histórico: **Gemma lidera ROUGE-L/fidelidade/OJs (0,461 / 91% / 0,439); NeMo
+lidera BERTScore (0,806).**
 
 > Nota de dados: 2 registros tinham erro de extração (SÚMULA 463 e OJ-SDC-38 absorveram o restante
 > do PDF). O enunciado real está no início; o `build_context` passou a **truncar cada trecho em

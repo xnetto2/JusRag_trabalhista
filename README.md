@@ -395,14 +395,32 @@ O padrão do Gemma **se repete quase perfeitamente**:
 - `rerank + k=5` continua **campeão de fidelidade** (87%) — o `k` maior troca um pouco de fidelidade
   (84%) por mais qualidade semântica, exatamente como no Gemma.
 
-O efeito mais robusto segue sendo a **fidelidade**: o rerank a eleva em ambos os geradores, e de
-forma ainda mais marcante no NeMo em `k=5` (80% → **87%**, +7 pp) — justamente seu ponto fraco. Uma
-ressalva pontual: no NeMo, o rerank em `k=5` *derruba* as OJs (0,368 → 0,347), efeito que **some ao
-usar `k=11`** (volta a 0,401); no Gemma as OJs já subiam em `k=5`. Conclusão: o **efeito de fidelidade
-do reranking é robusto entre geradores**; o ganho semântico é **dependente do gerador e do `top-k`**
-(expressivo no Gemma; no NeMo precisa de `k=11` para se firmar). Entre os dois com `rerank + k=11`,
-mantém-se o achado histórico: **Gemma lidera ROUGE-L/fidelidade/OJs (0,461 / 91% / 0,439); NeMo
-lidera BERTScore (0,806).**
+Nos **dois geradores fortes em semântica** (Gemma e NeMo), o efeito mais marcante é a **fidelidade**:
+o rerank a eleva — de forma especialmente nítida no NeMo em `k=5` (80% → **87%**, +7 pp), seu ponto
+fraco. Ressalva pontual: no NeMo o rerank em `k=5` *derruba* as OJs (0,368 → 0,347), efeito que
+**some ao usar `k=11`** (volta a 0,401); no Gemma as OJs já subiam em `k=5`. Entre os dois com
+`rerank + k=11`, mantém-se o achado histórico: **Gemma lidera ROUGE-L/fidelidade/OJs (0,461 / 91% /
+0,439); NeMo lidera BERTScore (0,806).**
+
+**O contraexemplo (Qwen3-14B): quando o rerank não ajuda.** Repetindo o `rerank` em `k=5` no terceiro
+gerador de topo:
+
+| Gerador (top-k 5) | Recuperação | ROUGE-L | BERTScore | % aprovado | OJs (ROUGE-L) |
+|---|---|---|---|---|---|
+| Qwen3-14B (*thinking*) | híbrida (RRF) | 0,347 | 0,734 | **90,0%** | 0,316 |
+| Qwen3-14B (*thinking*) | híbrida + rerank | 0,348 | 0,733 | 86,0% | 0,303 |
+
+Aqui o rerank **não ajudou — chegou a atrapalhar de leve**: semântica estagnada (ROUGE-L/BERTScore
+inalterados) e **queda** de fidelidade (90% → 86%) e das OJs (0,316 → 0,303). Como o contexto
+reranqueado é o mesmo entregue ao Gemma/NeMo, a diferença está **exclusivamente no gerador**. Isso
+**reforça o achado central**: o gerador medeia tudo. O Qwen3-14B (*thinking*) já era conservador e
+muito fiel, mas **não converte um contexto melhor em resposta melhor** — o mesmo comportamento visto
+no estudo de `top-k` (os Qwen só "absorvem ruído" com mais contexto).
+
+**Conclusão geral do reranking:** o ganho **não é universal** — beneficia os geradores que *aproveitam*
+a recuperação (Gemma, NeMo), com efeito forte sobre a **fidelidade**, e é **neutro-a-negativo** no
+Qwen3-14B. O ganho semântico, quando existe, é **dependente do gerador e do `top-k`**. Em uma frase:
+**o reranking melhora a recuperação, mas só um gerador capaz transforma isso em qualidade.**
 
 > Nota de dados: 2 registros tinham erro de extração (SÚMULA 463 e OJ-SDC-38 absorveram o restante
 > do PDF). O enunciado real está no início; o `build_context` passou a **truncar cada trecho em

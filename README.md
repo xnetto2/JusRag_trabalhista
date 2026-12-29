@@ -405,17 +405,20 @@ fraco. Ressalva pontual: no NeMo o rerank em `k=5` *derruba* as OJs (0,368 → 0
 **O contraexemplo (Qwen3-14B): quando o rerank não ajuda.** Repetindo o `rerank` em `k=5` no terceiro
 gerador de topo:
 
-| Gerador (top-k 5) | Recuperação | ROUGE-L | BERTScore | % aprovado | OJs (ROUGE-L) |
-|---|---|---|---|---|---|
-| Qwen3-14B (*thinking*) | híbrida (RRF) | 0,347 | 0,734 | **90,0%** | 0,316 |
-| Qwen3-14B (*thinking*) | híbrida + rerank | 0,348 | 0,733 | 86,0% | 0,303 |
+| Gerador | Recuperação | top-k | ROUGE-L | BERTScore | % aprovado | OJs (ROUGE-L) |
+|---|---|---|---|---|---|---|
+| Qwen3-14B (*thinking*) | híbrida (RRF) | 5 | 0,347 | 0,734 | **90,0%** | 0,316 |
+| Qwen3-14B (*thinking*) | híbrida (RRF) | 11 | 0,353 | 0,739 | 86,0% | — |
+| Qwen3-14B (*thinking*) | híbrida + rerank | 5 | 0,348 | 0,733 | 86,0% | 0,303 |
+| Qwen3-14B (*thinking*) | híbrida + rerank | 11 | 0,349 | 0,740 | 89,0% | 0,306 |
 
-Aqui o rerank **não ajudou — chegou a atrapalhar de leve**: semântica estagnada (ROUGE-L/BERTScore
-inalterados) e **queda** de fidelidade (90% → 86%) e das OJs (0,316 → 0,303). Como o contexto
-reranqueado é o mesmo entregue ao Gemma/NeMo, a diferença está **exclusivamente no gerador**. Isso
-**reforça o achado central**: o gerador medeia tudo. O Qwen3-14B (*thinking*) já era conservador e
-muito fiel, mas **não converte um contexto melhor em resposta melhor** — o mesmo comportamento visto
-no estudo de `top-k` (os Qwen só "absorvem ruído" com mais contexto).
+A matriz 2×2 completa é eloquente: a **semântica fica travada em ~0,35 (ROUGE-L) e ~0,74 (BERTScore)
+nas quatro configurações** — **nem o rerank nem o `top-k` movem o Qwen**. A fidelidade oscila em
+86–90% sem padrão claro (ruído). Como o contexto recuperado/reranqueado é o mesmo entregue ao
+Gemma/NeMo, a diferença está **exclusivamente no gerador**. Isso **reforça o achado central**: o
+gerador medeia tudo. O Qwen3-14B (*thinking*) é conservador e fiel, mas **não converte melhor
+recuperação em melhor resposta** — exatamente o comportamento já visto no estudo de `top-k` (os Qwen
+só "absorvem" contexto extra, sem ganho). É o **gerador que define o teto de qualidade**.
 
 **Conclusão geral do reranking:** o ganho **não é universal** — beneficia os geradores que *aproveitam*
 a recuperação (Gemma, NeMo), com efeito forte sobre a **fidelidade**, e é **neutro-a-negativo** no

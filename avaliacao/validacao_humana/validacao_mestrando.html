@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validacao humana - LLM-as-a-Judge | JusRAG-Trabalhista</title>
+<style>
+  :root { --bg:#0f1115; --card:#1a1d24; --ink:#e8eaed; --mut:#9aa0aa;
+           --line:#2a2e37; --ok:#2e7d46; --warn:#b8860b; --bad:#a63232;
+           --accent:#4f8cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.55 -apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+  header { position:sticky; top:0; z-index:10; background:#12151b;
+    border-bottom:1px solid var(--line); padding:14px 20px; }
+  header h1 { margin:0 0 4px; font-size:17px; }
+  header .sub { color:var(--mut); font-size:12.5px; }
+  .bar { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .prog { flex:1; min-width:160px; height:8px; background:var(--line); border-radius:6px; overflow:hidden; }
+  .prog > div { height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .count { font-size:12.5px; color:var(--mut); white-space:nowrap; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line);
+    background:#232832; color:var(--ink); padding:7px 12px; border-radius:7px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  main { max-width:900px; margin:0 auto; padding:20px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:18px; margin-bottom:18px; }
+  .item.done { border-color:var(--ok); }
+  .meta { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:20px; background:#232832;
+    border:1px solid var(--line); color:var(--mut); text-transform:uppercase; letter-spacing:.04em; }
+  .q { font-weight:600; margin:2px 0 12px; }
+  .lbl { font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:12px 0 4px; }
+  .box { background:#121620; border:1px solid var(--line); border-radius:8px; padding:11px 13px; white-space:pre-wrap; }
+  .box.gen { border-left:3px solid var(--accent); }
+  .box.gold { border-left:3px solid #5a5a5a; }
+  .opts { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .opts label { display:flex; align-items:center; gap:6px; padding:7px 12px; border:1px solid var(--line);
+    border-radius:8px; cursor:pointer; user-select:none; }
+  .opts label:hover { border-color:var(--accent); }
+  .opts input { accent-color:var(--accent); }
+  .opts label.sel-ap { border-color:var(--ok); background:rgba(46,125,70,.12); }
+  .opts label.sel-re { border-color:var(--bad); background:rgba(166,50,50,.12); }
+  .opts label.sel-rr { border-color:var(--warn); background:rgba(184,134,11,.14); }
+  textarea { width:100%; min-height:58px; margin-top:6px; background:#121620; color:var(--ink);
+    border:1px solid var(--line); border-radius:8px; padding:9px 11px; font:inherit; resize:vertical; }
+  details summary { cursor:pointer; color:var(--mut); font-size:12.5px; }
+  .foot { color:var(--mut); font-size:12px; text-align:center; padding:10px 0 40px; }
+  .saved { color:var(--ok); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Validacao humana do avaliador automatico (LLM-as-a-Judge)</h1>
+  <div class="sub">Avaliador: <b>Mestrando (autor)</b> &middot; Amostra de 10 itens (10% do banco de 100) &middot; Sistema avaliado: Gemma-3-12B | hibrido BM25+mpnet (RRF) + rerank bge-reranker-v2-m3 | top-k=11</div>
+  <div class="bar">
+    <div class="prog"><div id="progbar"></div></div>
+    <span class="count" id="count"></span>
+    <button class="primary" onclick="exportar('json')">Exportar JSON</button>
+    <button onclick="exportar('csv')">Exportar CSV</button>
+    <button onclick="limpar()">Limpar</button>
+    <span class="saved" id="savedmsg"></span>
+  </div>
+</header>
+<main>
+  <p style="color:var(--mut);font-size:13px;margin-top:0">
+    Para cada item, leia a <b>pergunta</b>, a <b>resposta de referencia</b> (elaborada por humano a partir do enunciado oficial)
+    e a <b>resposta gerada pelo sistema</b>. Julgue apenas a resposta gerada, quanto a correcao juridica e aderencia a fonte:
+    <b>Aprovado</b> (correta e suficiente), <b>Aprovado com ressalvas</b> (correta no essencial, com imprecisao menor) ou
+    <b>Reprovado</b> (incorreta, incompleta no essencial ou sem fundamento). Use o campo de observacao quando necessario.
+    Suas marcacoes sao salvas automaticamente neste navegador; ao terminar, clique em <b>Exportar</b> e envie o arquivo.
+  </p>
+  <div id="itens"></div>
+  <div class="foot">JusRAG-Trabalhista &middot; Mestrado IDP &middot; validacao cega (o veredicto automatico nao e exibido)</div>
+</main>
+<script>
+const VALIDADOR = "Mestrando (autor)";
+const STORAGE_KEY = "jusrag_valid_" + VALIDADOR.replace(/\W+/g,"_");
+const DATA = [{"id": "I02", "tipo": "irr", "pergunta": "A quais dispensas e empregados se aplica a Política de Orientação para Melhoria instituída por regulamento interno?", "gold": "Pela tese do IRR nº 11 do TST, aplica-se a toda e qualquer dispensa (com ou sem justa causa) e a todos os empregados, inclusive em experiência; comprovar a ocorrência do motivo e o cumprimento da norma interna, em controvérsia, cabe ao empregador.", "resposta_gerada": "Enunciado 1: A Política de Orientação para Melhoria, com vigência de 16/08/2006 a 28/06/2012, é aplicável a toda e qualquer dispensa, com ou sem justa causa, e a todos os empregados, independente do nível hierárquico, inclusive os que laboram em período de experiência.", "veredicto_llm": "APROVADO", "rougeL": "0.3762", "bertscore_f1": "0.7292"}, {"id": "I20", "tipo": "irr", "pergunta": "O adicional noturno integra a base de cálculo das horas extraordinárias prestadas no período noturno?", "gold": "Sim. Pela tese do IRR nº 288 do TST (reafirmação da OJ nº 97 da SBDI-1), o adicional noturno integra a base de cálculo das horas extraordinárias prestadas à noite.", "resposta_gerada": "Sim, o adicional noturno integra a base de cálculo das horas extraordinárias prestadas no período noturno. (OJ 97 (SDI1), IRR 288)", "veredicto_llm": "APROVADO", "rougeL": "0.5263", "bertscore_f1": "0.8293"}, {"id": "N05", "tipo": "negativa", "pergunta": "Os enunciados do TST fixam a cota legal de pessoas com deficiência e a multa por descumprimento?", "gold": "[Recusa fundamentada] A cota de PCD (Lei nº 8.213/91) não é objeto de súmula/OJ/IRR no corpus; não é possível responder com base nas fontes fornecidas.", "resposta_gerada": "Com base nos textos fornecidos, a resposta é:\n\nNão. Os enunciados do TST abordam os seguintes temas:\n\n*   **IRR 282:** Aplicação de multa convencional em caso de descumprimento de obrigação prevista em lei.\n*   **OJ 30:** Ação rescisória e multa, com referência ao artigo 920 do Código Civil.\n*   **IRR 249:** Limite do valor da multa em cláusula penal.\n*   **SUMULA 384:** Multa convencional e a possibilidade de o empregado não precisar ajuizar várias ações para pleitear multas referentes a diferentes descumprimentos.\n*   **IRR 3:** Honorários advocatícios em ações trabalhistas.\n*   **OJ 11:** Ação rescisória e complementação de aposentadoria.\n*   **OJ 8:** Ação rescisória e complementação de aposentadoria.\n*   **OJ 344:** Prescrição para pleitear diferenças da multa do FGTS.\n*   **OJ 16:** Traslado de peças em agravos de instrumento.\n\nNenhum dos enunciados menciona a cota legal de pessoas com deficiência ou a multa por descumprimento relacionada a esse tema.", "veredicto_llm": "APROVADO", "rougeL": "0.1031", "bertscore_f1": "0.6271"}, {"id": "O14", "tipo": "oj", "pergunta": "O professor adjunto pode acessar o cargo de professor titular sem concurso público?", "gold": "Não. Pela OJ-SDI1-65 do TST, o acesso só pode ser efetivado por concurso público (arts. 37, II, e 206, V, da CF/1988).", "resposta_gerada": "Sim, o professor adjunto só pode acessar o cargo de professor titular por meio de concurso público, conforme dispõem os arts. 37, inciso II, e 206, inciso V, da CF/88 (OJ-SDI1-65).", "veredicto_llm": "REPROVADO", "rougeL": "0.4762", "bertscore_f1": "0.8204"}, {"id": "O17", "tipo": "oj", "pergunta": "A execução contra a APPA e a MINASCAIXA é por precatório ou direta?", "gold": "Direta. Pela OJ-SDI1-87 do TST, por explorarem atividade eminentemente econômica, a execução é direta (art. 173, §1º, da CF/1988).", "resposta_gerada": "A execução contra a APPA e a MINASCAIXA é direta (§ 1º do art. 173, da CF/1988). (OJ 87 - SDI1)", "veredicto_llm": "APROVADO", "rougeL": "0.4186", "bertscore_f1": "0.8119"}, {"id": "O20", "tipo": "oj", "pergunta": "Quais os efeitos do concurso público posteriormente anulado?", "gold": "Pela OJ-SDI2-128 do TST, equivale à contratação sem observância do art. 37, II, da CF, aplicando-se os efeitos da Súmula nº 363 do TST.", "resposta_gerada": "OJ-SDI2-128: A ação rescisória, em caso de concurso público posteriormente anulado, deve aplicar os efeitos previstos na Súmula nº 363 do TST.", "veredicto_llm": "APROVADO", "rougeL": "0.4211", "bertscore_f1": "0.8006"}, {"id": "S04", "tipo": "sumula", "pergunta": "Nas ações plúrimas, sobre qual valor incidem as custas?", "gold": "Segundo a Súmula nº 36 do TST, nas ações plúrimas as custas incidem sobre o respectivo valor global.", "resposta_gerada": "Nas ações plúrimas, as custas incidem sobre o respectivo valor global. (SUM-36)", "veredicto_llm": "APROVADO", "rougeL": "0.7222", "bertscore_f1": "0.8848"}, {"id": "S06", "tipo": "sumula", "pergunta": "Ferroviários que trabalham em estação do interior têm direito a horas extras?", "gold": "Não. Pela Súmula nº 61 do TST, aos ferroviários que trabalham em estação do interior (assim classificada por autoridade competente) não são devidas horas extras (art. 243 da CLT).", "resposta_gerada": "Não. Aos ferroviários que trabalham em estação do interior, assim classificada por autoridade competente, não são devidas horas extras (art. 243 da CLT). (SUM-61)", "veredicto_llm": "APROVADO", "rougeL": "0.8615", "bertscore_f1": "0.9207"}, {"id": "S11", "tipo": "sumula", "pergunta": "Empregados de distribuidoras e corretoras de títulos e valores mobiliários têm a jornada especial dos bancários?", "gold": "Não. Conforme a Súmula nº 119 do TST, esses empregados não têm direito à jornada especial dos bancários.", "resposta_gerada": "Enunciado 119: Os empregados de empresas distribuidoras e corretoras de títulos e valores mobiliários não têm direito à jornada especial dos bancários.", "veredicto_llm": "APROVADO", "rougeL": "0.5000", "bertscore_f1": "0.7896"}, {"id": "S24", "tipo": "sumula", "pergunta": "Sobre débitos trabalhistas de entidades em liquidação extrajudicial incidem correção monetária e juros de mora?", "gold": "Pela Súmula nº 304 do TST, incide correção monetária do vencimento até o efetivo pagamento, sem interrupção, mas não incidem juros de mora sobre tais débitos.", "resposta_gerada": "Sim, incidem correção monetária e juros de mora.\n\n*   **Correção Monetária:** Sumula 304 (TST) estabelece que os débitos trabalhistas de empresas em liquidação extrajudicial estão sujeitos a correção monetária desde o vencimento até o efetivo pagamento.\n*   **Juros de Mora:** OJ 408 (SDI1) determina que são devidos juros de mora em relação aos débitos trabalhistas de empresa em liquidação extrajudicial sucedida nos moldes dos artigos 10 e 448 da CLT.", "veredicto_llm": "REPROVADO", "rougeL": "0.3009", "bertscore_f1": "0.7303"}];
+const OPTS = [
+  ["APROVADO","Aprovado","sel-ap"],
+  ["APROVADO_COM_RESSALVAS","Aprovado com ressalvas","sel-rr"],
+  ["REPROVADO","Reprovado","sel-re"]
+];
+let estado = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function salvar() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  const m = document.getElementById("savedmsg");
+  m.textContent = "salvo " + new Date().toLocaleTimeString();
+  clearTimeout(window._st); window._st = setTimeout(()=>m.textContent="", 2500);
+  atualizarProgresso();
+}
+function atualizarProgresso() {
+  const feitos = DATA.filter(d => (estado[d.id]||{}).veredicto).length;
+  document.getElementById("progbar").style.width = (100*feitos/DATA.length)+"%";
+  document.getElementById("count").textContent = feitos + " / " + DATA.length + " avaliados";
+  DATA.forEach(d => {
+    const el = document.getElementById("card_"+d.id);
+    if (el) el.classList.toggle("done", !!(estado[d.id]||{}).veredicto);
+  });
+}
+function marcar(id, ver) {
+  estado[id] = Object.assign({}, estado[id], {veredicto: ver});
+  render(); salvar();
+}
+function obs(id, txt) {
+  estado[id] = Object.assign({}, estado[id], {observacao: txt});
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+}
+function esc(s) { const d=document.createElement("div"); d.textContent=s==null?"":s; return d.innerHTML; }
+function render() {
+  const cont = document.getElementById("itens");
+  cont.innerHTML = DATA.map((d,i) => {
+    const st = estado[d.id] || {};
+    const opts = OPTS.map(([v,txt,cls]) => {
+      const sel = st.veredicto===v ? (" "+cls) : "";
+      return `<label class="opt${sel}"><input type="radio" name="v_${d.id}" ${st.veredicto===v?"checked":""} onchange="marcar('${d.id}','${v}')">${txt}</label>`;
+    }).join("");
+    return `<div class="item" id="card_${d.id}">
+      <div class="meta"><span class="badge">item ${i+1}/${DATA.length}</span>
+        <span class="badge">${esc(d.id)}</span><span class="badge">${esc(d.tipo)}</span></div>
+      <div class="q">${esc(d.pergunta)}</div>
+      <div class="lbl">Resposta de referencia (gold)</div>
+      <div class="box gold">${esc(d.gold)}</div>
+      <div class="lbl">Resposta gerada pelo sistema</div>
+      <div class="box gen">${esc(d.resposta_gerada)}</div>
+      <div class="lbl">Seu veredicto sobre a resposta gerada</div>
+      <div class="opts">${opts}</div>
+      <div class="lbl">Observacao (opcional)</div>
+      <textarea placeholder="justificativa, imprecisao detectada, etc." oninput="obs('${d.id}', this.value)">${esc(st.observacao||"")}</textarea>
+    </div>`;
+  }).join("");
+  atualizarProgresso();
+}
+function registros() {
+  return DATA.map(d => {
+    const st = estado[d.id] || {};
+    return {
+      validador: VALIDADOR, id: d.id, tipo: d.tipo, pergunta: d.pergunta,
+      veredicto_humano: st.veredicto || "", observacao: st.observacao || "",
+      veredicto_llm: d.veredicto_llm, rougeL: d.rougeL, bertscore_f1: d.bertscore_f1,
+      timestamp: new Date().toISOString()
+    };
+  });
+}
+function baixar(nome, texto, mime) {
+  const blob = new Blob([texto], {type: mime});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nome; a.click();
+  URL.revokeObjectURL(a.href);
+}
+function exportar(fmt) {
+  const regs = registros();
+  const falt = regs.filter(r => !r.veredicto_humano).length;
+  if (falt && !confirm(falt+" item(ns) ainda sem veredicto. Exportar mesmo assim?")) return;
+  const base = "validacao_" + VALIDADOR.replace(/\W+/g,"_");
+  if (fmt==="json") {
+    baixar(base+".json", JSON.stringify(regs, null, 2), "application/json");
+  } else {
+    const cols = ["validador","id","tipo","veredicto_humano","observacao","veredicto_llm","rougeL","bertscore_f1","timestamp"];
+    const q = s => '"' + String(s==null?"":s).replace(/"/g,'""') + '"';
+    const linhas = [cols.join(";")].concat(regs.map(r => cols.map(c => q(r[c])).join(";")));
+    baixar(base+".csv", "\ufeff" + linhas.join("\r\n"), "text/csv;charset=utf-8");
+  }
+}
+function limpar() {
+  if (!confirm("Apagar todas as marcacoes deste avaliador neste navegador?")) return;
+  estado = {}; localStorage.removeItem(STORAGE_KEY); render();
+}
+render();
+</script>
+</body>
+</html>

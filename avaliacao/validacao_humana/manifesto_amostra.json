@@ -1,0 +1,33 @@
+{
+  "sistema": "Gemma-3-12B | hibrido BM25+mpnet (RRF) + rerank bge-reranker-v2-m3 | top-k=11",
+  "arquivo_resultados": "resultados_hybrid_local__gemma_899_rerank_k11.csv",
+  "seed": 2,
+  "cota_tipo": {
+    "sumula": 4,
+    "oj": 3,
+    "irr": 2,
+    "negativa": 1
+  },
+  "ids": [
+    "I02",
+    "I20",
+    "N05",
+    "O14",
+    "O17",
+    "O20",
+    "S04",
+    "S06",
+    "S11",
+    "S24"
+  ],
+  "veredicto_llm": {
+    "APROVADO": 8,
+    "REPROVADO": 2
+  },
+  "tipo": {
+    "irr": 2,
+    "negativa": 1,
+    "oj": 3,
+    "sumula": 4
+  }
+}
